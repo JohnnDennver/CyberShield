@@ -1,0 +1,459 @@
+[gd_scene format=3 uid="uid://b4q2kr324181x"]
+
+[ext_resource type="Script" uid="uid://dmch2vo77ur80" path="res://scripts/menus/level_select.gd" id="1_xqyeo"]
+[ext_resource type="Texture2D" uid="uid://cf52tnav1hqqx" path="res://assets/images/level select background.png" id="2_pymjq"]
+[ext_resource type="Texture2D" uid="uid://cb80jtkkvqlap" path="res://assets/images/unlocked_level.png" id="3_25yo6"]
+[ext_resource type="Texture2D" uid="uid://whoi53iksnkw" path="res://assets/icons/exit (2).png" id="5_vgm8m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ydn5"]
+bg_color = Color(0.036339287, 0.10086871, 0.23006386, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.30459335, 0.5898361, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tnwi7"]
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9929335, 1.8247963, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwdrg"]
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9929335, 1.8247963, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tyig4"]
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9929335, 1.8247963, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfo0y"]
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25yo6"]
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 0.5)
+border_width_bottom = 4
+border_color = Color(0, 0.53313285, 1, 0.5)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgm8m"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7c2r"]
+content_margin_left = 500.0
+content_margin_right = 470.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ng7pr"]
+content_margin_left = 500.0
+content_margin_right = 470.0
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9929335, 1.8247963, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8khru"]
+content_margin_left = 500.0
+content_margin_right = 470.0
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9929335, 1.8247963, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xl4el"]
+content_margin_left = 500.0
+content_margin_right = 470.0
+bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9929335, 1.8247963, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[node name="LevelSelect" type="Control" unique_id=835325935]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqyeo")
+
+[node name="Background" type="TextureRect" parent="." unique_id=644018357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_pymjq")
+
+[node name="MainContainer" type="VBoxContainer" parent="." unique_id=1520141109]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -272.0
+offset_right = 600.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+
+[node name="TitleLabel" type="Label" parent="MainContainer" unique_id=1164558647]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SELECT LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelButtons" type="HBoxContainer" parent="MainContainer" unique_id=1557309878]
+custom_maximum_size = Vector2(1200, 500)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Level1Button" type="Button" parent="MainContainer/LevelButtons" unique_id=787158146]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ydn5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tnwi7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tyig4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mfo0y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LevelButtons/Level1Button" unique_id=240479173]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -185.0
+offset_right = 166.0
+offset_bottom = 189.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Level1Label" type="Label" parent="MainContainer/LevelButtons/Level1Button/VBoxContainer" unique_id=1532943866]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_25yo6")
+text = "LEVEL 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="image1" type="TextureRect" parent="MainContainer/LevelButtons/Level1Button/VBoxContainer" unique_id=954264587]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+texture = ExtResource("3_25yo6")
+
+[node name="Label" type="Label" parent="MainContainer/LevelButtons/Level1Button/VBoxContainer/image1" unique_id=1058394307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "UNLOCKED"
+
+[node name="Level2Button" type="Button" parent="MainContainer/LevelButtons" unique_id=1636704287]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ydn5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tnwi7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tyig4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mfo0y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LevelButtons/Level2Button" unique_id=1140460097]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -185.0
+offset_right = 166.0
+offset_bottom = 189.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Level1Label" type="Label" parent="MainContainer/LevelButtons/Level2Button/VBoxContainer" unique_id=291334525]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.72130203, 0.72130215, 0.72130203, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_25yo6")
+text = "LEVEL 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="image1" type="TextureRect" parent="MainContainer/LevelButtons/Level2Button/VBoxContainer" unique_id=2096890644]
+self_modulate = Color(0.4537487, 0.4537487, 0.4537487, 1)
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+texture = ExtResource("3_25yo6")
+
+[node name="Label" type="Label" parent="MainContainer/LevelButtons/Level2Button/VBoxContainer/image1" unique_id=1775212034]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.35646665, 0.35646662, 1)
+theme_override_font_sizes/font_size = 32
+text = "LOCKED"
+
+[node name="Level3Button" type="Button" parent="MainContainer/LevelButtons" unique_id=993984255]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ydn5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tnwi7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tyig4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mfo0y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LevelButtons/Level3Button" unique_id=724105404]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -185.0
+offset_right = 166.0
+offset_bottom = 189.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Level1Label" type="Label" parent="MainContainer/LevelButtons/Level3Button/VBoxContainer" unique_id=175145853]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.72130203, 0.72130215, 0.72130203, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_25yo6")
+text = "LEVEL 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="image1" type="TextureRect" parent="MainContainer/LevelButtons/Level3Button/VBoxContainer" unique_id=1069167184]
+self_modulate = Color(0.4537487, 0.4537487, 0.4537487, 1)
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+texture = ExtResource("3_25yo6")
+
+[node name="Label" type="Label" parent="MainContainer/LevelButtons/Level3Button/VBoxContainer/image1" unique_id=1244622148]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.35686275, 0.35686275, 1)
+theme_override_font_sizes/font_size = 32
+text = "LOCKED"
+
+[node name="PanelContainer" type="PanelContainer" parent="MainContainer" unique_id=718355726]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vgm8m")
+
+[node name="LevelInfoContainer" type="VBoxContainer" parent="MainContainer/PanelContainer" unique_id=83084539]
+layout_mode = 2
+
+[node name="LevelName" type="Label" parent="MainContainer/PanelContainer/LevelInfoContainer" unique_id=333961377]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelStatus" type="Label" parent="MainContainer/PanelContainer/LevelInfoContainer" unique_id=463657858]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "UNLOCKED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelDescription" type="Label" parent="MainContainer/PanelContainer/LevelInfoContainer" unique_id=2098281442]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "Protect the CPU and survive five malware waves."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="MainContainer" unique_id=1770331400]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0, 0.53333336, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 1
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 28
+theme_override_icons/icon = ExtResource("5_vgm8m")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ng7pr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8khru")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_xl4el")
+text = "Return
+"
+
+[connection signal="pressed" from="MainContainer/LevelButtons/Level1Button" to="." method="_on_level_1_button_pressed"]
+[connection signal="pressed" from="MainContainer/LevelButtons/Level2Button" to="." method="_on_level_2_button_pressed"]
+[connection signal="pressed" from="MainContainer/LevelButtons/Level3Button" to="." method="_on_level_3_button_pressed"]
+[connection signal="pressed" from="MainContainer/BackButton" to="." method="_on_back_button_pressed"]

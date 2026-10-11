@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://xkgytf4exf6q"]
+
+[ext_resource type="Script" uid="uid://cc14ipb0y5bck" path="res://scripts/core/loading_screen.gd" id="1_rqdcv"]
+[ext_resource type="Texture2D" uid="uid://1cwkox2ojqut" path="res://assets/images/loading_screen.png" id="2_q4fso"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rgcb2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwdrg"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqdcv"]
+bg_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 10
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 5
+
+[node name="LoadingScreen" type="Control" unique_id=315152256]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rqdcv")
+
+[node name="Background" type="TextureRect" parent="." unique_id=199542059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_q4fso")
+
+[node name="MainContainer" type="Panel" parent="." unique_id=100829670]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -569.0
+offset_top = -84.0
+offset_right = 552.0
+offset_bottom = 197.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rgcb2")
+
+[node name="LoadingContainer" type="VBoxContainer" parent="MainContainer" unique_id=1597558251]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.5
+offset_top = -85.0
+offset_right = 480.5
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainContainer/LoadingContainer" unique_id=1149079448]
+visible = false
+layout_mode = 2
+text = "CYBERSHIELD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadingLabel" type="Label" parent="MainContainer/LoadingContainer" unique_id=592850685]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "      LOADING....."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="MainContainer/LoadingContainer" unique_id=1741585721]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/background = SubResource("StyleBoxFlat_pwdrg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rqdcv")
+
+[node name="StatusLabel" type="Label" parent="MainContainer/LoadingContainer" unique_id=1142792804]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "     Preparing Level..."
+horizontal_alignment = 1
+vertical_alignment = 1

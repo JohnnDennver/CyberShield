@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d0j3om6c37lv8"]
+
+[ext_resource type="PackedScene" uid="uid://xuunrku8x0v" path="res://assets/models/tri_path.glb" id="1_1q272"]
+
+[node name="tri_path" type="Node3D" unique_id=1015614]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="tri_path" parent="." unique_id=930870798 instance=ExtResource("1_1q272")]

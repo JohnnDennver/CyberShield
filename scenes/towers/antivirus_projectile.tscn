@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://drc3q8sou48pp"]
+
+[ext_resource type="Script" uid="uid://cneh8n18ouf0k" path="res://scripts/core/antivirus_projectile.gd" id="1_6fed8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0p1jr"]
+albedo_color = Color(0, 1.3438234, 2.454227, 1)
+emission = Color(0, 0.53333336, 1, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_byndi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prh7v"]
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_byndi"]
+inner_radius = 0.2
+outer_radius = 0.19
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_poeh5"]
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_fbi41"]
+inner_radius = 0.2
+outer_radius = 0.19
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6fed8"]
+spread = 15.0
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+scale_max = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2kth"]
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_5fj0j"]
+material = SubResource("StandardMaterial3D_s2kth")
+radius = 0.075
+height = 0.136
+
+[node name="AntivirusProjectile" type="Node3D" unique_id=1124385116]
+script = ExtResource("1_6fed8")
+
+[node name="Core" type="MeshInstance3D" parent="." unique_id=2131726361]
+material_override = SubResource("StandardMaterial3D_0p1jr")
+mesh = SubResource("SphereMesh_byndi")
+
+[node name="EnergyRingX" type="MeshInstance3D" parent="." unique_id=1460814954]
+transform = Transform3D(3.5, 0, 0, 0, -1.5298986e-07, -3.5, 0, 3.5, -1.5298986e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_prh7v")
+mesh = SubResource("TorusMesh_byndi")
+
+[node name="EnergyRingY" type="MeshInstance3D" parent="." unique_id=871378398]
+transform = Transform3D(-1.5298986e-07, 0, 3.5, 0, 3.5, 0, -3.5, 0, -1.5298986e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_prh7v")
+mesh = SubResource("TorusMesh_byndi")
+
+[node name="EnergyRingZ" type="MeshInstance3D" parent="." unique_id=1004194564]
+transform = Transform3D(-1.5298986e-07, -3.5, 0, 3.5, -1.5298986e-07, 0, 0, 0, 3.5, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_poeh5")
+mesh = SubResource("TorusMesh_fbi41")
+
+[node name="GlowLight" type="OmniLight3D" parent="." unique_id=1789617860]
+light_color = Color(0, 1, 1, 1)
+light_energy = 2.0
+omni_range = 2.5
+
+[node name="Trail" type="GPUParticles3D" parent="." unique_id=1739547183]
+amount = 20
+lifetime = 0.7
+process_material = SubResource("ParticleProcessMaterial_6fed8")
+draw_pass_1 = SubResource("SphereMesh_5fj0j")

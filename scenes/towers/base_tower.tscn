@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c6nvn7n1wufmc"]
+
+[ext_resource type="Script" uid="uid://byw4yv8xcp33l" path="res://scripts/towers/base_tower.gd" id="1_jksl4"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_k1lsw"]
+inner_radius = 1.2
+outer_radius = 1.5
+
+[node name="BaseTower" type="Node3D" unique_id=929239346]
+script = ExtResource("1_jksl4")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=579459353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+mesh = SubResource("TorusMesh_k1lsw")

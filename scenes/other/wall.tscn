@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cqb7yaye424ye"]
+
+[ext_resource type="PackedScene" uid="uid://k1ttgialayyo" path="res://assets/models/wall.glb" id="1_83462"]
+
+[node name="Wall" type="Node3D" unique_id=1202628505]
+
+[node name="wall" parent="." unique_id=42775346 instance=ExtResource("1_83462")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)

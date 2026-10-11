@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cribfvr05q84s"]
+
+[ext_resource type="PackedScene" uid="uid://dmgxajhrtkn50" path="res://assets/models/server.glb" id="1_iffi5"]
+
+[node name="Server" type="Node3D" unique_id=1950603377]
+
+[node name="server" parent="." unique_id=436682592 instance=ExtResource("1_iffi5")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)

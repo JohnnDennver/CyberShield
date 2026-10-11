@@ -1,0 +1,320 @@
+[gd_scene format=3 uid="uid://dbyrmtpu3oqne"]
+
+[ext_resource type="Script" uid="uid://ry0g52xdfjyi" path="res://scripts/menus/credits.gd" id="1_cu0al"]
+[ext_resource type="Texture2D" uid="uid://bhlly2w2tlcqb" path="res://assets/images/credits.png" id="2_iiqlc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_26ubl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pcbn0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_anstw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28v6a"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2mra"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yrcfj"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44wmd"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvxbb"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[node name="Credits" type="Control" unique_id=772541365]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_cu0al")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1665081945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_iiqlc")
+
+[node name="CreditsPanel" type="Panel" parent="." unique_id=522284156]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.162
+anchor_top = 0.127
+anchor_right = 0.837
+anchor_bottom = 0.873
+offset_left = 0.95999146
+offset_top = 79.84
+offset_right = 0.95996094
+offset_bottom = 0.15997314
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_26ubl")
+
+[node name="MainContainer" type="VBoxContainer" parent="CreditsPanel" unique_id=43047809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 70.0
+offset_right = -72.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="CreditsLabel" type="Label" parent="CreditsPanel/MainContainer" unique_id=1634080668]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsPanel" type="Panel" parent="CreditsPanel/MainContainer" unique_id=96745911]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_pcbn0")
+
+[node name="CreditsScroll" type="ScrollContainer" parent="CreditsPanel/MainContainer/CreditsPanel" unique_id=2114517618]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -106.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_anstw")
+
+[node name="CreditsContent" type="VBoxContainer" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll" unique_id=1416759412]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="GameTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=583844147]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "CYBERSHIELD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DevelopersTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1243232843]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "DEVELOPERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DevelopersInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1123404336]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "Abalos, Michelle
+Bobis, Janine
+Casasis, Ernesto
+Garcia, John Denver"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProjectTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1304833404]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "PROJECT INFORMATION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProjectInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=265148254]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "CyberShield
+An educational cybersecurity strategy game project."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EducationalTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=2080464407]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "EDUCATIONAL INFORMATION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EducationalInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1105906301]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "This game was developed as an educational project
+to introduce cybersecurity concepts through gameplay."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssetsTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1073838279]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "ASSETS AND RESOURCES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssetsInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=993334965]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "3D Models
+Textures
+Audio
+Fonts
+Software and development tools"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpecialThanksTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1406647920]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "SPECIAL THANKS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpecialThanksInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=5256595]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
+text = "Special thanks to everyone who contributed to
+the development, research, testing, and presentation
+of this project."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="CreditsPanel/MainContainer/CreditsPanel" unique_id=4317885]
+custom_maximum_size = Vector2(200, 80)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 23.0
+offset_top = 21.0
+offset_right = -959.0
+offset_bottom = -556.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+offset_transform_position = Vector2(40, 0)
+offset_transform_position_ratio = Vector2(1, 0)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_28v6a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b2mra")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yrcfj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_44wmd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xvxbb")
+text = "BACK"
+
+[connection signal="pressed" from="CreditsPanel/MainContainer/CreditsPanel/BackButton" to="." method="_on_back_button_pressed"]

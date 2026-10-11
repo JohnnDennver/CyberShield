@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bga7lle3m8jko"]
+
+[ext_resource type="Script" uid="uid://4rbgau384q2" path="res://scripts/menus/settings.gd" id="1_del6v"]
+[ext_resource type="Texture2D" uid="uid://ccdv5w5xf7wei" path="res://assets/images/background.png" id="2_e7wif"]
+[ext_resource type="Texture2D" uid="uid://cj24eaa5q08yi" path="res://assets/images/audio.png" id="3_g2810"]
+
+[node name="Settings" type="Control" unique_id=1570692526]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_del6v")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1178350687]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_e7wif")
+
+[node name="MainContainer" type="VBoxContainer" parent="." unique_id=1335335401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -618.0
+offset_top = -351.0
+offset_right = 618.0
+offset_bottom = 351.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainContainer" unique_id=420544100]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioPanel" type="PanelContainer" parent="MainContainer" unique_id=119297652]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AudioContainer" type="VBoxContainer" parent="MainContainer/AudioPanel" unique_id=1766854020]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="AudioTitle" type="Label" parent="MainContainer/AudioPanel/AudioContainer" unique_id=1770429119]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "AUDIO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackgroundSoundSection" type="HBoxContainer" parent="MainContainer/AudioPanel/AudioContainer" unique_id=995217105]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="BackgroundSoundLabel" type="Label" parent="MainContainer/AudioPanel/AudioContainer/BackgroundSoundSection" unique_id=875649103]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "BACKGROUND SOUND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackgroundSoundSlider" type="HSlider" parent="MainContainer/AudioPanel/AudioContainer/BackgroundSoundSection" unique_id=819458133]
+custom_maximum_size = Vector2(800, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+value = 100.0
+
+[node name="SFXSection" type="HBoxContainer" parent="MainContainer/AudioPanel/AudioContainer" unique_id=21730218]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SFXLabel" type="Label" parent="MainContainer/AudioPanel/AudioContainer/SFXSection" unique_id=183583956]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "SFX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="MainContainer/AudioPanel/AudioContainer/SFXSection" unique_id=588787353]
+custom_maximum_size = Vector2(800, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(140, 0)
+value = 100.0
+
+[node name="BackButton" type="Button" parent="MainContainer" unique_id=493386785]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "BACK"
+
+[node name="AudioImage" type="TextureRect" parent="MainContainer" unique_id=1981576837]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("3_g2810")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="MainContainer/BackButton" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://j8ow38usrvtl"]
+
+[ext_resource type="PackedScene" uid="uid://c6nvn7n1wufmc" path="res://scenes/towers/base_tower.tscn" id="1_vsn4r"]
+[ext_resource type="Script" uid="uid://colilvlinpf81" path="res://scripts/towers/ids.gd" id="2_xpbjt"]
+[ext_resource type="PackedScene" uid="uid://nmjtj1b8yij0" path="res://assets/models/ids.glb" id="3_xpbjt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xpbjt"]
+height = 1.0
+radius = 4.0
+
+[node name="IDS" unique_id=929239346 instance=ExtResource("1_vsn4r")]
+script = ExtResource("2_xpbjt")
+level_1_detection_range = 20.0
+level_2_detection_range = 25.0
+level_3_detection_range = 30.0
+level_1_scan_time = 2.0
+level_2_scan_time = 1.0
+level_3_scan_time = 0.5
+level_1_max_trojans = 1
+level_2_max_trojans = 3
+level_3_max_trojans = 5
+
+[node name="ids" parent="." index="0" unique_id=1251643706 instance=ExtResource("3_xpbjt")]
+transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=1474994211]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1700839852]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0)
+shape = SubResource("CylinderShape3D_xpbjt")

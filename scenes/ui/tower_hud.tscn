@@ -1,0 +1,765 @@
+[gd_scene format=3 uid="uid://bi0vn4w2wvb36"]
+
+[ext_resource type="Script" uid="uid://bllkgrvnf8hpt" path="res://scripts/ui/tower_hud.gd" id="1_5ilf4"]
+[ext_resource type="Texture2D" uid="uid://dcwee2oxyer2n" path="res://assets/icons/antivirus logo.png" id="2_ftq6g"]
+[ext_resource type="Texture2D" uid="uid://occ6jp0r0ll2" path="res://assets/icons/firewall logo.png" id="3_854s1"]
+[ext_resource type="Texture2D" uid="uid://b8y6bqanpasof" path="res://assets/icons/ids logo.png" id="4_k7f8u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7f8u"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyejh"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0nfaw"]
+bg_color = Color(0, 0.9929335, 1.8247963, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rx3s2"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kf603"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n8spn"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7x44i"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ug8lc"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kpfv"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgm8m"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7c2r"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftq6g"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27kys"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_854s1"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_byndi"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbi41"]
+bg_color = Color(0.08525338, 0.18390775, 0.38116318, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1h44s"]
+bg_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1lsw"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sauiu"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t8x24"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kgkm6"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t51fa"]
+bg_color = Color(0.009043548, 0.032716107, 0.1048735, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[node name="TowerHUD" type="Control" unique_id=158774490 node_paths=PackedStringArray("antivirus_button", "firewall_button", "ids_button", "cpu_health_bar", "credits_value", "wave_value", "timer_value", "notification_label", "tower_info_container", "tower_info_panel", "tower_name", "tower_level", "damage_label", "range_label", "targets_label", "tower_health_label", "tower_health_bar", "upgrade_button", "remove_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ilf4")
+antivirus_button = NodePath("TowerPanel/TowerContainer/AntivirusButton")
+firewall_button = NodePath("TowerPanel/TowerContainer/FirewallButton")
+ids_button = NodePath("TowerPanel/TowerContainer/IDSButton")
+cpu_health_bar = NodePath("TopBar/TopBarContainer/Healt&CreditsContainer/CPUSection/CPUHealthBar")
+credits_value = NodePath("TopBar/TopBarContainer/Healt&CreditsContainer/CreditsSection/CreditsValue")
+wave_value = NodePath("TopBar/TopBarContainer/Wave&TimeContainer/WaveSection/WaveValue")
+timer_value = NodePath("TopBar/TopBarContainer/Wave&TimeContainer/TimerSection/TimerValue")
+notification_label = NodePath("NotificationLabel")
+tower_info_container = NodePath("TowerInfoContainer")
+tower_info_panel = NodePath("TowerInfoContainer/TowerInfoPanel")
+tower_name = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TowerName")
+tower_level = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TowerLevel")
+damage_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/DamageLabel")
+range_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/RangeLabel")
+targets_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TargetsLabel")
+tower_health_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer/TowerHealthLabel")
+tower_health_bar = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer/TowerHealthBar")
+upgrade_button = NodePath("TowerInfoContainer/TowerInfoPanel/TowerButton/UpgradeButton")
+remove_button = NodePath("TowerInfoContainer/TowerInfoPanel/TowerButton/RemoveButton")
+
+[node name="TopBar" type="Panel" parent="." unique_id=1438378934]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.113000005
+offset_bottom = -0.040008545
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k7f8u")
+
+[node name="TopBarContainer" type="HBoxContainer" parent="TopBar" unique_id=985628743]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -927.5
+offset_top = -36.0
+offset_right = 927.5
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Healt&CreditsContainer" type="VBoxContainer" parent="TopBar/TopBarContainer" unique_id=579463275]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CPUSection" type="HBoxContainer" parent="TopBar/TopBarContainer/Healt&CreditsContainer" unique_id=614886]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="CPULabel" type="Label" parent="TopBar/TopBarContainer/Healt&CreditsContainer/CPUSection" unique_id=810806675]
+layout_mode = 2
+offset_transform_position = Vector2(30, 0)
+theme_override_font_sizes/font_size = 26
+text = "CPU INTEGRITY:     "
+vertical_alignment = 1
+
+[node name="CPUHealthBar" type="ProgressBar" parent="TopBar/TopBarContainer/Healt&CreditsContainer/CPUSection" unique_id=1816515639]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+offset_transform_position = Vector2(40, 0)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/background = SubResource("StyleBoxFlat_eyejh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0nfaw")
+value = 100.0
+
+[node name="CreditsSection" type="HBoxContainer" parent="TopBar/TopBarContainer/Healt&CreditsContainer" unique_id=857101284]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="CreditsLabel" type="Label" parent="TopBar/TopBarContainer/Healt&CreditsContainer/CreditsSection" unique_id=398215661]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "SECURITY CREDITS:  "
+vertical_alignment = 1
+
+[node name="CreditsValue" type="Label" parent="TopBar/TopBarContainer/Healt&CreditsContainer/CreditsSection" unique_id=366187048]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "3000"
+vertical_alignment = 1
+
+[node name="Wave&TimeContainer" type="VBoxContainer" parent="TopBar/TopBarContainer" unique_id=1792072206]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WaveSection" type="HBoxContainer" parent="TopBar/TopBarContainer/Wave&TimeContainer" unique_id=1935309098]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="WaveLabel" type="Label" parent="TopBar/TopBarContainer/Wave&TimeContainer/WaveSection" unique_id=1472499658]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "WAVE:   "
+
+[node name="WaveValue" type="Label" parent="TopBar/TopBarContainer/Wave&TimeContainer/WaveSection" unique_id=641140551]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "1/5"
+
+[node name="TimerSection" type="HBoxContainer" parent="TopBar/TopBarContainer/Wave&TimeContainer" unique_id=344012226]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TimerLabel" type="Label" parent="TopBar/TopBarContainer/Wave&TimeContainer/TimerSection" unique_id=450553845]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "TIME:   "
+
+[node name="TimerValue" type="Label" parent="TopBar/TopBarContainer/Wave&TimeContainer/TimerSection" unique_id=663941307]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "02:00"
+
+[node name="EncyclopediaButton" type="Button" parent="TopBar/TopBarContainer" unique_id=2098845498]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_rx3s2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kf603")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n8spn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7x44i")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ug8lc")
+text = "     ENCYCLOPEDIA    "
+
+[node name="NotificationLabel" type="Label" parent="." unique_id=1845229439]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47300002
+anchor_top = 0.22000001
+anchor_right = 0.527
+anchor_bottom = 0.26200002
+offset_left = 0.8399658
+offset_top = 0.39997864
+offset_right = -0.84002686
+offset_bottom = 0.039978027
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_5kpfv")
+text = "READY"
+
+[node name="TowerPanel" type="Panel" parent="." unique_id=969994538]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.80600005
+anchor_right = 0.41500002
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -0.4800415
+offset_right = 0.19995117
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vgm8m")
+
+[node name="TowerContainer" type="HBoxContainer" parent="TowerPanel" unique_id=312609915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 23.0
+offset_top = 16.0
+offset_right = -19.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="AntivirusButton" type="Button" parent="TowerPanel/TowerContainer" unique_id=2112436680]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 90
+theme_override_font_sizes/font_size = 28
+theme_override_icons/icon = ExtResource("2_ftq6g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
+text = "Antivirus"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="FirewallButton" type="Button" parent="TowerPanel/TowerContainer" unique_id=1332047793]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 100
+theme_override_font_sizes/font_size = 28
+theme_override_icons/icon = ExtResource("3_854s1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
+text = "Firewall"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="IDSButton" type="Button" parent="TowerPanel/TowerContainer" unique_id=283161804]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 130
+theme_override_font_sizes/font_size = 28
+theme_override_icons/icon = ExtResource("4_k7f8u")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
+text = "IDS"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="TowerInfoContainer" type="Panel" parent="." unique_id=77461069]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78400004
+anchor_top = 0.36800003
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.7199707
+offset_top = -95.44003
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_byndi")
+
+[node name="TowerInfoPanel" type="VBoxContainer" parent="TowerInfoContainer" unique_id=443817138]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.11000001
+anchor_top = 0.056
+anchor_right = 0.89000005
+anchor_bottom = 0.94400007
+offset_left = -0.04000473
+offset_top = 0.46400452
+offset_right = 0.039978027
+offset_bottom = -0.25201416
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TowerInfoPanelLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel" unique_id=499439017]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Tower Info"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerInfoContainer" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=927900306]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="TowerName" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1941356041]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "NO TOWER SELECTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerLevel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1013992417]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "LEVEL 1"
+vertical_alignment = 1
+
+[node name="DamageLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=132353557]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "DAMAGE: 25"
+vertical_alignment = 1
+
+[node name="RangeLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=979960984]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "RANGE: 10"
+vertical_alignment = 1
+
+[node name="TargetsLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1360621329]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "TARGETS: 1"
+vertical_alignment = 1
+
+[node name="HealthBarContainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1273702437]
+layout_mode = 2
+
+[node name="TowerHealthLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer" unique_id=451498215]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "HEALTH:   "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer" unique_id=110547204]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_fbi41")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1h44s")
+value = 100.0
+
+[node name="TowerDescription" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=547395063]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Description:
+
+
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TowerDescription" unique_id=2092252310]
+layout_mode = 0
+offset_left = -0.5
+offset_top = 39.5
+offset_right = 324.5
+offset_bottom = 79.5
+
+[node name="TowerButton" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=478764921]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="UpgradeButton" type="Button" parent="TowerInfoContainer/TowerInfoPanel/TowerButton" unique_id=895271147]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_k1lsw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sauiu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t8x24")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kgkm6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t51fa")
+text = "UPGRADE"
+
+[node name="RemoveButton" type="Button" parent="TowerInfoContainer/TowerInfoPanel/TowerButton" unique_id=214147838]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_k1lsw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sauiu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t8x24")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kgkm6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t51fa")
+text = "REMOVE TOWER"
+
+[connection signal="pressed" from="TopBar/TopBarContainer/EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]
+[connection signal="button_down" from="TowerPanel/TowerContainer/AntivirusButton" to="." method="_on_antivirus_button_button_down"]
+[connection signal="button_down" from="TowerPanel/TowerContainer/FirewallButton" to="." method="_on_firewall_button_button_down"]
+[connection signal="button_down" from="TowerPanel/TowerContainer/IDSButton" to="." method="_on_ids_button_button_down"]
+[connection signal="pressed" from="TowerInfoContainer/TowerInfoPanel/TowerButton/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
+[connection signal="pressed" from="TowerInfoContainer/TowerInfoPanel/TowerButton/RemoveButton" to="." method="_on_remove_button_pressed"]

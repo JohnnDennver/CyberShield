@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bb4gwrrc7dfj2"]
+
+[ext_resource type="PackedScene" uid="uid://deu2n1010vm4n" path="res://assets/models/curve_path.glb" id="1_533p0"]
+
+[node name="curve_path" type="Node3D" unique_id=129448955]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="curve_path" parent="." unique_id=1596935104 instance=ExtResource("1_533p0")]

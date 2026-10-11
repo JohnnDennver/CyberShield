@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dw2i034swexv2"]
+
+[ext_resource type="PackedScene" uid="uid://c6nvn7n1wufmc" path="res://scenes/towers/base_tower.tscn" id="1_f0r36"]
+[ext_resource type="Script" uid="uid://dgdmq64b1rcv" path="res://scripts/towers/antivirus.gd" id="2_ehij2"]
+[ext_resource type="PackedScene" uid="uid://chigfea0mpbmc" path="res://assets/models/antivirus.glb" id="3_26ubl"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_26ubl"]
+height = 0.5
+radius = 3.0
+
+[node name="Antivirus" unique_id=929239346 instance=ExtResource("1_f0r36")]
+script = ExtResource("2_ehij2")
+level_1_damage = 25.0
+level_2_damage = 50.0
+level_1_range = 25.0
+level_2_range = 25.0
+level_3_range = 40.0
+level_1_max_targets = 1
+level_2_max_targets = 3
+level_3_max_targets = 5
+attack_interval = 1.0
+projectile_speed = 50.0
+projectile_size = 0.18
+debug_logging = false
+purchase_cost = 250
+level_2_upgrade_cost = 300
+level_3_upgrade_cost = 500
+
+[node name="antivirus" parent="." index="0" unique_id=566704919 instance=ExtResource("3_26ubl")]
+transform = Transform3D(-10.999999, 0, -2.463949e-07, 0, 11.000001, 0, 2.463949e-07, 0, -10.999999, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=662240689]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=939404351]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 2.5, 0)
+shape = SubResource("CylinderShape3D_26ubl")

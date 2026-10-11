@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://hyp0m8x0xiby"]
+
+[ext_resource type="PackedScene" uid="uid://c6nvn7n1wufmc" path="res://scenes/towers/base_tower.tscn" id="1_pk8jg"]
+[ext_resource type="Script" uid="uid://dffr8igcvrf82" path="res://scripts/towers/firewall.gd" id="2_0ydaq"]
+[ext_resource type="PackedScene" uid="uid://bgjj0cd0xdfmw" path="res://assets/models/firewall.glb" id="3_0ydaq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k1lsw"]
+height = 1.0
+radius = 4.0
+
+[node name="Firewall" unique_id=929239346 instance=ExtResource("1_pk8jg")]
+script = ExtResource("2_0ydaq")
+level_1_range = 15.0
+level_2_range = 20.0
+level_3_range = 30.0
+attack_interval = 1.0
+level_1_slow = 0.7
+level_2_slow = 0.55
+level_3_slow = 0.4
+slow_duration = 1.25
+purchase_cost = 200
+level_2_upgrade_cost = 200
+level_3_upgrade_cost = 300
+health_label_height = 5.0
+
+[node name="firewall" parent="." index="0" unique_id=1559914859 instance=ExtResource("3_0ydaq")]
+transform = Transform3D(22, 0, 0, 0, 22, 0, 0, 0, 22, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=660499447]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1605034809]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0)
+shape = SubResource("CylinderShape3D_k1lsw")
