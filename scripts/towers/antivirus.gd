@@ -13,11 +13,12 @@ extends "res://scripts/towers/base_tower.gd"
 #   - 1 target
 #
 # Level 2:
-#   - 40 damage
-#   - 5 targets
+#   - 50 damage
+#   - 3 targets
 #
 # Level 3:
-#   - Increased attack range
+#   - 30 range
+#   - 5 targets
 #
 # I cannot attack a hidden Trojan.
 # The IDS must detect the Trojan first.
@@ -28,42 +29,43 @@ extends "res://scripts/towers/base_tower.gd"
 # ANTIVIRUS SETTINGS
 # ============================================================
 
-@export_category("Antivirus Settings")
+const GAMEPLAY_VALUE_PROFILE_SCRIPT = preload(
+	"res://scripts/core/gameplay_value_profile.gd"
+)
 
-@export var level_1_damage: float = 25.0
-@export var level_2_damage: float = 40.0
+var level_1_damage: float = 25.0
+var level_2_damage: float = 50.0
+var level_1_range: float = 4.0
+var level_2_range: float = 5.0
+var level_3_range: float = 6.0
+var level_1_max_targets: int = 1
+var level_2_max_targets: int = 3
+var level_3_max_targets: int = 5
+var attack_interval: float = 1.0
 
-@export var level_1_range: float = 10.0
-@export var level_2_range: float = 10.0
-@export var level_3_range: float = 15.0
+var level_1_model_size: float = 1.0
+var level_2_model_size: float = 1.0
+var level_3_model_size: float = 1.0
 
-@export var level_1_max_targets: int = 1
-@export var level_2_max_targets: int = 5
-@export var level_3_max_targets: int = 5
+@onready var antivirus_model: Node3D = get_node_or_null("antivirus")
 
-@export var attack_interval: float = 1.0
+@export_category("Attack Effects")
+@export_group("Projectile Spawn")
+@export var projectile_spawn_point: Marker3D
+
+@export_group("Level Attack Effects")
+@export var level_1_projectile_scene: PackedScene = preload(
+	"res://scenes/towers/antivirus_projectile.tscn"
+)
+@export var level_2_projectile_scene: PackedScene
+@export var level_3_aura_scene: PackedScene
 
 
 # ============================================================
 # PROJECTILE SETTINGS
 # ============================================================
 
-@export_category("Antivirus Projectile")
-
-# I use this value to control how quickly my projectile
-# travels toward the malware.
-@export var projectile_speed: float = 25.0
-
-# I keep this value for compatibility with the existing
-# Antivirus projectile settings.
-@export var projectile_size: float = 0.18
-
-# I use this scene as the visual projectile fired by
-# the Antivirus tower.
-const PROJECTILE_SCENE: PackedScene = preload(
-	"res://scenes/towers/antivirus_projectile.tscn"
-)
-
+var projectile_speed: float = 50.0
 
 # ============================================================
 # DEBUG SETTINGS
@@ -81,6 +83,7 @@ const PROJECTILE_SCENE: PackedScene = preload(
 # ============================================================
 
 var attack_timer: float = 0.0
+var level_3_aura_instance: Node3D
 
 
 # ============================================================
@@ -88,7 +91,28 @@ var attack_timer: float = 0.0
 # ============================================================
 
 func _ready() -> void:
+	level_2_upgrade_cost = 250
+	level_3_upgrade_cost = 350
+	var values = GAMEPLAY_VALUE_PROFILE_SCRIPT.for_node(self)
+	if is_instance_valid(values):
+		level_1_damage = values.antivirus_level_1_damage
+		level_2_damage = values.antivirus_level_2_damage
+		level_1_range = values.antivirus_level_1_range
+		level_2_range = values.antivirus_level_2_range
+		level_3_range = values.antivirus_level_3_range
+		level_1_max_targets = values.antivirus_level_1_targets
+		level_2_max_targets = values.antivirus_level_2_targets
+		level_3_max_targets = values.antivirus_level_3_targets
+		attack_interval = values.antivirus_attack_interval
+		projectile_speed = values.antivirus_projectile_speed
+		level_1_model_size = values.antivirus_level_1_model_size
+		level_2_model_size = values.antivirus_level_2_model_size
+		level_3_model_size = values.antivirus_level_3_model_size
+		level_2_upgrade_cost = values.antivirus_level_2_upgrade_cost
+		level_3_upgrade_cost = values.antivirus_level_3_upgrade_cost
 	super._ready()
+	tower_upgraded.connect(_apply_level_visuals)
+	_apply_level_visuals()
 
 	attack_timer = 0.0
 
@@ -96,6 +120,48 @@ func _ready() -> void:
 		" | Damage: ", get_current_damage(),
 		" | Range: ", get_current_range(),
 		" | Targets: ", get_current_max_targets())
+
+
+func _apply_level_visuals() -> void:
+	if not is_instance_valid(antivirus_model):
+		return
+
+	var model_size := level_1_model_size
+	match tower_level:
+		2:
+			model_size = level_2_model_size
+		3:
+			model_size = level_3_model_size
+
+	# Preserve the Antivirus model's mirrored X/Z orientation.
+	antivirus_model.scale = Vector3(-model_size, model_size, -model_size)
+	_update_level_3_aura()
+
+
+func _update_level_3_aura() -> void:
+	if not is_instance_valid(antivirus_model):
+		return
+
+	if tower_level < 3:
+		if is_instance_valid(level_3_aura_instance):
+			level_3_aura_instance.hide()
+		return
+
+	if is_instance_valid(level_3_aura_instance):
+		level_3_aura_instance.show()
+		return
+
+	if level_3_aura_scene == null:
+		return
+
+	var aura := level_3_aura_scene.instantiate()
+	if not aura is Node3D:
+		push_warning("Antivirus Level 3 aura scene root must be a Node3D.")
+		aura.queue_free()
+		return
+
+	level_3_aura_instance = aura as Node3D
+	antivirus_model.add_child(level_3_aura_instance)
 
 
 # ============================================================
@@ -107,12 +173,12 @@ func _process(delta: float) -> void:
 	if is_destroyed:
 		return
 
-	super._process(delta)
-
 	attack_timer -= delta
 
 	if attack_timer <= 0.0:
-		attack_timer = attack_interval
+		# Preserve any time left over in this frame so the attack
+		# cadence stays aligned with scaled gameplay time.
+		attack_timer += attack_interval
 		_attack_malware()
 
 
@@ -138,7 +204,7 @@ func _attack_malware() -> void:
 
 		var target: Node = targets[i]
 
-		if not is_instance_valid(target):
+		if not _is_target_eligible(target):
 			continue
 
 		var target_3d := target as Node3D
@@ -148,13 +214,12 @@ func _attack_malware() -> void:
 
 		_face_target(target_3d)
 
-		# I immediately apply my damage so the combat system
-		# works even if the projectile is only visual.
-		_apply_damage(target)
-
-		# I fire the projectile as the visual representation
-		# of my Antivirus attack.
-		_fire_projectile(target_3d)
+		# I apply the shot's damage when its projectile reaches
+		# the target, so the visible attack matches the combat.
+		if _fire_projectile(target_3d, get_current_damage()):
+			var settings_manager := get_node_or_null("/root/SettingsManager")
+			if is_instance_valid(settings_manager) and settings_manager.has_method("play_antivirus_attack_sfx"):
+				settings_manager.call("play_antivirus_attack_sfx")
 
 		if debug_logging:
 			print(
@@ -178,10 +243,13 @@ func _get_valid_targets() -> Array[Node]:
 	if not is_instance_valid(current_scene):
 		return valid_targets
 
-	_collect_malware_recursive(
-		current_scene,
-		valid_targets
-	)
+	# Malware registers itself with this group in BaseMalware._ready().
+	# Querying the group avoids recursively walking every level node.
+	for malware in get_tree().get_nodes_in_group("malware"):
+		if not current_scene.is_ancestor_of(malware):
+			continue
+		if _is_target_eligible(malware):
+			valid_targets.append(malware)
 
 	var tower_flat := Vector2(
 		global_position.x,
@@ -207,6 +275,9 @@ func _get_valid_targets() -> Array[Node]:
 		)
 
 		if distance > get_current_range():
+			valid_targets.remove_at(i)
+			continue
+		if not _is_target_eligible(malware):
 			valid_targets.remove_at(i)
 			continue
 
@@ -262,78 +333,22 @@ func _get_valid_targets() -> Array[Node]:
 	return valid_targets
 
 
-# ============================================================
-# RECURSIVE MALWARE SEARCH
-# ============================================================
-
-func _collect_malware_recursive(
-	node: Node,
-	results: Array[Node]
-) -> void:
-
-	if not is_instance_valid(node):
-		return
-
-	# I only consider objects that belong to the malware
-	# group so I do not accidentally target other towers.
-	if node.is_in_group("malware"):
-
-		var malware_3d := node as Node3D
-
-		if malware_3d != null:
-
-			# I ignore destroyed malware.
-			if node.get("is_dead") != true:
-
-				# I keep hidden Trojans protected until
-				# the IDS detects them.
-				if node.has_method("is_detected"):
-
-					if node.is_detected():
-						results.append(node)
-
-				else:
-					results.append(node)
-
-	# I continue searching through every child in the level.
-	for child in node.get_children():
-
-		_collect_malware_recursive(
-			child,
-			results
-		)
-
-
-# ============================================================
-# APPLY DAMAGE
-# ============================================================
-
-func _apply_damage(target: Node) -> void:
-
-	if not is_instance_valid(target):
-		return
-
-	if target.get("is_dead") == true:
-		return
-
-	if not target.has_method("take_damage"):
-		return
-
-	var damage_amount: float = get_current_damage()
-
-	target.take_damage(
-		damage_amount
+func _is_target_eligible(target: Node) -> bool:
+	if not is_instance_valid(target) or target.get("is_dead") == true:
+		return false
+	if target.has_method("is_detected") and not bool(target.call("is_detected")):
+		return false
+	if not target is Node3D:
+		return false
+	var target_3d := target as Node3D
+	var flat_delta := Vector2(
+		target_3d.global_position.x - global_position.x,
+		target_3d.global_position.z - global_position.z
 	)
-
-	if debug_logging:
-		print(
-			"Antivirus Damage | ",
-			target.name,
-			" | -",
-			damage_amount
-		)
+	return flat_delta.length() <= get_current_range()
 
 
+# ============================================================
 # ============================================================
 # FACE TARGET
 # ============================================================
@@ -361,17 +376,26 @@ func _face_target(target: Node3D) -> void:
 # FIRE PROJECTILE
 # ============================================================
 
-func _fire_projectile(target: Node3D) -> void:
+func _fire_projectile(target: Node3D, damage_amount: float) -> bool:
 
 	if not is_instance_valid(target):
-		return
+		return false
 
-	# I create my actual Antivirus projectile scene.
-	var projectile := PROJECTILE_SCENE.instantiate()
+	# Level 3 adds an aura around the tower model and keeps firing
+	# the latest configured projectile scene.
+	var projectile_scene := level_1_projectile_scene
+	if tower_level >= 2 and level_2_projectile_scene != null:
+		projectile_scene = level_2_projectile_scene
+
+	if projectile_scene == null:
+		push_warning("Antivirus has no projectile scene configured.")
+		return false
+
+	var projectile := projectile_scene.instantiate()
 
 	if projectile == null:
 		print("ERROR: Antivirus projectile could not be created.")
-		return
+		return false
 
 	# I add the projectile to the current level so it can
 	# move independently from the Antivirus tower.
@@ -384,21 +408,26 @@ func _fire_projectile(target: Node3D) -> void:
 	if projectile_3d == null:
 		print("ERROR: Antivirus projectile is not a Node3D.")
 		projectile.queue_free()
-		return
+		return false
 
-	# I place the projectile slightly above the Antivirus.
-	projectile_3d.global_position = (
-		global_position
-		+ Vector3(0.0, 0.8, 0.0)
-	)
+	# The marker is a child of the head so the projectile begins
+	# at the visible firing point and follows the tower's facing.
+	if is_instance_valid(projectile_spawn_point):
+		# Copy position only: inheriting the marker's world basis
+		# would also copy the enlarged tower-model scale.
+		projectile_3d.global_position = projectile_spawn_point.global_position
+	else:
+		projectile_3d.global_position = global_position + Vector3(0.0, 0.8, 0.0)
 
-	# I give the projectile its owner, target, and movement speed.
+	# I give the projectile its owner, target, speed, and damage.
 	if projectile.has_method("launch"):
 
-		projectile.launch(
+		projectile.call(
+			"launch",
 			self,
 			target,
-			projectile_speed
+			projectile_speed,
+			damage_amount
 		)
 
 	else:
@@ -406,13 +435,14 @@ func _fire_projectile(target: Node3D) -> void:
 			"ERROR: Antivirus projectile does not have a launch method."
 		)
 		projectile.queue_free()
-		return
+		return false
 
 	if debug_logging:
 		print(
 			"Antivirus Projectile -> ",
 			target.name
 		)
+	return true
 
 
 # ============================================================

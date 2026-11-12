@@ -2,8 +2,117 @@
 
 [ext_resource type="Script" uid="uid://bllkgrvnf8hpt" path="res://scripts/ui/tower_hud.gd" id="1_5ilf4"]
 [ext_resource type="Texture2D" uid="uid://dcwee2oxyer2n" path="res://assets/icons/antivirus logo.png" id="2_ftq6g"]
+[ext_resource type="Texture2D" uid="uid://b4t7y1jtvnj4i" path="res://assets/icons/fast_forward_icon.svg" id="2_t51fa"]
+[ext_resource type="Texture2D" uid="uid://dvl6xeso4tc14" path="res://assets/icons/fast_forwards_icon.svg" id="3_5kpfv"]
 [ext_resource type="Texture2D" uid="uid://occ6jp0r0ll2" path="res://assets/icons/firewall logo.png" id="3_854s1"]
 [ext_resource type="Texture2D" uid="uid://b8y6bqanpasof" path="res://assets/icons/ids logo.png" id="4_k7f8u"]
+[ext_resource type="Texture2D" uid="uid://bewg3wwfx145c" path="res://assets/icons/pause.svg" id="5_mvg3x"]
+[ext_resource type="Texture2D" uid="uid://dgbuhxw4pon50" path="res://assets/icons/play_icon.svg" id="6_3lap8"]
+[ext_resource type="Texture2D" uid="uid://lqmfs5uwdcwg" path="res://assets/images/Virus (2).png" id="10_0nfaw"]
+[ext_resource type="Texture2D" uid="uid://dtdsqnma2nay8" path="res://assets/images/worm (2).png" id="11_rx3s2"]
+[ext_resource type="Texture2D" uid="uid://cr0xdjfn4ymgf" path="res://assets/images/trojan (2).png" id="12_kf603"]
+[ext_resource type="Texture2D" uid="uid://ctb6qv0lqknqq" path="res://assets/icons/hint.svg" id="13_rx3s2"]
+[ext_resource type="Texture2D" uid="uid://b5rr8nmunqhck" path="res://assets/icons/exit_icon.svg" id="14_7x44i"]
+[ext_resource type="Texture2D" uid="uid://cddic4wxda0uh" path="res://assets/images/Antivirus.png" id="14_kf603"]
+[ext_resource type="Texture2D" uid="uid://cc7wxxotnjha2" path="res://assets/icons/arrow.svg" id="14_n8spn"]
+[ext_resource type="Texture2D" uid="uid://ct7acctgtse82" path="res://assets/images/Neon Firewall Turret Bastion (1).png" id="17_cre7f"]
+[ext_resource type="Texture2D" uid="uid://b8wb2kdldtovl" path="res://assets/images/IDS.png" id="18_y43ne"]
+[ext_resource type="PackedScene" uid="uid://cmgj7feuixho4" path="res://scenes/ui/camera_view_selector.tscn" id="camera_view_selector"]
+[ext_resource type="Script" uid="uid://c8d6b8ca3r6hj" path="res://scripts/ui/encyclopedia_hud_button.gd" id="encyclopedia_button"]
+[ext_resource type="PackedScene" uid="uid://b1tq14cseso4f" path="res://scenes/ui/gameplay_view.tscn" id="gameplay_view"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mvg3x"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3lap8"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h6u11"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tghb5"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tutun"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7f8u"]
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
@@ -40,6 +149,155 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5b6f"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfxhm"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ysq7y"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dn0kv"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jni5"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fqs1"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.73006314, 1.353256, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rx013"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qq8po"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 1
+shadow_color = Color(0, 0.53333336, 1, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_so76a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_en64o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_so76a"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0dfuw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en64o"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rx3s2"]
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
@@ -135,6 +393,23 @@ expand_margin_top = 5.0
 expand_margin_right = 20.0
 expand_margin_bottom = 5.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkn2k"]
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 2.0
+content_margin_bottom = 1.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.44422638, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgm8m"]
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
 border_width_left = 2
@@ -146,6 +421,13 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cre7f"]
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7c2r"]
@@ -222,6 +504,10 @@ corner_detail = 1
 shadow_color = Color(0, 0.53333336, 1, 1)
 shadow_size = 12
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7whgs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nx6b3"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_byndi"]
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
 border_width_left = 2
@@ -229,10 +515,17 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0.53333336, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y43ne"]
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbi41"]
@@ -256,13 +549,169 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 1
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pfxhm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3lap8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_duit4"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mvg3x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v47nn"]
+bg_color = Color(0.08525338, 0.18390775, 0.38116318, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qmyi"]
+bg_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbvel"]
+bg_color = Color(0.08525338, 0.18390775, 0.38116318, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3kipm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qq8po"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1lsw"]
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.53333336, 1, 1)
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4plhy"]
+bg_color = Color(1.7808378e-06, 0.3877614, 0.38776135, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 1, 1, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxcr8"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 1, 1, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knwmr"]
+bg_color = Color(0, 0.3882353, 0.3882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 1, 1, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tokfs"]
+bg_color = Color(0.009043548, 0.032716107, 0.1048735, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.6633036, 0.66330373, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efapy"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_color = Color(0, 1, 1, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_syws4"]
+bg_color = Color(0, 0.106126174, 0.2400937, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94858456, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrsyp"]
+bg_color = Color(0.18196613, 0.003931161, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94858456, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -275,47 +724,108 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.73006314, 1.353256, 1)
+border_color = Color(0.9490196, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 1
-shadow_color = Color(0, 0.53333336, 1, 1)
-shadow_size = 8
+shadow_color = Color(1.2852538, 0, 0, 1)
+shadow_size = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t8x24"]
-bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qys33"]
+bg_color = Color(0, 0.106126174, 0.2400937, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.73006314, 1.353256, 1)
+border_color = Color(0.94858456, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 1
-shadow_color = Color(0, 0.53333336, 1, 1)
-shadow_size = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kgkm6"]
-bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0.73006314, 1.353256, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-corner_detail = 1
-shadow_color = Color(0, 0.53333336, 1, 1)
-shadow_size = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t51fa"]
 bg_color = Color(0.009043548, 0.032716107, 0.1048735, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.49049813, 3.9106234e-07, 2.8878452e-07, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xekw5"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_df2we"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jb72n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_055am"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_il53e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_507lp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u1f7g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h6u11"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njw41"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bxk5"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3u3g"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -326,8 +836,27 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 1
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
 
-[node name="TowerHUD" type="Control" unique_id=158774490 node_paths=PackedStringArray("antivirus_button", "firewall_button", "ids_button", "cpu_health_bar", "credits_value", "wave_value", "timer_value", "notification_label", "tower_info_container", "tower_info_panel", "tower_name", "tower_level", "damage_label", "range_label", "targets_label", "tower_health_label", "tower_health_bar", "upgrade_button", "remove_button")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ym4v5"]
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0, 0.53333336, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ijap"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+
+[node name="TowerHUD" type="Control" unique_id=158774490 node_paths=PackedStringArray("antivirus_button", "firewall_button", "ids_button", "cpu_health_bar", "credits_value", "wave_value", "timer_value", "notification_label", "warning_notification", "tower_info_container", "tower_info_panel", "tower_name", "tower_level", "damage_label", "range_label", "targets_label", "antivirus_description", "tower_health_label", "tower_health_bar", "upgrade_button", "remove_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -335,32 +864,81 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5ilf4")
-antivirus_button = NodePath("TowerPanel/TowerContainer/AntivirusButton")
-firewall_button = NodePath("TowerPanel/TowerContainer/FirewallButton")
-ids_button = NodePath("TowerPanel/TowerContainer/IDSButton")
+antivirus_button = NodePath("TowerPanel/TowerContainer/ButtonContainer/AntivirusButton")
+firewall_button = NodePath("TowerPanel/TowerContainer/ButtonContainer/FirewallButton")
+ids_button = NodePath("TowerPanel/TowerContainer/ButtonContainer/IDSButton")
 cpu_health_bar = NodePath("TopBar/TopBarContainer/Healt&CreditsContainer/CPUSection/CPUHealthBar")
 credits_value = NodePath("TopBar/TopBarContainer/Healt&CreditsContainer/CreditsSection/CreditsValue")
 wave_value = NodePath("TopBar/TopBarContainer/Wave&TimeContainer/WaveSection/WaveValue")
 timer_value = NodePath("TopBar/TopBarContainer/Wave&TimeContainer/TimerSection/TimerValue")
 notification_label = NodePath("NotificationLabel")
+warning_notification = NodePath("WarningNotification")
 tower_info_container = NodePath("TowerInfoContainer")
 tower_info_panel = NodePath("TowerInfoContainer/TowerInfoPanel")
-tower_name = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TowerName")
-tower_level = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TowerLevel")
-damage_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/DamageLabel")
-range_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/RangeLabel")
-targets_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TargetsLabel")
-tower_health_label = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer/TowerHealthLabel")
-tower_health_bar = NodePath("TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer/TowerHealthBar")
+tower_name = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerName")
+tower_level = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxLeft/TowerLevel")
+damage_label = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxLeft/DamageLabel")
+range_label = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight/RangeLabel")
+targets_label = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight/VboxIn/TargetsLabel")
+antivirus_description = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/AntivirusDescription")
+tower_health_label = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/HealthBarContainer2/TowerHealthLabel")
+tower_health_bar = NodePath("TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/HealthBarContainer2/TowerHealthBar")
 upgrade_button = NodePath("TowerInfoContainer/TowerInfoPanel/TowerButton/UpgradeButton")
 remove_button = NodePath("TowerInfoContainer/TowerInfoPanel/TowerButton/RemoveButton")
+speed_icons = Array[Texture2D]([ExtResource("2_t51fa"), ExtResource("3_5kpfv"), ExtResource("3_5kpfv")])
+
+[node name="GameplayView" parent="." unique_id=1421222931 instance=ExtResource("gameplay_view")]
+layout_mode = 1
+
+[node name="PauseButton" type="Button" parent="." unique_id=783419260]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.462
+anchor_top = 0.148
+anchor_right = 0.537
+anchor_bottom = 0.2
+offset_left = 0.95996094
+offset_top = 0.16000366
+offset_right = 0.95996094
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_mvg3x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3lap8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h6u11")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tghb5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tutun")
+text = "PAUSE"
+icon = ExtResource("5_mvg3x")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1059629682]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.462
+anchor_top = 0.148
+anchor_right = 0.537
+anchor_bottom = 0.2
+offset_left = 0.95996094
+offset_top = 0.16000366
+offset_right = 0.95996094
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_mvg3x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3lap8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h6u11")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tghb5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tutun")
+text = "PLAY"
+icon = ExtResource("6_3lap8")
 
 [node name="TopBar" type="Panel" parent="." unique_id=1438378934]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.113000005
-offset_bottom = -0.040008545
+offset_bottom = -5.0400085
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k7f8u")
 
@@ -372,9 +950,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -927.5
-offset_top = -36.0
+offset_top = -38.0
 offset_right = 927.5
-offset_bottom = 36.0
+offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -463,6 +1041,461 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "02:00"
 
+[node name="CameraViewSelector" parent="TopBar/TopBarContainer" unique_id=1856400466 instance=ExtResource("camera_view_selector")]
+layout_mode = 2
+
+[node name="HintButton" type="Button" parent="TopBar/TopBarContainer" unique_id=1057933762]
+visible = false
+custom_minimum_size = Vector2(70, 76)
+custom_maximum_size = Vector2(70, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Need Help?"
+theme_override_constants/icon_max_width = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_u5b6f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pfxhm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ysq7y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dn0kv")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_7jni5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1fqs1")
+toggle_mode = true
+icon = ExtResource("13_rx3s2")
+icon_alignment = 1
+
+[node name="HintDescription" type="VBoxContainer" parent="TopBar/TopBarContainer/HintButton" unique_id=1088080563]
+visible = false
+layout_mode = 0
+offset_left = 175.0
+offset_top = 394.0
+offset_right = 950.0
+offset_bottom = 594.0
+size_flags_horizontal = 3
+
+[node name="VirusHintContainer" type="HBoxContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription" unique_id=1264722594]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer" unique_id=227038740]
+visible = false
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/icon_max_width = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rx013")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_so76a")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qq8po")
+icon = ExtResource("14_7x44i")
+icon_alignment = 1
+
+[node name="MalwareArtworkPanel" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer" unique_id=1944276009]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en64o")
+
+[node name="MalwareArtwork" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/MalwareArtworkPanel" unique_id=2098643215]
+custom_minimum_size = Vector2(160, 160)
+custom_maximum_size = Vector2(160, 160)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("10_0nfaw")
+
+[node name="MalwareTitleLabel" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/MalwareArtworkPanel" unique_id=1018252866]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_so76a")
+text = "Virus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer" unique_id=4465345]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_n8spn")
+
+[node name="TowerArtworkPanel2" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer" unique_id=744797929]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en64o")
+
+[node name="TowerArtwork" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/TowerArtworkPanel2" unique_id=1203596928]
+custom_minimum_size = Vector2(140, 140)
+custom_maximum_size = Vector2(140, 140)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("14_kf603")
+
+[node name="TowerTitleLabel" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/TowerArtworkPanel2" unique_id=438333569]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(0, 0.7294118, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_so76a")
+text = "Antivirus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer" unique_id=795387723]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0dfuw")
+
+[node name="HintContent" type="VBoxContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/PanelContainer" unique_id=1051477413]
+custom_minimum_size = Vector2(250, 200)
+custom_maximum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="VirusHintTitle" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/PanelContainer/HintContent" unique_id=984274626]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_en64o")
+text = "Tips:"
+
+[node name="VirusHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/PanelContainer/HintContent" unique_id=1379664234]
+layout_mode = 2
+bbcode_enabled = true
+text = "Use the [b]Antivirus[/b] to attack the Virus. Keep towers spaced apart because a defeated Virus can damage nearby towers."
+fit_content = true
+scroll_active = false
+
+[node name="WormsHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/PanelContainer/HintContent" unique_id=981742910]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Worms move quickly and arrive in groups. Use Firewall barriers to slow or block them, and upgrade Antivirus to attack several targets."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/VirusHintContainer/PanelContainer/HintContent" unique_id=1731250677]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Trojans stay hidden until detected by an IDS. Place IDS coverage near the route, then keep Antivirus in range to attack while the Trojan is revealed."
+fit_content = true
+scroll_active = false
+
+[node name="WormsHintContainer" type="HBoxContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription" unique_id=1739476804]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer" unique_id=2002863505]
+visible = false
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/icon_max_width = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rx013")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_so76a")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qq8po")
+icon = ExtResource("14_7x44i")
+icon_alignment = 1
+
+[node name="MalwareArtworkPanel" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer" unique_id=1726722155]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en64o")
+
+[node name="MalwareArtwork" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/MalwareArtworkPanel" unique_id=1476662951]
+custom_minimum_size = Vector2(160, 140)
+custom_maximum_size = Vector2(160, 140)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("11_rx3s2")
+
+[node name="MalwareTitleLabel" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/MalwareArtworkPanel" unique_id=70391845]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_so76a")
+text = "Worms"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer" unique_id=1225176323]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_n8spn")
+
+[node name="TowerArtworkPanel2" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer" unique_id=787661920]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en64o")
+
+[node name="TowerArtwork" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/TowerArtworkPanel2" unique_id=2128847666]
+custom_minimum_size = Vector2(140, 140)
+custom_maximum_size = Vector2(140, 140)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("17_cre7f")
+
+[node name="TowerTitleLabel" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/TowerArtworkPanel2" unique_id=2051678896]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0.5176471, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_so76a")
+text = "Firewall"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer" unique_id=894675499]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0dfuw")
+
+[node name="HintContent" type="VBoxContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/PanelContainer" unique_id=1640025149]
+custom_minimum_size = Vector2(250, 200)
+custom_maximum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="VirusHintTitle" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/PanelContainer/HintContent" unique_id=1759880698]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_en64o")
+text = "Tower Description:"
+
+[node name="VirusHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/PanelContainer/HintContent" unique_id=664006304]
+layout_mode = 2
+bbcode_enabled = true
+text = "Use the [b]Antivirus[/b] to attack the Virus. Keep towers spaced apart because a defeated Virus can damage nearby towers."
+fit_content = true
+scroll_active = false
+
+[node name="WormsHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/PanelContainer/HintContent" unique_id=121850602]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Worms move quickly and arrive in groups. Use Firewall barriers to slow or block them, and upgrade Antivirus to attack several targets."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/WormsHintContainer/PanelContainer/HintContent" unique_id=204916899]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Trojans stay hidden until detected by an IDS. Place IDS coverage near the route, then keep Antivirus in range to attack while the Trojan is revealed."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanHintContainer" type="HBoxContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription" unique_id=1289531595]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer" unique_id=503335432]
+visible = false
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/icon_max_width = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rx013")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qq8po")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_so76a")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qq8po")
+icon = ExtResource("14_7x44i")
+icon_alignment = 1
+
+[node name="MalwareArtworkPanel" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer" unique_id=225225618]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en64o")
+
+[node name="MalwareArtwork" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/MalwareArtworkPanel" unique_id=646423859]
+custom_minimum_size = Vector2(150, 150)
+custom_maximum_size = Vector2(150, 150)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("12_kf603")
+
+[node name="MalwareTitleLabel" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/MalwareArtworkPanel" unique_id=1532443560]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0.7294118, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_so76a")
+text = "Trojan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer" unique_id=1643493852]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_n8spn")
+
+[node name="TowerArtworkPanel2" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer" unique_id=2031718913]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en64o")
+
+[node name="TowerArtwork" type="TextureRect" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/TowerArtworkPanel2" unique_id=1597807808]
+custom_minimum_size = Vector2(140, 150)
+custom_maximum_size = Vector2(140, 150)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("18_y43ne")
+
+[node name="TowerTitleLabel" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/TowerArtworkPanel2" unique_id=1933585033]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(0, 0.7294118, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_so76a")
+text = "Antivirus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer" unique_id=2071310963]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0dfuw")
+
+[node name="HintContent" type="VBoxContainer" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/PanelContainer" unique_id=1860644501]
+custom_minimum_size = Vector2(250, 200)
+custom_maximum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="VirusHintTitle" type="Label" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/PanelContainer/HintContent" unique_id=851223098]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_en64o")
+text = "Tower Description:"
+
+[node name="VirusHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/PanelContainer/HintContent" unique_id=1319811475]
+layout_mode = 2
+bbcode_enabled = true
+text = "Use the [b]Antivirus[/b] to attack the Virus. Keep towers spaced apart because a defeated Virus can damage nearby towers."
+fit_content = true
+scroll_active = false
+
+[node name="WormsHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/PanelContainer/HintContent" unique_id=1379625881]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Worms move quickly and arrive in groups. Use Firewall barriers to slow or block them, and upgrade Antivirus to attack several targets."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanHintText" type="RichTextLabel" parent="TopBar/TopBarContainer/HintButton/HintDescription/TrojanHintContainer/PanelContainer/HintContent" unique_id=179332829]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Trojans stay hidden until detected by an IDS. Place IDS coverage near the route, then keep Antivirus in range to attack while the Trojan is revealed."
+fit_content = true
+scroll_active = false
+
+[node name="SpeedButton" type="Button" parent="TopBar/TopBarContainer" unique_id=1538103423]
+custom_minimum_size = Vector2(110, 76)
+custom_maximum_size = Vector2(110, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mvg3x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3lap8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h6u11")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tghb5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tutun")
+text = "1x"
+
 [node name="EncyclopediaButton" type="Button" parent="TopBar/TopBarContainer" unique_id=2098845498]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -482,202 +1515,253 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_n8spn")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7x44i")
 theme_override_styles/focus = SubResource("StyleBoxFlat_ug8lc")
 text = "     ENCYCLOPEDIA    "
+script = ExtResource("encyclopedia_button")
 
 [node name="NotificationLabel" type="Label" parent="." unique_id=1845229439]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.47300002
-anchor_top = 0.22000001
-anchor_right = 0.527
-anchor_bottom = 0.26200002
-offset_left = 0.8399658
-offset_top = 0.39997864
-offset_right = -0.84002686
-offset_bottom = 0.039978027
+anchor_left = 0.437
+anchor_top = 0.215
+anchor_right = 0.565
+anchor_bottom = 0.26700002
+offset_left = -4.040039
+offset_top = 10.800003
+offset_right = -0.19995117
+offset_bottom = 9.639984
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_5kpfv")
 text = "READY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarningNotification" type="Label" parent="." unique_id=1541618616]
+visible = false
+layout_mode = 1
+offset_left = 67.0
+offset_top = 166.0
+offset_right = 335.0
+offset_bottom = 227.0
+theme_override_colors/font_color = Color(1, 0.44313726, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_lkn2k")
+text = "! WARNING !"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TowerPanel" type="Panel" parent="." unique_id=969994538]
+custom_minimum_size = Vector2(176, 531)
+custom_maximum_size = Vector2(176, 531)
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.80600005
-anchor_right = 0.41500002
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = -0.4800415
-offset_right = 0.19995117
-offset_bottom = -7.0
-grow_horizontal = 2
-grow_vertical = 0
+anchor_left = 0.012
+anchor_top = 0.48700002
+anchor_right = 0.104
+anchor_bottom = 0.97900003
+offset_left = 0.9599991
+offset_top = 0.039978027
+offset_right = 0.31999207
+offset_bottom = -0.32006836
 theme_override_styles/panel = SubResource("StyleBoxFlat_vgm8m")
 
-[node name="TowerContainer" type="HBoxContainer" parent="TowerPanel" unique_id=312609915]
+[node name="TowerContainer" type="VBoxContainer" parent="TowerPanel" unique_id=238182542]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 23.0
+offset_left = 13.0
 offset_top = 16.0
-offset_right = -19.0
-offset_bottom = -21.0
+offset_right = -13.0
+offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
-[node name="AntivirusButton" type="Button" parent="TowerPanel/TowerContainer" unique_id=2112436680]
+[node name="Label" type="Label" parent="TowerPanel/TowerContainer" unique_id=1922569879]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_cre7f")
+text = "Defense Tower"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="TowerPanel/TowerContainer" unique_id=2116857941]
+custom_minimum_size = Vector2(150, 500)
+custom_maximum_size = Vector2(150, 470)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="IDSButton" type="Button" parent="TowerPanel/TowerContainer/ButtonContainer" unique_id=283161804]
+custom_minimum_size = Vector2(150, 127)
+custom_maximum_size = Vector2(150, 127)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/icon_max_width = 90
-theme_override_font_sizes/font_size = 28
-theme_override_icons/icon = ExtResource("2_ftq6g")
-theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
-theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
-text = "Antivirus"
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-
-[node name="FirewallButton" type="Button" parent="TowerPanel/TowerContainer" unique_id=1332047793]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/icon_max_width = 100
-theme_override_font_sizes/font_size = 28
-theme_override_icons/icon = ExtResource("3_854s1")
-theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
-theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
-text = "Firewall"
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-
-[node name="IDSButton" type="Button" parent="TowerPanel/TowerContainer" unique_id=283161804]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/icon_max_width = 130
+theme_override_constants/icon_max_width = 150
 theme_override_font_sizes/font_size = 28
 theme_override_icons/icon = ExtResource("4_k7f8u")
 theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
 theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7whgs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_854s1")
 text = "IDS"
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
+[node name="IDSCostlabel" type="Label" parent="TowerPanel/TowerContainer/ButtonContainer" unique_id=1375138576]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nx6b3")
+text = "Cost: 200 sc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FirewallButton" type="Button" parent="TowerPanel/TowerContainer/ButtonContainer" unique_id=1332047793]
+custom_minimum_size = Vector2(150, 127)
+custom_maximum_size = Vector2(150, 127)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 150
+theme_override_font_sizes/font_size = 28
+theme_override_icons/icon = ExtResource("3_854s1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7whgs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_854s1")
+text = "Firewall"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="FirewallCostlabel" type="Label" parent="TowerPanel/TowerContainer/ButtonContainer" unique_id=2036655507]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nx6b3")
+text = "Cost: 150 sc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AntivirusButton" type="Button" parent="TowerPanel/TowerContainer/ButtonContainer" unique_id=2112436680]
+custom_minimum_size = Vector2(150, 127)
+custom_maximum_size = Vector2(150, 127)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 150
+theme_override_font_sizes/font_size = 28
+theme_override_icons/icon = ExtResource("2_ftq6g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftq6g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27kys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_854s1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7whgs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_854s1")
+text = "Antivirus"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="FirewallCostlabel2" type="Label" parent="TowerPanel/TowerContainer/ButtonContainer" unique_id=1934862481]
+layout_mode = 2
+text = "Cost: 100 sc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TowerInfoContainer" type="Panel" parent="." unique_id=77461069]
+custom_minimum_size = Vector2(390, 700)
+custom_maximum_size = Vector2(390, 760)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.78400004
-anchor_top = 0.36800003
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 0.7199707
-offset_top = -95.44003
+anchor_left = 0.78300005
+anchor_top = 0.27100003
+anchor_right = 0.98600006
+anchor_bottom = 0.98
+offset_left = -0.36010742
+offset_top = 66.31998
+offset_right = -0.12011719
+offset_bottom = 0.5999756
 grow_horizontal = 0
-grow_vertical = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_byndi")
 
 [node name="TowerInfoPanel" type="VBoxContainer" parent="TowerInfoContainer" unique_id=443817138]
+custom_minimum_size = Vector2(349, 663)
+custom_maximum_size = Vector2(349, 723)
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.11000001
-anchor_top = 0.056
-anchor_right = 0.89000005
-anchor_bottom = 0.94400007
-offset_left = -0.04000473
-offset_top = 0.46400452
-offset_right = 0.039978027
-offset_bottom = -0.25201416
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 23.5
+offset_right = -17.0
+offset_bottom = -13.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
 [node name="TowerInfoPanelLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel" unique_id=499439017]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_y43ne")
 text = "Tower Info"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TowerInfoContainer" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=927900306]
+[node name="AntivirusTowerInfoContainerTowerDescription" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=927900306]
+custom_minimum_size = Vector2(325, 426)
+custom_maximum_size = Vector2(325, 426)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 15
+theme_override_constants/separation = 25
 alignment = 1
 
-[node name="TowerName" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1941356041]
+[node name="TowerName" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription" unique_id=1941356041]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 26
-text = "NO TOWER SELECTED"
+text = "Antivirus"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TowerLevel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1013992417]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 26
-text = "LEVEL 1"
-vertical_alignment = 1
-
-[node name="DamageLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=132353557]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 26
-text = "DAMAGE: 25"
-vertical_alignment = 1
-
-[node name="RangeLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=979960984]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 26
-text = "RANGE: 10"
-vertical_alignment = 1
-
-[node name="TargetsLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1360621329]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 26
-text = "TARGETS: 1"
-vertical_alignment = 1
-
-[node name="HealthBarContainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=1273702437]
+[node name="HealthBarContainer2" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription" unique_id=1538496897]
 layout_mode = 2
 
-[node name="TowerHealthLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer" unique_id=451498215]
+[node name="TowerHealthLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/HealthBarContainer2" unique_id=451498215]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 20
 text = "HEALTH:   "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TowerHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/HealthBarContainer" unique_id=110547204]
+[node name="TowerHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/HealthBarContainer2" unique_id=110547204]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -689,20 +1773,591 @@ theme_override_styles/background = SubResource("StyleBoxFlat_fbi41")
 theme_override_styles/fill = SubResource("StyleBoxFlat_1h44s")
 value = 100.0
 
-[node name="TowerDescription" type="Label" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer" unique_id=547395063]
+[node name="TowerInfoCategory" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription" unique_id=1998446532]
+custom_minimum_size = Vector2(325, 100)
+custom_maximum_size = Vector2(325, 75)
 layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="VboxLeft" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=1726018170]
+custom_minimum_size = Vector2(143, 103)
+custom_maximum_size = Vector2(143, 103)
+layout_mode = 2
+
+[node name="TowerLevel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxLeft" unique_id=1013992417]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "LEVEL 1"
+vertical_alignment = 1
+
+[node name="DamageLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxLeft" unique_id=132353557]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "DAMAGE: 25"
+vertical_alignment = 1
+
+[node name="VboxRight" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=1651491582]
+custom_minimum_size = Vector2(157, 103)
+custom_maximum_size = Vector2(157, 103)
+layout_mode = 2
+
+[node name="RangeLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight" unique_id=979960984]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "RANGE: 10"
+vertical_alignment = 1
+
+[node name="VboxIn" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight" unique_id=118692677]
+custom_minimum_size = Vector2(160, 65)
+custom_maximum_size = Vector2(160, 65)
+layout_mode = 2
+
+[node name="TargetsLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight/VboxIn" unique_id=1360621329]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "TARGETS: 1"
+vertical_alignment = 1
+
+[node name="TowerDescription" type="Label" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription" unique_id=1883081538]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "DESCRIPTION:"
+vertical_alignment = 1
+
+[node name="AntivirusDescription" type="RichTextLabel" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription" unique_id=165514224]
+custom_minimum_size = Vector2(300, 80)
+custom_maximum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 18
+text = "Attacks malware in range. Upgrades improve damage, reach, and target count.
+Trojans must be detected by an IDS first."
+
+[node name="FirewallTowerInfoContainerTowerDescription" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=413700902]
+visible = false
+custom_minimum_size = Vector2(349, 426)
+custom_maximum_size = Vector2(349, 540)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="TowerName" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=1679562260]
+layout_mode = 2
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 26
-text = "Description:
+text = "FIREWALL"
+horizontal_alignment = 1
+vertical_alignment = 1
 
+[node name="HealthBarContainer2" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=1251084341]
+layout_mode = 2
 
-"
+[node name="TowerHealthLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/HealthBarContainer2" unique_id=931773253]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "HEALTH:   "
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="TowerInfoContainer/TowerInfoPanel/TowerInfoContainer/TowerDescription" unique_id=2092252310]
-layout_mode = 0
-offset_left = -0.5
-offset_top = 39.5
-offset_right = 324.5
-offset_bottom = 79.5
+[node name="TowerHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/HealthBarContainer2" unique_id=2062205356]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_fbi41")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1h44s")
+value = 100.0
+
+[node name="HBoxTowerStatContainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=648431040]
+layout_mode = 2
+
+[node name="TowerLevel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/HBoxTowerStatContainer" unique_id=443554827]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "LEVEL: 1"
+vertical_alignment = 1
+
+[node name="SlowEffect" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/HBoxTowerStatContainer" unique_id=589508231]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "Slow Effect: 10%"
+vertical_alignment = 1
+
+[node name="BarrierLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=454714208]
+custom_minimum_size = Vector2(349, 27)
+custom_maximum_size = Vector2(349, 27)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pfxhm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3lap8")
+text = "Barriers:"
+vertical_alignment = 1
+
+[node name="TowerInfoCategory" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=1250435840]
+custom_minimum_size = Vector2(349, 150)
+custom_maximum_size = Vector2(349, 150)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="NoBarrierLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=655772467]
+custom_minimum_size = Vector2(349, 150)
+custom_maximum_size = Vector2(349, 150)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_duit4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mvg3x")
+text = "No Active Barriers"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FrontHBoxBarrierContainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=324605931]
+visible = false
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(349, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxBarrier" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer" unique_id=1183676345]
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(349, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="BarrierLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier" unique_id=1069168956]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Barrier Health:"
+vertical_alignment = 1
+
+[node name="BarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier" unique_id=290905232]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(349, 27)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_v47nn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+value = 100.0
+
+[node name="BarrierCapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier" unique_id=1651964249]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Blocked:"
+vertical_alignment = 1
+
+[node name="CapacityCOntainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier" unique_id=844355575]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CapicityBarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier/CapacityCOntainer" unique_id=193093777]
+custom_minimum_size = Vector2(80, 27)
+custom_maximum_size = Vector2(200, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_rbvel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+
+[node name="CapacityWarningIcon" type="TextureRect" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier/CapacityCOntainer" unique_id=1302182416]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/FrontHBoxBarrierContainer/HBoxBarrier/CapacityCOntainer" unique_id=2044880161]
+custom_minimum_size = Vector2(52, 23)
+custom_maximum_size = Vector2(100, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10 / 10"
+
+[node name="LeftHBoxBarrierContainer2" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=1894323112]
+visible = false
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(325, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxBarrier" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2" unique_id=56413560]
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(325, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="BarrierLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier" unique_id=1328988958]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Barrier Health:"
+vertical_alignment = 1
+
+[node name="BarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier" unique_id=1285726420]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_v47nn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+value = 100.0
+
+[node name="BarrierCapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier" unique_id=2077191308]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Blocked:"
+vertical_alignment = 1
+
+[node name="CapacityCOntainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier" unique_id=1818110709]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CapicityBarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier/CapacityCOntainer" unique_id=134743753]
+custom_minimum_size = Vector2(80, 27)
+custom_maximum_size = Vector2(200, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_rbvel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+
+[node name="CapacityWarningIcon" type="TextureRect" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier/CapacityCOntainer" unique_id=1454426737]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/LeftHBoxBarrierContainer2/HBoxBarrier/CapacityCOntainer" unique_id=245249524]
+custom_minimum_size = Vector2(52, 23)
+custom_maximum_size = Vector2(100, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10 / 10"
+
+[node name="RightHBoxBarrierContainer3" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=968235888]
+visible = false
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(325, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxBarrier" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3" unique_id=1241276794]
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(325, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="BarrierLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier" unique_id=687755631]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Barrier Health:"
+vertical_alignment = 1
+
+[node name="BarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier" unique_id=1776929242]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_v47nn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+value = 100.0
+
+[node name="BarrierCapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier" unique_id=758937066]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Barrier Capacity:"
+vertical_alignment = 1
+
+[node name="CapacityCOntainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier" unique_id=1405570582]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CapicityBarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier/CapacityCOntainer" unique_id=87513166]
+custom_minimum_size = Vector2(80, 27)
+custom_maximum_size = Vector2(200, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_rbvel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+
+[node name="CapacityWarningIcon" type="TextureRect" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier/CapacityCOntainer" unique_id=464378711]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/RightHBoxBarrierContainer3/HBoxBarrier/CapacityCOntainer" unique_id=208140953]
+custom_minimum_size = Vector2(52, 23)
+custom_maximum_size = Vector2(100, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10 / 10"
+
+[node name="BackHBoxBarrierContainer4" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=1731227572]
+visible = false
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(325, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxBarrier" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4" unique_id=1931061919]
+custom_minimum_size = Vector2(160, 150)
+custom_maximum_size = Vector2(325, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="BarrierLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier" unique_id=1959177409]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Barrier Health:"
+vertical_alignment = 1
+
+[node name="BarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier" unique_id=1992251647]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_v47nn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+value = 100.0
+
+[node name="BarrierCapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier" unique_id=833805598]
+custom_minimum_size = Vector2(160, 41)
+custom_maximum_size = Vector2(325, 41)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Barrier Capacity:"
+vertical_alignment = 1
+
+[node name="CapacityCOntainer" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier" unique_id=1189149644]
+custom_minimum_size = Vector2(160, 27)
+custom_maximum_size = Vector2(325, 27)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CapicityBarrierHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier/CapacityCOntainer" unique_id=1299366130]
+custom_minimum_size = Vector2(80, 27)
+custom_maximum_size = Vector2(200, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_rbvel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qmyi")
+
+[node name="CapacityWarningIcon" type="TextureRect" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier/CapacityCOntainer" unique_id=173679357]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CapacityLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription/TowerInfoCategory/BackHBoxBarrierContainer4/HBoxBarrier/CapacityCOntainer" unique_id=853354128]
+custom_minimum_size = Vector2(52, 23)
+custom_maximum_size = Vector2(100, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10 / 10"
+
+[node name="TowerDescription" type="Label" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=827476520]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "DESCRIPTION:"
+vertical_alignment = 1
+
+[node name="FirewallDescription" type="RichTextLabel" parent="TowerInfoContainer/TowerInfoPanel/FirewallTowerInfoContainerTowerDescription" unique_id=1703987022]
+custom_minimum_size = Vector2(300, 80)
+custom_maximum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3kipm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qq8po")
+text = "Slows nearby malware and blocks it at four barriers. Each barrier has separate capacity and health; broken barriers regenerate."
+
+[node name="IDSTowerInfoContainerTowerDescription" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=165053192]
+visible = false
+custom_minimum_size = Vector2(325, 426)
+custom_maximum_size = Vector2(325, 426)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="TowerName" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription" unique_id=585689061]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 26
+text = "Intrusion Detection
+System"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthBarContainer2" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription" unique_id=822518100]
+layout_mode = 2
+
+[node name="TowerHealthLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/HealthBarContainer2" unique_id=1138756120]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "HEALTH:   "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerHealthBar" type="ProgressBar" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/HealthBarContainer2" unique_id=1029666716]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_fbi41")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1h44s")
+value = 100.0
+
+[node name="TowerInfoCategory" type="HBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription" unique_id=387117412]
+custom_minimum_size = Vector2(325, 100)
+custom_maximum_size = Vector2(325, 75)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VboxLeft" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=2007081146]
+custom_minimum_size = Vector2(143, 103)
+custom_maximum_size = Vector2(143, 103)
+layout_mode = 2
+
+[node name="TowerLevel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/TowerInfoCategory/VboxLeft" unique_id=1313229482]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "LEVEL: 1"
+vertical_alignment = 1
+
+[node name="RangeLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/TowerInfoCategory/VboxLeft" unique_id=1564866861]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Range: 10"
+vertical_alignment = 1
+
+[node name="VboxRight" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/TowerInfoCategory" unique_id=1268918061]
+custom_minimum_size = Vector2(157, 103)
+custom_maximum_size = Vector2(157, 103)
+layout_mode = 2
+
+[node name="ScanTimeLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight" unique_id=991921387]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Scan Time: 8s"
+vertical_alignment = 1
+
+[node name="TargetsLabel" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription/TowerInfoCategory/VboxRight" unique_id=1541857426]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Scan Target: 1"
+vertical_alignment = 1
+
+[node name="TowerDescription" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription" unique_id=1642906058]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "DESCRIPTION:"
+vertical_alignment = 1
+
+[node name="IDSDescription" type="RichTextLabel" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription" unique_id=1455821508]
+custom_minimum_size = Vector2(300, 80)
+custom_maximum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 18
+text = "Scans for hidden Trojans and reveals them temporarily. Antivirus can attack them while detected and in range."
 
 [node name="TowerButton" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=478764921]
 custom_minimum_size = Vector2(0, 150)
@@ -714,12 +2369,13 @@ alignment = 1
 [node name="UpgradeButton" type="Button" parent="TowerInfoContainer/TowerInfoPanel/TowerButton" unique_id=895271147]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+theme_override_colors/font_outline_color = Color(0, 0.2678222, 0.523897, 1)
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
@@ -728,21 +2384,22 @@ theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.4)
 theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_k1lsw")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sauiu")
-theme_override_styles/hover = SubResource("StyleBoxFlat_t8x24")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kgkm6")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_t51fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4plhy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bxcr8")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knwmr")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tokfs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_efapy")
 text = "UPGRADE"
 
 [node name="RemoveButton" type="Button" parent="TowerInfoContainer/TowerInfoPanel/TowerButton" unique_id=214147838]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+theme_override_colors/font_color = Color(0.93861526, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9372549, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.9372549, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9372549, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9372549, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.3987942, 0, 0, 1)
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
@@ -750,16 +2407,737 @@ theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.4)
 theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxFlat_k1lsw")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sauiu")
-theme_override_styles/hover = SubResource("StyleBoxFlat_t8x24")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kgkm6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_syws4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xrsyp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sauiu")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qys33")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t51fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sauiu")
 text = "REMOVE TOWER"
 
-[connection signal="pressed" from="TopBar/TopBarContainer/EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]
-[connection signal="button_down" from="TowerPanel/TowerContainer/AntivirusButton" to="." method="_on_antivirus_button_button_down"]
-[connection signal="button_down" from="TowerPanel/TowerContainer/FirewallButton" to="." method="_on_firewall_button_button_down"]
-[connection signal="button_down" from="TowerPanel/TowerContainer/IDSButton" to="." method="_on_ids_button_button_down"]
+[node name="MalwareButtonPanel" type="Panel" parent="." unique_id=972299579]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(240, 70)
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042000003
+anchor_top = 0.21300001
+anchor_right = 0.16700001
+anchor_bottom = 0.27800003
+offset_left = -0.640007
+offset_top = -0.040008545
+offset_right = -0.64001465
+offset_bottom = -0.24002075
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xekw5")
+
+[node name="MalwareWarningContainer" type="BoxContainer" parent="MalwareButtonPanel" unique_id=1279073533]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(240, 70)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VirusButton" type="Button" parent="MalwareButtonPanel/MalwareWarningContainer" unique_id=1410232052]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_df2we")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jb72n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_055am")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_il53e")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_507lp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u1f7g")
+icon_alignment = 1
+
+[node name="VirusImg" type="TextureRect" parent="MalwareButtonPanel/MalwareWarningContainer/VirusButton" unique_id=806316568]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.5
+offset_top = 5.0
+offset_right = -5.5
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_0nfaw")
+expand_mode = 1
+flip_h = true
+
+[node name="WormButton" type="Button" parent="MalwareButtonPanel/MalwareWarningContainer" unique_id=1958324637]
+custom_minimum_size = Vector2(70, 60)
+custom_maximum_size = Vector2(70, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_df2we")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jb72n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_055am")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_il53e")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_507lp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u1f7g")
+
+[node name="WormImg" type="TextureRect" parent="MalwareButtonPanel/MalwareWarningContainer/WormButton" unique_id=1909910556]
+custom_minimum_size = Vector2(60, 50)
+custom_maximum_size = Vector2(60, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.5
+offset_top = 10.0
+offset_right = -0.5
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_rx3s2")
+expand_mode = 1
+flip_h = true
+
+[node name="TrojanButton" type="Button" parent="MalwareButtonPanel/MalwareWarningContainer" unique_id=432333010]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_df2we")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jb72n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_055am")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_il53e")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_507lp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u1f7g")
+
+[node name="TrojanImg" type="TextureRect" parent="MalwareButtonPanel/MalwareWarningContainer/TrojanButton" unique_id=1134993181]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.5
+offset_top = 5.0
+offset_right = -5.5
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_kf603")
+expand_mode = 1
+flip_h = true
+
+[node name="MalwareTypeContainer" type="Panel" parent="." unique_id=1806619881]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.104
+anchor_top = 0.70100003
+anchor_right = 0.25
+anchor_bottom = 0.78400004
+offset_left = 9.319992
+offset_top = -0.08001709
+offset_right = 6.0
+offset_bottom = -2.7200317
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h6u11")
+
+[node name="MalwareType" type="HBoxContainer" parent="MalwareTypeContainer" unique_id=988875027]
+custom_minimum_size = Vector2(174, 73)
+custom_maximum_size = Vector2(345, 73)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.112
+anchor_right = 1.241
+anchor_bottom = 0.933
+offset_left = 2.5
+offset_top = 0.031999588
+offset_right = 0.019989014
+offset_bottom = -0.037002563
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="VirusButton" type="TextureButton" parent="MalwareTypeContainer/MalwareType" unique_id=2021319340]
+custom_minimum_size = Vector2(87, 73)
+custom_maximum_size = Vector2(87, 73)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10)
+
+[node name="Virus" type="PanelContainer" parent="MalwareTypeContainer/MalwareType/VirusButton" unique_id=238863165]
+custom_minimum_size = Vector2(87, 73)
+custom_maximum_size = Vector2(87, 73)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_njw41")
+
+[node name="Virus" type="TextureRect" parent="MalwareTypeContainer/MalwareType/VirusButton/Virus" unique_id=1319042273]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("10_0nfaw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WormsButton" type="TextureButton" parent="MalwareTypeContainer/MalwareType" unique_id=2077096363]
+custom_minimum_size = Vector2(87, 73)
+custom_maximum_size = Vector2(87, 73)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10)
+
+[node name="Worms" type="PanelContainer" parent="MalwareTypeContainer/MalwareType/WormsButton" unique_id=783394282]
+custom_minimum_size = Vector2(87, 73)
+custom_maximum_size = Vector2(87, 73)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.5
+offset_right = -1.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bxk5")
+
+[node name="worms" type="TextureRect" parent="MalwareTypeContainer/MalwareType/WormsButton/Worms" unique_id=289625585]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("11_rx3s2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TrojanButton" type="TextureButton" parent="MalwareTypeContainer/MalwareType" unique_id=861253728]
+custom_minimum_size = Vector2(87, 73)
+custom_maximum_size = Vector2(87, 73)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10)
+
+[node name="Trojan" type="PanelContainer" parent="MalwareTypeContainer/MalwareType/TrojanButton" unique_id=1332618902]
+custom_minimum_size = Vector2(87, 73)
+custom_maximum_size = Vector2(87, 73)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_njw41")
+
+[node name="trojan" type="TextureRect" parent="MalwareTypeContainer/MalwareType/TrojanButton/Trojan" unique_id=333903230]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("12_kf603")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MalwareInfoContainer" type="Panel" parent="." unique_id=1129902265]
+custom_minimum_size = Vector2(781, 200)
+custom_maximum_size = Vector2(781, 200)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.109000005
+anchor_top = 0.77000004
+anchor_right = 0.51900005
+anchor_bottom = 0.97800004
+offset_left = -0.28001404
+offset_top = 12.399963
+offset_right = -6.4801025
+offset_bottom = -12.23999
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g3u3g")
+
+[node name="MalwareInfoPanel" type="HBoxContainer" parent="MalwareInfoContainer" unique_id=403734041]
+custom_minimum_size = Vector2(775, 200)
+custom_maximum_size = Vector2(775, 200)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirusInfoContainer" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel" unique_id=2091117977]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="MalwareArtworkPanel" type="PanelContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer" unique_id=1119972365]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ym4v5")
+
+[node name="MalwareArtwork" type="TextureRect" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareArtworkPanel" unique_id=562056999]
+custom_minimum_size = Vector2(160, 160)
+custom_maximum_size = Vector2(160, 160)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("10_0nfaw")
+
+[node name="MalwareTitleLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareArtworkPanel" unique_id=1510749456]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_2ijap")
+text = "Virus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MalwareStats" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer" unique_id=1614678105]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="InfoHeading" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats" unique_id=1062061047]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Info:"
+
+[node name="StatsColumns" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats" unique_id=1715614541]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 50
+
+[node name="VitalsColumn" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns" unique_id=763362057]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HealthRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/VitalsColumn" unique_id=564319240]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HealthLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/VitalsColumn/HealthRow" unique_id=893586577]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Health:"
+
+[node name="HealthValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/VitalsColumn/HealthRow" unique_id=1783618093]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "100 HP"
+
+[node name="SpeedRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/VitalsColumn" unique_id=1113569866]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/VitalsColumn/SpeedRow" unique_id=1955432258]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Speed:"
+
+[node name="SpeedValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/VitalsColumn/SpeedRow" unique_id=1699551915]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "5"
+
+[node name="ThreatColumn" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns" unique_id=752552709]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DamageRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn" unique_id=657880895]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DamageLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn/DamageRow" unique_id=1009119200]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "CPU Damage:"
+
+[node name="DamageValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn/DamageRow" unique_id=1397688024]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "10"
+
+[node name="CounterRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn" unique_id=498472383]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=1758641960]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Counter:"
+
+[node name="AntivirusCounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=648122379]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7293979, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Antivirus,"
+
+[node name="FirewallCounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=710751145]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5179158, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Firewall"
+
+[node name="MalwareDescription" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats" unique_id=663321658]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DescriptionHeading" type="RichTextLabel" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/MalwareDescription" unique_id=408167007]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+text = "Description"
+fit_content = true
+scroll_active = false
+
+[node name="DescriptionText" type="RichTextLabel" parent="MalwareInfoContainer/MalwareInfoPanel/VirusInfoContainer/MalwareStats/MalwareDescription" unique_id=473537710]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+text = "A [b]Virus[/b] has balanced health and speed. When defeated, it can damage nearby towers. In real systems, a virus attaches to a host file or program and spreads when that host is run or shared."
+fit_content = true
+scroll_active = false
+
+[node name="WormsInfoContainer" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel" unique_id=1457924728]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="MalwareArtworkPanel" type="PanelContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer" unique_id=19765653]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ym4v5")
+
+[node name="MalwareArtwork" type="TextureRect" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareArtworkPanel" unique_id=395254984]
+custom_minimum_size = Vector2(170, 160)
+custom_maximum_size = Vector2(170, 160)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("11_rx3s2")
+expand_mode = 5
+
+[node name="MalwareTitleLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareArtworkPanel" unique_id=1509483880]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_2ijap")
+text = "Worms"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MalwareStats" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer" unique_id=789823571]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="InfoHeading" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats" unique_id=196631615]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Info:"
+
+[node name="StatsColumns" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats" unique_id=1236357511]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 50
+
+[node name="VitalsColumn" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns" unique_id=2117059930]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HealthRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/VitalsColumn" unique_id=185890884]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HealthLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/VitalsColumn/HealthRow" unique_id=1301184687]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Health:"
+
+[node name="HealthValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/VitalsColumn/HealthRow" unique_id=1423562912]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "50 HP"
+
+[node name="SpeedRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/VitalsColumn" unique_id=236082289]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/VitalsColumn/SpeedRow" unique_id=2136300665]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Speed:"
+
+[node name="SpeedValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/VitalsColumn/SpeedRow" unique_id=934529565]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "8"
+
+[node name="ThreatColumn" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns" unique_id=591116713]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DamageRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn" unique_id=2137714550]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DamageLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn/DamageRow" unique_id=16761544]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "CPU Damage:"
+
+[node name="DamageValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn/DamageRow" unique_id=1724804985]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "5"
+
+[node name="CounterRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn" unique_id=638046449]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=551018823]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Counter:"
+
+[node name="FirewallCounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=2009281600]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5179158, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Firewall,"
+
+[node name="AntivirusCounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=495538137]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7293979, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Antivirus"
+
+[node name="MalwareDescription" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats" unique_id=1837203807]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DescriptionHeading" type="RichTextLabel" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/MalwareDescription" unique_id=2094415729]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+text = "Description"
+fit_content = true
+scroll_active = false
+
+[node name="DescriptionText" type="RichTextLabel" parent="MalwareInfoContainer/MalwareInfoPanel/WormsInfoContainer/MalwareStats/MalwareDescription" unique_id=585903084]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+text = "A [b]Worm[/b] is a fast, low-health malware that arrives in groups. Real computer worms replicate and spread between systems, often across networks. Antivirus can attack them in range; Firewalls may slow or block them."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanInfoContainer" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel" unique_id=1037326309]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="MalwareArtworkPanel" type="PanelContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer" unique_id=603763387]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ym4v5")
+
+[node name="MalwareArtwork" type="TextureRect" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareArtworkPanel" unique_id=1050952758]
+custom_minimum_size = Vector2(160, 160)
+custom_maximum_size = Vector2(160, 160)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("12_kf603")
+expand_mode = 5
+
+[node name="MalwareTitleLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareArtworkPanel" unique_id=19934813]
+custom_minimum_size = Vector2(180, 30)
+custom_maximum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_position = Vector2(20, 15)
+theme_override_colors/font_color = Color(1, 0.8724542, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_2ijap")
+text = "Trojan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MalwareStats" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer" unique_id=264207391]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="InfoHeading" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats" unique_id=707346222]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Info:"
+
+[node name="StatsColumns" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats" unique_id=79200959]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 50
+
+[node name="VitalsColumn" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns" unique_id=998478548]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HealthRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/VitalsColumn" unique_id=2080057651]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HealthLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/VitalsColumn/HealthRow" unique_id=1851398364]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Health:"
+
+[node name="HealthValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/VitalsColumn/HealthRow" unique_id=67254942]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "200 HP"
+
+[node name="SpeedRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/VitalsColumn" unique_id=189100980]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/VitalsColumn/SpeedRow" unique_id=2021698063]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Speed:"
+
+[node name="SpeedValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/VitalsColumn/SpeedRow" unique_id=849684972]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "3"
+
+[node name="ThreatColumn" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns" unique_id=550021554]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DamageRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn" unique_id=1301930712]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DamageLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn/DamageRow" unique_id=627819377]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "CPU Damage:"
+
+[node name="DamageValue" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn/DamageRow" unique_id=1425604376]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "20"
+
+[node name="CounterRow" type="HBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn" unique_id=479221869]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=1168727462]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Counter:"
+
+[node name="IDSCounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=1123958604]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "IDS,"
+
+[node name="AntivirusCounterLabel" type="Label" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/StatsColumns/ThreatColumn/CounterRow" unique_id=66398271]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7293979, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Antivirus"
+
+[node name="MalwareDescription" type="VBoxContainer" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats" unique_id=1937746624]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DescriptionHeading" type="RichTextLabel" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/MalwareDescription" unique_id=204312564]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+text = "Description"
+fit_content = true
+scroll_active = false
+
+[node name="DescriptionText" type="RichTextLabel" parent="MalwareInfoContainer/MalwareInfoPanel/TrojanInfoContainer/MalwareStats/MalwareDescription" unique_id=1632357142]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+text = "A [b]Trojan[/b] is durable and slow, and stays hidden until an IDS detects it. Real Trojans disguise themselves as legitimate software and do not inherently self-replicate. Antivirus can attack one only while it is detected and in range."
+fit_content = true
+scroll_active = false
+
+[connection signal="button_down" from="TowerPanel/TowerContainer/ButtonContainer/IDSButton" to="." method="_on_ids_button_button_down"]
+[connection signal="button_down" from="TowerPanel/TowerContainer/ButtonContainer/FirewallButton" to="." method="_on_firewall_button_button_down"]
+[connection signal="button_down" from="TowerPanel/TowerContainer/ButtonContainer/AntivirusButton" to="." method="_on_antivirus_button_button_down"]
 [connection signal="pressed" from="TowerInfoContainer/TowerInfoPanel/TowerButton/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="TowerInfoContainer/TowerInfoPanel/TowerButton/RemoveButton" to="." method="_on_remove_button_pressed"]

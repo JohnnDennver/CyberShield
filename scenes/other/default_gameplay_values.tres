@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="GameplayValueProfile" format=3 uid="uid://cfxhflrcqa8w8"]
+
+[ext_resource type="Script" uid="uid://b4srcnfqqybyy" path="res://scripts/core/gameplay_value_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+wave_durations = Array[float]([30.0, 50.0, 70.0, 80.0, 120.0])
+virus_speed = 1.0
+virus_infection_radius = 3.0
+worm_speed = 1.5
+worm_hitbox_scale = 1.0
+trojan_speed = 0.5
+trojan_warning_pulse_min_scale = 0.5
+trojan_warning_pulse_max_scale = 1.0
+antivirus_level_2_range = 4.5
+antivirus_level_3_range = 5.0
+antivirus_level_2_targets = 1
+antivirus_level_3_targets = 3
+antivirus_projectile_speed = 10.0
+antivirus_level_1_model_size = 1.5
+antivirus_level_2_model_size = 1.6
+antivirus_level_3_model_size = 1.7
+firewall_level_1_capacity_per_barrier = 8
+firewall_level_2_capacity_per_barrier = 10
+firewall_level_1_model_size = 3.0
+firewall_level_2_model_size = 3.1
+firewall_level_3_model_size = 3.2
+ids_level_1_range = 4.0
+ids_level_2_range = 4.0
+ids_level_3_range = 5.0
+ids_level_1_model_size = 2.5
+ids_level_2_model_size = 2.6
+ids_level_3_model_size = 2.7
+ids_radius_effect_refresh_interval = 2.0

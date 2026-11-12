@@ -22,9 +22,18 @@ extends Node3D
 @export var victory_ui: Control
 @export var defeat_ui: Control
 
+@export_group("Master Gameplay Configuration")
+@export var gameplay_config: GameplayValueProfile = preload(
+	"res://scenes/other/default_gameplay_values.tres"
+)
+
 
 var game_over: bool = false
 var victory: bool = false
+
+
+func get_gameplay_config() -> GameplayValueProfile:
+	return gameplay_config
 
 
 func _ready() -> void:
@@ -48,14 +57,7 @@ func _ready() -> void:
 
 
 	# I find the CPU used by the current level.
-	var cpu := get_tree().current_scene.get_node_or_null(
-		"CPUModel"
-	)
-
-	if cpu == null:
-		cpu = get_tree().current_scene.get_node_or_null(
-			"CPU"
-		)
+	var cpu := _get_level_cpu()
 
 	if is_instance_valid(cpu):
 		if cpu.has_signal("cpu_destroyed"):
@@ -127,7 +129,10 @@ func _on_cpu_destroyed() -> void:
 	_hide_gameplay_hud()
 
 	if is_instance_valid(defeat_ui):
-		defeat_ui.visible = true
+		if defeat_ui.has_method("show_defeat"):
+			defeat_ui.call("show_defeat")
+		else:
+			defeat_ui.visible = true
 
 		print("DEFEAT UI SHOWN")
 	else:
@@ -150,25 +155,18 @@ func _on_all_waves_completed() -> void:
 
 	# I verify that the CPU survived before allowing
 	# me to win the level.
-	var cpu := get_tree().current_scene.get_node_or_null(
-		"CPUModel"
-	)
+	var cpu := _get_level_cpu()
+	if not is_instance_valid(cpu):
+		print("VICTORY CANCELLED - CPU NOT FOUND")
+		return
 
-	if cpu == null:
-		cpu = get_tree().current_scene.get_node_or_null(
-			"CPU"
-		)
-
-	if is_instance_valid(cpu):
-		var destroyed = cpu.get(
-			"is_destroyed"
-		)
-
-		if destroyed == true:
-			print(
-				"VICTORY CANCELLED - CPU IS DESTROYED"
-			)
-			return
+	var destroyed: Variant = cpu.get("is_destroyed")
+	if typeof(destroyed) != TYPE_BOOL:
+		print("VICTORY CANCELLED - CPU DESTRUCTION STATE NOT FOUND")
+		return
+	if destroyed:
+		print("VICTORY CANCELLED - CPU IS DESTROYED")
+		return
 
 	victory = true
 
@@ -247,6 +245,17 @@ func _stop_wave_manager() -> void:
 		print(
 			"WAVE MANAGER PROCESS STOPPED"
 		)
+
+
+func _get_level_cpu() -> Node:
+	var current_scene := get_tree().current_scene
+	if not is_instance_valid(current_scene):
+		return null
+
+	var cpu := current_scene.get_node_or_null("CPUModel")
+	if not is_instance_valid(cpu):
+		cpu = current_scene.get_node_or_null("CPU")
+	return cpu
 
 
 # ============================================================

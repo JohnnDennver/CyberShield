@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c5ewm7y1lsub4"]
+
+[ext_resource type="PackedScene" uid="uid://ci5ljc10u6ayf" path="res://assets/models/pathwalk.glb" id="1_r07fj"]
+
+[node name="Pathwalk" type="Node3D" unique_id=691993616]
+
+[node name="pathwalk" parent="." unique_id=1473295781 instance=ExtResource("1_r07fj")]

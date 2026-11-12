@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://c17mle5vos5hc"]
-
-[ext_resource type="PackedScene" uid="uid://ci5ljc10u6ayf" path="res://assets/models/pathwalk.glb" id="1_p43ag"]
-
-[node name="Node3D" type="Node3D" unique_id=1643600965]
-
-[node name="pathwalk" parent="." unique_id=1537044987 instance=ExtResource("1_p43ag")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.3, 0)

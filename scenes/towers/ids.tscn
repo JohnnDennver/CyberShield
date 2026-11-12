@@ -3,28 +3,60 @@
 [ext_resource type="PackedScene" uid="uid://c6nvn7n1wufmc" path="res://scenes/towers/base_tower.tscn" id="1_vsn4r"]
 [ext_resource type="Script" uid="uid://colilvlinpf81" path="res://scripts/towers/ids.gd" id="2_xpbjt"]
 [ext_resource type="PackedScene" uid="uid://nmjtj1b8yij0" path="res://assets/models/ids.glb" id="3_xpbjt"]
+[ext_resource type="Shader" uid="uid://cafxv2ro1g5h8" path="res://scenes/effects/IDS_Effects/circle_shader.tres" id="4_y8ruj"]
+[ext_resource type="ArrayMesh" uid="uid://r710l8lsfv8w" path="res://scenes/effects/IDS_Effects/Circle_Mesh1.obj" id="5_m5wxy"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_xpbjt"]
 height = 1.0
-radius = 4.0
+radius = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+render_priority = 0
+shader = ExtResource("4_y8ruj")
+shader_parameter/Circle_Color = Color(0, 1, 0.98758966, 1)
+shader_parameter/Extra_Opacity = 0.110000005225
+shader_parameter/Speed = Vector2(1, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_TowerSelection"]
+size = Vector3(1.5, 1.5, 1.5)
 
 [node name="IDS" unique_id=929239346 instance=ExtResource("1_vsn4r")]
 script = ExtResource("2_xpbjt")
-level_1_detection_range = 20.0
-level_2_detection_range = 25.0
-level_3_detection_range = 30.0
-level_1_scan_time = 2.0
-level_2_scan_time = 1.0
-level_3_scan_time = 0.5
-level_1_max_trojans = 1
-level_2_max_trojans = 3
-level_3_max_trojans = 5
+debug_logging = false
 
 [node name="ids" parent="." index="0" unique_id=1251643706 instance=ExtResource("3_xpbjt")]
-transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0, 0, 0)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="." index="1" unique_id=1474994211]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1700839852]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42875195, 0)
 shape = SubResource("CylinderShape3D_xpbjt")
+
+[node name="IDSEffects" type="Node3D" parent="Area3D" index="1" unique_id=1151756232]
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0.13126147, 0)
+
+[node name="CircleMesh1" type="MeshInstance3D" parent="Area3D/IDSEffects" index="0" unique_id=789534235]
+transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 1, 0, -0.29535854, 0)
+material_override = SubResource("ShaderMaterial_r3fl7")
+mesh = ExtResource("5_m5wxy")
+
+[node name="TowerSelectionArea" type="Area3D" parent="." index="2" unique_id=457783106]
+collision_layer = 2
+collision_mask = 0
+input_ray_pickable = false
+monitoring = false
+
+[node name="SelectionCollisionShape" type="CollisionShape3D" parent="TowerSelectionArea" index="0" unique_id=1417251217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_TowerSelection")
+
+[node name="SelectionMarker" parent="." index="3" unique_id=1098135704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8885612, 0)
+pixel_size = 0.005
+
+[node name="HealthBarAnchor" parent="." index="4" unique_id=1342309688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4841113, 0)
+
+[node name="HealthBarDisplay" parent="HealthBarAnchor" index="1"]
+pixel_size = 0.0015

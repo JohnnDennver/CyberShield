@@ -8,6 +8,10 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pcbn0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_anstw"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28v6a"]
 content_margin_left = 10.0
@@ -167,10 +171,10 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_pcbn0")
 
 [node name="CreditsScroll" type="ScrollContainer" parent="CreditsPanel/MainContainer/CreditsPanel" unique_id=2114517618]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = -106.0
+anchor_bottom = 0.85600007
+offset_bottom = 0.15197754
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -179,119 +183,553 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_anstw")
 [node name="CreditsContent" type="VBoxContainer" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll" unique_id=1416759412]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 20
+theme_override_constants/separation = 8
 
-[node name="GameTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=583844147]
+[node name="CyberShieldTitle" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=76655062]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 34
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 36
 text = "CYBERSHIELD"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="DevelopersTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1243232843]
+[node name="CreditsTitle" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=399541771]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 30
-text = "DEVELOPERS"
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 25
+text = "CREDITS"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="DevelopersInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1123404336]
+[node name="GameDescription" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1184255367]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
-text = "Abalos, Michelle
-Bobis, Janine
-Casasis, Ernesto
-Garcia, John Denver"
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "A Tower Defense Educational Game for Learning Malware Threat Recognition and Cybersecurity Defense Mechanisms"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="ProjectTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1304833404]
+[node name="DividerTop" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=744562803]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 30
-text = "PROJECT INFORMATION"
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0.666667, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="ProjectInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=265148254]
+[node name="GameDevelopmentHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1205953976]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
-text = "CyberShield
-An educational cybersecurity strategy game project."
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 25
+text = "GAME DEVELOPMENT"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="EducationalTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=2080464407]
+[node name="GameDesignRole" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1605980015]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 30
-text = "EDUCATIONAL INFORMATION"
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Game Design & Development"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="EducationalInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1105906301]
+[node name="GameDesignTeam" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1642584925]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
-text = "This game was developed as an educational project
-to introduce cybersecurity concepts through gameplay."
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "CyberShield Development Team"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="AssetsTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1073838279]
+[node name="EngineRole" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=552593629]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 30
-text = "ASSETS AND RESOURCES"
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Game Engine & Programming"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="AssetsInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=993334965]
+[node name="EngineTools" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1468180882]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
-text = "3D Models
-Textures
-Audio
-Fonts
-Software and development tools"
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Godot Engine · GDScript"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="SpecialThanksTitle" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1406647920]
+[node name="ModelingRole" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1760360373]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 30
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "3D Modeling & Asset Development"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="ModelingTool" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1049782156]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Blender"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="GraphicRole" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1684143335]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Graphic Design & Interface Elements"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="GraphicTool" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1773965361]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Krita"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VersionRole" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1750985585]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Version Control & Project Management"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VersionTool" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=687229126]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "GitHub"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="DividerConcept" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1181631639]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0.666667, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="EducationHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=705769008]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 25
+text = "GAME CONCEPT & EDUCATIONAL PURPOSE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="EducationParagraph1" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=571493365]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "CyberShield is an educational tower-defense game designed to help learners understand malware threats and cybersecurity defense mechanisms through interactive gameplay."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="EducationParagraph2" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1944783659]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Players defend a simulated digital system against different types of malware by strategically using defensive towers and learning how cybersecurity mechanisms work."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="MalwareFeaturedHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1818276183]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Malware Featured"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="MalwareFeatured" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1282348093]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "• Virus    • Worm    • Trojan"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="CyberDefensesHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1836828271]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Cybersecurity Defenses"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="CyberDefenses" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1331507530]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "• Antivirus    • Firewall    • Intrusion Detection System (IDS)"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="DividerAssets" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=325847351]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0.666667, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AssetsHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1159041500]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 25
+text = "ASSET & AUDIO RESOURCES"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VisualAssetsHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1312226469]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Visual Assets"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VisualAssets" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=469760579]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Created and assembled using the project's design and development tools."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AudioAssetsHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=2064743627]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Audio Resources"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AudioAssets" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1411402234]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Pixabay"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="ThirdPartyNotice" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=286058447]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Third-party assets and audio resources, where used, remain subject to their respective licenses and attribution requirements."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="DividerThanks" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=522440853]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0.666667, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="ThanksHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1027887565]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 25
 text = "SPECIAL THANKS"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="SpecialThanksInfo" type="Label" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=5256595]
+[node name="ThanksParagraph1" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=707599761]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
-text = "Special thanks to everyone who contributed to
-the development, research, testing, and presentation
-of this project."
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "We sincerely thank our project adviser, instructors, evaluators, and everyone who provided guidance, feedback, and support throughout the development of CyberShield."
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="ThanksParagraph2" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1375013828]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "We also thank the learners and future users whose participation and feedback can help improve the educational value and usability of the game."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="DividerAbout" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=333321393]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0.666667, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AboutHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=198410997]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 25
+text = "ABOUT CYBERSHIELD"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AboutParagraph" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1341886448]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "CyberShield aims to make cybersecurity education more engaging by combining malware awareness, defensive strategy, and game-based learning."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Tagline" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1826180024]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+text = "Think Strategically. Defend Digitally. Stay CyberSafe."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Copyright" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=954949722]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 17
+text = "© CyberShield Development Team. All rights reserved."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="CreditsPanel/MainContainer/CreditsPanel" unique_id=4317885]
 custom_maximum_size = Vector2(200, 80)

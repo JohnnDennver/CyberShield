@@ -2,8 +2,15 @@
 
 [ext_resource type="Script" uid="uid://dmch2vo77ur80" path="res://scripts/menus/level_select.gd" id="1_xqyeo"]
 [ext_resource type="Texture2D" uid="uid://cf52tnav1hqqx" path="res://assets/images/level select background.png" id="2_pymjq"]
-[ext_resource type="Texture2D" uid="uid://cb80jtkkvqlap" path="res://assets/images/unlocked_level.png" id="3_25yo6"]
-[ext_resource type="Texture2D" uid="uid://whoi53iksnkw" path="res://assets/icons/exit (2).png" id="5_vgm8m"]
+[ext_resource type="Texture2D" uid="uid://cn5kcyn8g41pm" path="res://assets/images/Screenshot 2026-10-21 155752.png" id="3_p7c2r"]
+[ext_resource type="Texture2D" uid="uid://cq6g62u7md5t" path="res://assets/images/Screenshot 2026-10-18 114721.png" id="4_pwdrg"]
+[ext_resource type="Texture2D" uid="uid://y27tgg15i4pm" path="res://assets/icons/unlocked_icon.svg" id="4_tnwi7"]
+[ext_resource type="Texture2D" uid="uid://dp1akrtreuv44" path="res://assets/images/Screenshot 2026-10-18 110128.png" id="5_tnwi7"]
+[ext_resource type="Texture2D" uid="uid://b5rr8nmunqhck" path="res://assets/icons/exit_icon.svg" id="5_vgm8m"]
+[ext_resource type="Texture2D" uid="uid://c164b13hlk51q" path="res://assets/icons/locked_icon.svg" id="6_tyig4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_root_clear"]
+bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ydn5"]
 bg_color = Color(0.036339287, 0.10086871, 0.23006386, 1)
@@ -11,7 +18,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.30459335, 0.5898361, 1)
+border_color = Color(0, 0.53333336, 1, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -83,6 +90,8 @@ border_color = Color(0, 0.53313285, 1, 0.5)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgm8m"]
+content_margin_top = 20.0
+content_margin_bottom = 20.0
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
 border_width_left = 2
 border_width_top = 2
@@ -96,8 +105,8 @@ corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7c2r"]
-content_margin_left = 500.0
-content_margin_right = 470.0
+content_margin_left = 230.0
+content_margin_right = 230.0
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
 border_width_left = 2
 border_width_top = 2
@@ -111,8 +120,8 @@ corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ng7pr"]
-content_margin_left = 500.0
-content_margin_right = 470.0
+content_margin_left = 230.0
+content_margin_right = 230.0
 bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
 border_width_left = 2
 border_width_top = 2
@@ -128,8 +137,8 @@ shadow_color = Color(0, 0.53333336, 1, 1)
 shadow_size = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8khru"]
-content_margin_left = 500.0
-content_margin_right = 470.0
+content_margin_left = 230.0
+content_margin_right = 230.0
 bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
 border_width_left = 2
 border_width_top = 2
@@ -145,8 +154,8 @@ shadow_color = Color(0, 0.53333336, 1, 1)
 shadow_size = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xl4el"]
-content_margin_left = 500.0
-content_margin_right = 470.0
+content_margin_left = 230.0
+content_margin_right = 230.0
 bg_color = Color(0.03876, 0.106126174, 0.2400937, 1)
 border_width_left = 2
 border_width_top = 2
@@ -180,37 +189,33 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_pymjq")
 
-[node name="MainContainer" type="VBoxContainer" parent="." unique_id=1520141109]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1289855064]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -600.0
-offset_top = -272.0
-offset_right = 600.0
-offset_bottom = 360.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 336.0
+offset_top = 266.0
+offset_right = -354.0
+offset_bottom = -58.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_root_clear")
+
+[node name="MainContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1520141109]
+layout_mode = 2
 theme_override_constants/separation = 22
 
-[node name="TitleLabel" type="Label" parent="MainContainer" unique_id=1164558647]
-visible = false
+[node name="LevelButtons" type="HBoxContainer" parent="PanelContainer/MainContainer" unique_id=1557309878]
+custom_minimum_size = Vector2(1230, 400)
+custom_maximum_size = Vector2(1230, 400)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "SELECT LEVEL"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LevelButtons" type="HBoxContainer" parent="MainContainer" unique_id=1557309878]
-custom_maximum_size = Vector2(1200, 500)
-layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 0
+size_flags_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Level1Button" type="Button" parent="MainContainer/LevelButtons" unique_id=787158146]
+[node name="Level1Button" type="Button" parent="PanelContainer/MainContainer/LevelButtons" unique_id=787158146]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
@@ -220,23 +225,18 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tyig4")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_mfo0y")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LevelButtons/Level1Button" unique_id=240479173]
+[node name="Level1VBoxContainer" type="VBoxContainer" parent="PanelContainer/MainContainer/LevelButtons/Level1Button" unique_id=240479173]
+custom_minimum_size = Vector2(330, 374)
+custom_maximum_size = Vector2(330, 374)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -164.0
-offset_top = -185.0
-offset_right = 166.0
-offset_bottom = 189.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 1
 
-[node name="Level1Label" type="Label" parent="MainContainer/LevelButtons/Level1Button/VBoxContainer" unique_id=1532943866]
+[node name="Level1Label" type="Label" parent="PanelContainer/MainContainer/LevelButtons/Level1Button/Level1VBoxContainer" unique_id=1532943866]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_vertical = 2
@@ -246,32 +246,46 @@ text = "LEVEL 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="image1" type="TextureRect" parent="MainContainer/LevelButtons/Level1Button/VBoxContainer" unique_id=954264587]
+[node name="ImageLevel3" type="TextureRect" parent="PanelContainer/MainContainer/LevelButtons/Level1Button/Level1VBoxContainer" unique_id=954264587]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -30)
-texture = ExtResource("3_25yo6")
+offset_transform_position = Vector2(0, -15)
+texture = ExtResource("3_p7c2r")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="MainContainer/LevelButtons/Level1Button/VBoxContainer/image1" unique_id=1058394307]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
+[node name="StatusRow" type="HBoxContainer" parent="PanelContainer/MainContainer/LevelButtons/Level1Button/Level1VBoxContainer" unique_id=579821067]
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusIcon" type="TextureRect" parent="PanelContainer/MainContainer/LevelButtons/Level1Button/Level1VBoxContainer/StatusRow" unique_id=606745194]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4_tnwi7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/MainContainer/LevelButtons/Level1Button/Level1VBoxContainer/StatusRow" unique_id=413864488]
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 4)
 theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 18
 text = "UNLOCKED"
+horizontal_alignment = 1
+vertical_alignment = 2
 
-[node name="Level2Button" type="Button" parent="MainContainer/LevelButtons" unique_id=1636704287]
+[node name="Level2Button" type="Button" parent="PanelContainer/MainContainer/LevelButtons" unique_id=1636704287]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
@@ -281,23 +295,19 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tyig4")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_mfo0y")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LevelButtons/Level2Button" unique_id=1140460097]
+[node name="Level2VBoxContainer" type="VBoxContainer" parent="PanelContainer/MainContainer/LevelButtons/Level2Button" unique_id=1140460097]
+custom_minimum_size = Vector2(350, 374)
+custom_maximum_size = Vector2(340, 374)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -164.0
-offset_top = -185.0
-offset_right = 166.0
-offset_bottom = 189.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="Level1Label" type="Label" parent="MainContainer/LevelButtons/Level2Button/VBoxContainer" unique_id=291334525]
+[node name="Level2Label" type="Label" parent="PanelContainer/MainContainer/LevelButtons/Level2Button/Level2VBoxContainer" unique_id=291334525]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_vertical = 2
@@ -308,33 +318,42 @@ text = "LEVEL 2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="image1" type="TextureRect" parent="MainContainer/LevelButtons/Level2Button/VBoxContainer" unique_id=2096890644]
+[node name="ImageLeve2" type="TextureRect" parent="PanelContainer/MainContainer/LevelButtons/Level2Button/Level2VBoxContainer" unique_id=2096890644]
 self_modulate = Color(0.4537487, 0.4537487, 0.4537487, 1)
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -30)
-texture = ExtResource("3_25yo6")
+offset_transform_position = Vector2(0, -15)
+texture = ExtResource("4_pwdrg")
 
-[node name="Label" type="Label" parent="MainContainer/LevelButtons/Level2Button/VBoxContainer/image1" unique_id=1775212034]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0.35646665, 0.35646662, 1)
-theme_override_font_sizes/font_size = 32
+[node name="StatusRow" type="HBoxContainer" parent="PanelContainer/MainContainer/LevelButtons/Level2Button/Level2VBoxContainer" unique_id=1111928751]
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusIcon" type="TextureRect" parent="PanelContainer/MainContainer/LevelButtons/Level2Button/Level2VBoxContainer/StatusRow" unique_id=396940166]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_tyig4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/MainContainer/LevelButtons/Level2Button/Level2VBoxContainer/StatusRow" unique_id=475372423]
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 4)
+theme_override_colors/font_color = Color(0, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 18
 text = "LOCKED"
 
-[node name="Level3Button" type="Button" parent="MainContainer/LevelButtons" unique_id=993984255]
+[node name="Level3Button" type="Button" parent="PanelContainer/MainContainer/LevelButtons" unique_id=993984255]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
@@ -344,23 +363,19 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tyig4")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_mfo0y")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LevelButtons/Level3Button" unique_id=724105404]
+[node name="Level3VBoxContainer" type="VBoxContainer" parent="PanelContainer/MainContainer/LevelButtons/Level3Button" unique_id=724105404]
+custom_minimum_size = Vector2(340, 374)
+custom_maximum_size = Vector2(340, 374)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -164.0
-offset_top = -185.0
-offset_right = 166.0
-offset_bottom = 189.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="Level1Label" type="Label" parent="MainContainer/LevelButtons/Level3Button/VBoxContainer" unique_id=175145853]
+[node name="Level3Label" type="Label" parent="PanelContainer/MainContainer/LevelButtons/Level3Button/Level3VBoxContainer" unique_id=175145853]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_vertical = 2
@@ -371,49 +386,71 @@ text = "LEVEL 3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="image1" type="TextureRect" parent="MainContainer/LevelButtons/Level3Button/VBoxContainer" unique_id=1069167184]
+[node name="ImageLevel3" type="TextureRect" parent="PanelContainer/MainContainer/LevelButtons/Level3Button/Level3VBoxContainer" unique_id=1069167184]
 self_modulate = Color(0.4537487, 0.4537487, 0.4537487, 1)
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -30)
-texture = ExtResource("3_25yo6")
+offset_transform_position = Vector2(0, -15)
+texture = ExtResource("5_tnwi7")
 
-[node name="Label" type="Label" parent="MainContainer/LevelButtons/Level3Button/VBoxContainer/image1" unique_id=1244622148]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0.35686275, 0.35686275, 1)
-theme_override_font_sizes/font_size = 32
-text = "LOCKED"
-
-[node name="PanelContainer" type="PanelContainer" parent="MainContainer" unique_id=718355726]
+[node name="StatusRow" type="HBoxContainer" parent="PanelContainer/MainContainer/LevelButtons/Level3Button/Level3VBoxContainer" unique_id=2119578968]
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(200, 30)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusIcon" type="TextureRect" parent="PanelContainer/MainContainer/LevelButtons/Level3Button/Level3VBoxContainer/StatusRow" unique_id=1151513905]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_tyig4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/MainContainer/LevelButtons/Level3Button/Level3VBoxContainer/StatusRow" unique_id=1371799346]
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2)
+theme_override_colors/font_color = Color(0, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "LOCKED"
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="LevelDetailsPanel" type="PanelContainer" parent="PanelContainer/MainContainer" unique_id=718355726]
+custom_minimum_size = Vector2(750, 360)
+custom_maximum_size = Vector2(800, 360)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_vgm8m")
 
-[node name="LevelInfoContainer" type="VBoxContainer" parent="MainContainer/PanelContainer" unique_id=83084539]
+[node name="LevelInfoContainer" type="VBoxContainer" parent="PanelContainer/MainContainer/LevelDetailsPanel" unique_id=83084539]
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="LevelName" type="Label" parent="MainContainer/PanelContainer/LevelInfoContainer" unique_id=333961377]
+[node name="LevelName" type="Label" parent="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer" unique_id=333961377]
+custom_minimum_size = Vector2(700, 35)
+custom_maximum_size = Vector2(700, 35)
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
 text = "Level 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LevelStatus" type="Label" parent="MainContainer/PanelContainer/LevelInfoContainer" unique_id=463657858]
+[node name="LevelStatus" type="Label" parent="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer" unique_id=463657858]
+custom_minimum_size = Vector2(700, 30)
+custom_maximum_size = Vector2(700, 40)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
@@ -421,17 +458,51 @@ text = "UNLOCKED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LevelDescription" type="Label" parent="MainContainer/PanelContainer/LevelInfoContainer" unique_id=2098281442]
+[node name="LevelDescription" type="Label" parent="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer" unique_id=2098281442]
+custom_minimum_size = Vector2(700, 60)
+custom_maximum_size = Vector2(700, 60)
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 26
-text = "Protect the CPU and survive five malware waves."
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "Protect the CPU and survive five malware waves. "
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="BackButton" type="Button" parent="MainContainer" unique_id=1770331400]
-custom_minimum_size = Vector2(0, 80)
+[node name="StartButton" type="Button" parent="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer" unique_id=1736956443]
+custom_minimum_size = Vector2(700, 70)
+custom_maximum_size = Vector2(700, 70)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ydn5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tnwi7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pwdrg")
+text = "START"
+
+[node name="LockedMessage" type="Label" parent="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer" unique_id=957678790]
+visible = false
+custom_minimum_size = Vector2(700, 60)
+custom_maximum_size = Vector2(700, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(1, 0.45, 0.3, 1)
+theme_override_font_sizes/font_size = 22
+text = "Complete the previous level to unlock this level."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer" unique_id=1770331400]
+custom_minimum_size = Vector2(700, 70)
+custom_maximum_size = Vector2(700, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_visual_only = false
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
@@ -450,10 +521,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_p7c2r")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ng7pr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8khru")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_xl4el")
-text = "Return
-"
+text = "RETURN"
 
-[connection signal="pressed" from="MainContainer/LevelButtons/Level1Button" to="." method="_on_level_1_button_pressed"]
-[connection signal="pressed" from="MainContainer/LevelButtons/Level2Button" to="." method="_on_level_2_button_pressed"]
-[connection signal="pressed" from="MainContainer/LevelButtons/Level3Button" to="." method="_on_level_3_button_pressed"]
-[connection signal="pressed" from="MainContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/BackButton" to="." method="_on_back_button_pressed"]

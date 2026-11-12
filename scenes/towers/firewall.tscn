@@ -3,31 +3,168 @@
 [ext_resource type="PackedScene" uid="uid://c6nvn7n1wufmc" path="res://scenes/towers/base_tower.tscn" id="1_pk8jg"]
 [ext_resource type="Script" uid="uid://dffr8igcvrf82" path="res://scripts/towers/firewall.gd" id="2_0ydaq"]
 [ext_resource type="PackedScene" uid="uid://bgjj0cd0xdfmw" path="res://assets/models/firewall.glb" id="3_0ydaq"]
+[ext_resource type="PackedScene" uid="uid://dxtly6q1va651" path="res://scenes/effects/SciFi_Shield_Effects/Effects/BarrierEffect.tscn" id="4_aenod"]
+[ext_resource type="Shader" uid="uid://b2s2ke358kpg4" path="res://scenes/effects/SciFi_Shield_Effects/Effects/Barrier_3d.tres" id="5_7c8d8"]
+[ext_resource type="PackedScene" uid="uid://ddn8uye2m5a4b" path="res://scenes/effects/Firewall_Effects/firewall_effects.tscn" id="5_m3pff"]
+[ext_resource type="Texture2D" uid="uid://iarbvligvryv" path="res://scenes/effects/SciFi_Shield_Effects/Texture/T_Noise_Wf4.png" id="6_d500e"]
+[ext_resource type="ArrayMesh" uid="uid://c04tnduqtusno" path="res://scenes/effects/SciFi_Shield_Effects/Effects/Final. Barrier.obj" id="7_dxv1c"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_k1lsw"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0dfuw"]
 height = 1.0
-radius = 4.0
+radius = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ydaq"]
+size = Vector3(0.2, 1.248291, 1.8477783)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5arm"]
+render_priority = 0
+shader = ExtResource("5_7c8d8")
+shader_parameter/BorderColor = Color(0, 0, 0, 1)
+shader_parameter/Vector2Parameter = Vector2(2, 1)
+shader_parameter/MainTex = ExtResource("6_d500e")
+shader_parameter/NoiseSpeed = Vector2(0, 0.5)
+shader_parameter/Noice = ExtResource("6_d500e")
+shader_parameter/NoicePower = 3.0
+shader_parameter/MaskPower = 2.15
+
+[sub_resource type="Curve" id="Curve_a0tk4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.033505153, 0.65653044), 0.0, 0.0, 0, 0, Vector2(0.13917525, 1), 0.0, 0.0, 0, 0, Vector2(0.8195876, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -13.405458, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_r3fl7"]
+curve = SubResource("Curve_a0tk4")
+
+[sub_resource type="Curve" id="Curve_jka67"]
+_data = [Vector2(0, 0.5039643), 0.0, 0.0, 0, 0, Vector2(1e-05, 0.75373876), 0.0, 0.0, 0, 0, Vector2(0.0798969, 1), -0.65189606, -0.65189606, 0, 0, Vector2(0.8737113, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.20937192), -28.736624, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_i5arm"]
+curve = SubResource("Curve_jka67")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wc5p8"]
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_i5arm")
+color = Color(18.892157, 7.964162, 0, 0.45700002)
+alpha_curve = SubResource("CurveTexture_r3fl7")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_TowerSelection"]
+size = Vector3(1.5, 1.5, 1.5)
 
 [node name="Firewall" unique_id=929239346 instance=ExtResource("1_pk8jg")]
 script = ExtResource("2_0ydaq")
-level_1_range = 15.0
-level_2_range = 20.0
-level_3_range = 30.0
-attack_interval = 1.0
-level_1_slow = 0.7
-level_2_slow = 0.55
-level_3_slow = 0.4
-slow_duration = 1.25
-purchase_cost = 200
-level_2_upgrade_cost = 200
-level_3_upgrade_cost = 300
-health_label_height = 5.0
+debug_logging = false
 
 [node name="firewall" parent="." index="0" unique_id=1559914859 instance=ExtResource("3_0ydaq")]
-transform = Transform3D(22, 0, 0, 0, 22, 0, 0, 0, 22, 0, 0, 0)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="." index="1" unique_id=660499447]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1605034809]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0)
-shape = SubResource("CylinderShape3D_k1lsw")
+[node name="SlowRadius" type="CollisionShape3D" parent="Area3D" index="0" unique_id=467966090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49547184, 0)
+shape = SubResource("CylinderShape3D_0dfuw")
+
+[node name="FirewallEffect" parent="Area3D/SlowRadius" index="0" unique_id=1127043313 instance=ExtResource("5_m3pff")]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, -0.4281855, 0)
+
+[node name="BarrierLeft1" type="CollisionShape3D" parent="Area3D" index="1" unique_id=1530635602]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0.6, 0.5)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" type="Node3D" parent="Area3D/BarrierLeft1" index="0" unique_id=2134935432]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="vfx_SciFi_Barrier_tut" type="GPUParticles3D" parent="Area3D/BarrierLeft1/Barrier Effect" index="0" unique_id=703044525]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_i5arm")
+amount = 1
+lifetime = 4.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_wc5p8")
+draw_pass_1 = ExtResource("7_dxv1c")
+
+[node name="BarrierLeft2" type="CollisionShape3D" parent="Area3D" index="2" unique_id=570208086]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0.6, -0.5)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierLeft2" index="0" unique_id=1660841250 instance=ExtResource("4_aenod")]
+transform = Transform3D(1.3113414e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 1.3113414e-07, 0, 0, 0)
+
+[node name="BarrierRight1" type="CollisionShape3D" parent="Area3D" index="3" unique_id=1957387532]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0.6, -0.5)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierRight1" index="0" unique_id=2003038947 instance=ExtResource("4_aenod")]
+transform = Transform3D(1.3113414e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 1.3113414e-07, 0, 0, 0)
+
+[node name="BarrierRight2" type="CollisionShape3D" parent="Area3D" index="4" unique_id=58768550]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0.6, 0.5)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierRight2" index="0" unique_id=1239015832 instance=ExtResource("4_aenod")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="BarrierBack1" type="CollisionShape3D" parent="Area3D" index="5" unique_id=1395480504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.617, -2)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierBack1" index="0" unique_id=1539633337 instance=ExtResource("4_aenod")]
+transform = Transform3D(1.3113416e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 1.3113416e-07, 0, 0, 0)
+
+[node name="BarrierBack2" type="CollisionShape3D" parent="Area3D" index="6" unique_id=617354631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.6, -2)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierBack2" index="0" unique_id=680022607 instance=ExtResource("4_aenod")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="BarrierFront1" type="CollisionShape3D" parent="Area3D" index="7" unique_id=797007264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.6, 2)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierFront1" index="0" unique_id=599532053 instance=ExtResource("4_aenod")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="BarrierFront2" type="CollisionShape3D" parent="Area3D" index="8" unique_id=1192129853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 2)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/BarrierFront2" index="0" unique_id=102728647 instance=ExtResource("4_aenod")]
+transform = Transform3D(1.3113416e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 1.3113416e-07, 0, 0, 0)
+
+[node name="Node3D" type="Node3D" parent="Area3D" index="9" unique_id=68230701]
+visible = false
+
+[node name="BarrierTilted1" type="CollisionShape3D" parent="Area3D/Node3D" index="0" unique_id=2059195619]
+transform = Transform3D(-0.7071067, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.7071067, 1.5170568, 0.6, -1.5170568)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/Node3D/BarrierTilted1" index="0" unique_id=1240485481 instance=ExtResource("4_aenod")]
+transform = Transform3D(1.3113416e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 1.3113416e-07, 0, 0, 0)
+
+[node name="BarrierTilted2" type="CollisionShape3D" parent="Area3D/Node3D" index="1" unique_id=1645064040]
+transform = Transform3D(-0.7071067, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.7071067, -1.52834, 0.6, 1.5283402)
+shape = SubResource("BoxShape3D_0ydaq")
+
+[node name="Barrier Effect" parent="Area3D/Node3D/BarrierTilted2" index="0" unique_id=995373350 instance=ExtResource("4_aenod")]
+transform = Transform3D(1.3113416e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 1.3113416e-07, 0, 0, 0)
+
+[node name="TowerSelectionArea" type="Area3D" parent="." index="2" unique_id=1833736295]
+collision_layer = 2
+collision_mask = 0
+input_ray_pickable = false
+monitoring = false
+
+[node name="SelectionCollisionShape" type="CollisionShape3D" parent="TowerSelectionArea" index="0" unique_id=762321173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_TowerSelection")
+
+[node name="SelectionMarker" parent="." index="3" unique_id=1098135704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9535575, 0)
+
+[node name="HealthBarAnchor" parent="." index="4" unique_id=1342309688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7030171, 0)
+
+[node name="HealthBarDisplay" parent="HealthBarAnchor" index="1"]
+pixel_size = 0.0015

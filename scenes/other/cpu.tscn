@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cdjl6xyaa8pfj"]
+
+[ext_resource type="Script" uid="uid://dnx60f25gyaxv" path="res://scripts/core/cpu.gd" id="1_u3lc3"]
+[ext_resource type="PackedScene" uid="uid://dc2xu2ixafqsv" path="res://assets/models/cpu.glb" id="2_6dgoh"]
+
+[node name="CPU" type="Node3D" unique_id=1074991656]
+script = ExtResource("1_u3lc3")
+
+[node name="cpu" parent="." unique_id=1951652243 instance=ExtResource("2_6dgoh")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)

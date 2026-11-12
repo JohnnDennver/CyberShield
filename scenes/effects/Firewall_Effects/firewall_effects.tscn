@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ddn8uye2m5a4b"]
+
+[ext_resource type="Shader" uid="uid://v0dj0wgw85rs" path="res://scenes/effects/Firewall_Effects/circle_shader.tres" id="1_6xmjo"]
+[ext_resource type="ArrayMesh" uid="uid://b7mry2ng13s45" path="res://scenes/effects/Firewall_Effects/Circle_Mesh1.obj" id="2_rnepb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+render_priority = 0
+shader = ExtResource("1_6xmjo")
+shader_parameter/Circle_Color = Color(1, 0.6333333, 0, 1)
+shader_parameter/Extra_Opacity = 0.25200001197
+shader_parameter/speed = Vector2(1, -1)
+
+[node name="FirewallEffect" type="Node3D" unique_id=1127043313]
+
+[node name="CircleMesh1" type="MeshInstance3D" parent="." unique_id=1466739642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24343562, -1.1920929e-07, -0.57263017)
+material_override = SubResource("ShaderMaterial_r3fl7")
+mesh = ExtResource("2_rnepb")

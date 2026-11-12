@@ -8,3 +8,4 @@ loop_offset = 2.0
 [node name="Background Music" type="AudioStreamPlayer" unique_id=1202549445]
 stream = SubResource("AudioStreamMP3_62urv")
 autoplay = true
+bus = &"Music"

@@ -26,7 +26,7 @@ signal cpu_destroyed
 @export_category("CPU Settings")
 
 # I use this value to define my CPU's maximum integrity.
-@export var max_integrity: float = 100.0
+var max_integrity: float = 100.0
 
 
 # ============================================================
@@ -57,6 +57,10 @@ var cpu_model: Node3D = null
 # ============================================================
 
 func _ready() -> void:
+	var values := GameplayValueProfile.for_node(self)
+	if is_instance_valid(values):
+		max_integrity = values.cpu_max_integrity
+
 
 	# I find my custom CPU model automatically.
 	cpu_model = _find_cpu_visual()

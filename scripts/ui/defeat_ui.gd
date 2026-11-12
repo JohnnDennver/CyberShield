@@ -43,6 +43,13 @@ func _ready() -> void:
 	_update_waves_survived()
 
 
+func show_defeat() -> void:
+	# Update the result when defeat happens, not only when the
+	# level scene first initializes.
+	_update_waves_survived()
+	visible = true
+
+
 # ============================================================
 # WAVES SURVIVED
 # ============================================================
@@ -79,10 +86,14 @@ func _on_retry_button_pressed() -> void:
 	get_tree().paused = false
 
 	print("GAME RESUMED")
-	print("RESTARTING LEVEL 1")
+	print("RESTARTING CURRENT LEVEL")
+
+	var current_scene_path: String = (
+		get_tree().current_scene.scene_file_path
+	)
 
 	get_tree().change_scene_to_file(
-		"res://scenes/levels/level_1.tscn"
+		current_scene_path
 	)
 
 

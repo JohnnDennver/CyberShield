@@ -1,130 +1,241 @@
-[gd_scene format=3 uid="uid://bwhamoaxchwdo"]
+[gd_scene format=3 uid="uid://chf6l3p8r2a4a"]
 
-[ext_resource type="Script" uid="uid://bpmnhwxmutw6c" path="res://scripts/ui/level_game_state.gd" id="1_josfm"]
-[ext_resource type="PackedScene" uid="uid://ckm56ni1jtrib" path="res://scenes/other/ground.tscn" id="2_lgrx1"]
-[ext_resource type="PackedScene" uid="uid://cdjl6xyaa8pfj" path="res://scenes/menus/cpu.tscn" id="3_fhpes"]
-[ext_resource type="Script" uid="uid://cte4w6u5fgxhm" path="res://scripts/malwares/malware.gd" id="4_vmg1d"]
-[ext_resource type="PackedScene" uid="uid://da30jbgvtpk53" path="res://scenes/malwares/virus.tscn" id="5_1nwmf"]
-[ext_resource type="PackedScene" uid="uid://b4q6a1ytij4t" path="res://scenes/malwares/worm.tscn" id="6_5f5xw"]
-[ext_resource type="PackedScene" uid="uid://bf30iyt2i15le" path="res://scenes/malwares/trojan.tscn" id="7_o3ttr"]
-[ext_resource type="Script" uid="uid://bcmltyo1py5qo" path="res://scripts/core/wave_manager.gd" id="8_kdsi4"]
-[ext_resource type="PackedScene" uid="uid://b2dfbv6iabuu3" path="res://scenes/towers/tower_slot.tscn" id="9_kva3v"]
-[ext_resource type="PackedScene" uid="uid://dw2i034swexv2" path="res://scenes/towers/antivirus.tscn" id="9_lgrx1"]
-[ext_resource type="PackedScene" uid="uid://hyp0m8x0xiby" path="res://scenes/towers/firewall.tscn" id="10_fhpes"]
-[ext_resource type="Script" uid="uid://dx54x3wmdpugi" path="res://scripts/towers/tower_manager.gd" id="10_jql0x"]
-[ext_resource type="PackedScene" uid="uid://j8ow38usrvtl" path="res://scenes/towers/ids.tscn" id="11_vmg1d"]
-[ext_resource type="PackedScene" uid="uid://bq2vsetn6vjm" path="res://scenes/ui/victory_ui.tscn" id="14_k0dme"]
-[ext_resource type="PackedScene" uid="uid://bi0vn4w2wvb36" path="res://scenes/ui/tower_hud.tscn" id="15_o5em7"]
-[ext_resource type="PackedScene" uid="uid://c1wo4nckwpvr4" path="res://scenes/ui/defeat_ui.tscn" id="16_22mqa"]
-[ext_resource type="PackedScene" uid="uid://bolel1miyexmn" path="res://scenes/other/malware_entry.tscn" id="17_1nwmf"]
+[ext_resource type="Script" uid="uid://bpmnhwxmutw6c" path="res://scripts/ui/level_game_state.gd" id="1_1nwmf"]
+[ext_resource type="Script" uid="uid://dga7qflibrsoo" path="res://scripts/core/camera_navigation.gd" id="2_5f5xw"]
+[ext_resource type="Script" uid="uid://cewux3jconp5q" path="res://scripts/core/camera_view_settings.gd" id="3_o3ttr"]
+[ext_resource type="Shader" uid="uid://2c3sdmf44lge" path="res://assets/shader/level_1.gdshader" id="4_kdsi4"]
+[ext_resource type="Texture2D" uid="uid://bfls337kodjv8" path="res://assets/images/Cyberpunk_cityscape_background_f…_325907f8_2K.jpg" id="5_kva3v"]
+[ext_resource type="PackedScene" uid="uid://cdjl6xyaa8pfj" path="res://scenes/other/cpu.tscn" id="6_jql0x"]
+[ext_resource type="PackedScene" uid="uid://dlvdg60e5j0sy" path="res://scenes/levels/ground_level_3.tscn" id="7_1nwmf"]
+[ext_resource type="PackedScene" uid="uid://umvtng42md1e" path="res://scenes/other/tower_slot.tscn" id="8_n8qcm"]
+[ext_resource type="Script" uid="uid://dx54x3wmdpugi" path="res://scripts/towers/tower_manager.gd" id="9_aey3y"]
+[ext_resource type="PackedScene" uid="uid://dw2i034swexv2" path="res://scenes/towers/antivirus.tscn" id="10_k0dme"]
+[ext_resource type="PackedScene" uid="uid://hyp0m8x0xiby" path="res://scenes/towers/firewall.tscn" id="11_o5em7"]
+[ext_resource type="PackedScene" uid="uid://j8ow38usrvtl" path="res://scenes/towers/ids.tscn" id="12_22mqa"]
+[ext_resource type="PackedScene" uid="uid://bq2vsetn6vjm" path="res://scenes/ui/victory_ui.tscn" id="13_6c6bd"]
+[ext_resource type="PackedScene" uid="uid://bi0vn4w2wvb36" path="res://scenes/ui/tower_hud.tscn" id="14_2qmps"]
+[ext_resource type="PackedScene" uid="uid://c1wo4nckwpvr4" path="res://scenes/ui/defeat_ui.tscn" id="15_gtyp3"]
+[ext_resource type="Script" uid="uid://bcmltyo1py5qo" path="res://scripts/core/wave_manager.gd" id="16_n7m6w"]
+[ext_resource type="PackedScene" uid="uid://da30jbgvtpk53" path="res://scenes/malwares/virus.tscn" id="17_ju8vr"]
+[ext_resource type="PackedScene" uid="uid://b4q6a1ytij4t" path="res://scenes/malwares/worm.tscn" id="18_tio2m"]
+[ext_resource type="PackedScene" uid="uid://bf30iyt2i15le" path="res://scenes/malwares/trojan.tscn" id="19_p0p7o"]
+[ext_resource type="Script" uid="uid://cte4w6u5fgxhm" path="res://scripts/malwares/malware.gd" id="20_jnyl3"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_prh7v"]
-sky_top_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
-sky_horizon_color = Color(0, 0.53333336, 1, 1)
-ground_bottom_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
-ground_horizon_color = Color(0, 0.53333336, 1, 1)
+[sub_resource type="Resource" id="OrthogonalViewSettings"]
+script = ExtResource("3_o3ttr")
+map_min = Vector2(-23, -25)
+map_max = Vector2(23, 25)
+starting_focus = Vector2(-10, -20)
+starting_zoom = 15.0
+keyboard_pan_speed = 150.0
+minimum_zoom = 10.0
+maximum_zoom = 20.0
 
-[sub_resource type="Sky" id="Sky_v8d84"]
-sky_material = SubResource("ProceduralSkyMaterial_prh7v")
+[sub_resource type="Resource" id="TopViewSettings"]
+script = ExtResource("3_o3ttr")
+map_min = Vector2(-12, -12)
+map_max = Vector2(12, 12)
+starting_zoom = 12.0
+minimum_zoom = 12.0
+maximum_zoom = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_en64o"]
+shader = ExtResource("4_kdsi4")
+shader_parameter/orthogonal_background = ExtResource("5_kva3v")
+
+[sub_resource type="Sky" id="Sky_t1pdy"]
+sky_material = SubResource("ShaderMaterial_en64o")
 
 [sub_resource type="Environment" id="Environment_k1lsw"]
 background_mode = 2
-sky = SubResource("Sky_v8d84")
+sky = SubResource("Sky_t1pdy")
 
-[sub_resource type="Curve3D" id="Curve3D_nsrm0"]
+[sub_resource type="Curve3D" id="Curve3D_1nwmf"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.9467528, -4.386902e-05, -2.8392916, 0, 0, 0, 0, 0, 0, 56.842026, -4.386902e-05, -3.0069387, 0, 0, 0, 0, 0, 0, 56.57572, -4.386902e-05, 64.21487, 0, 0, 0, 0, 0, 0, 0.27790195, -4.386902e-05, 64.5359),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9.028341, 3.1232834e-05, -6.977243, 0, 0, 0, 0, 0, 0, -9.110975, 3.1232834e-05, 9.056735, 0, 0, 0, 0, 0, 0, 6.597024, 3.1232834e-05, 9.061278),
+"tilts": PackedFloat32Array(0, 0, 0)
 }
-point_count = 4
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_5f5xw"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -8.330591, 3.1232834e-05, -8.325278, 0, 0, 0, 0, 0, 0, 7.4592915, 3.1232834e-05, 7.382963),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_o3ttr"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -7.061077, 3.1232834e-05, -8.976404, 0, 0, 0, 0, 0, 0, 8.935013, 3.1232834e-05, -8.935998, 0, 0, 0, 0, 0, 0, 9.002639, 3.1232834e-05, 6.6030912),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
 
 [node name="Level3" type="Node3D" unique_id=2006576530 node_paths=PackedStringArray("victory_ui", "defeat_ui")]
-script = ExtResource("1_josfm")
+script = ExtResource("1_1nwmf")
 victory_ui = NodePath("VictoryUI")
 defeat_ui = NodePath("DefeatUI")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1070875381]
-transform = Transform3D(0.7469251, -0.45044407, 0.4890839, -0.002984397, 0.7332875, 0.6799122, -0.6649016, -0.5093031, 0.5463665, 88.09259, 141.96289, 109.73636)
-projection = 1
-size = 88.402596
+[node name="Camera" type="Node3D" parent="." unique_id=191326277]
+script = ExtResource("2_5f5xw")
+orthogonal_settings = SubResource("OrthogonalViewSettings")
+top_view_settings = SubResource("TopViewSettings")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1340403892]
-transform = Transform3D(1, 0, 0, 0, 0.2808958, 0.95973825, 0, -0.95973825, 0.2808958, 0, 10.023296, 5.1490097)
-light_color = Color(0.83171135, 0.88446176, 0.97972566, 1)
-light_energy = 2.0
+[node name="Orthogonal" type="Camera3D" parent="Camera" unique_id=1070875381]
+transform = Transform3D(0.7774636, -0.35474882, 0.5193299, 0, 0.82573843, 0.56405324, -0.6289279, -0.43853086, 0.6419816, 27.142029, 31.25354, 32.22119)
+cull_mask = 0
+projection = 1
+current = true
+size = 16.789413
+
+[node name="TopView" type="Camera3D" parent="Camera" unique_id=2114589956]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 13.655947, 0)
+cull_mask = 1
+projection = 1
+size = 12.332934
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=948426495]
 environment = SubResource("Environment_k1lsw")
 
-[node name="CPUModel" parent="." unique_id=1074991656 groups=["cpu"] instance=ExtResource("3_fhpes")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -33.74328, 1, 34.712845)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1340403892]
+transform = Transform3D(1, 0, 0, 0, 0.031406682, 0.9995067, 0, -0.9995067, 0.031406682, 0, 156.15282, 5.1490097)
+light_color = Color(0.74379236, 0.8221856, 1, 1)
+light_energy = 2.0
 
-[node name="Malware" type="Path3D" parent="." unique_id=292884467 node_paths=PackedStringArray("cpu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.81614, 2.510542, -29.91237)
-curve = SubResource("Curve3D_nsrm0")
-script = ExtResource("4_vmg1d")
-virus_scene = ExtResource("5_1nwmf")
-worm_scene = ExtResource("6_5f5xw")
-trojan_scene = ExtResource("7_o3ttr")
-cpu = NodePath("../CPUModel")
+[node name="CPUModel" parent="." unique_id=1074991656 groups=["cpu"] instance=ExtResource("6_jql0x")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 8.510903, 0, 8.468389)
+
+[node name="GroundLevel3" parent="." unique_id=2107917609 instance=ExtResource("7_1nwmf")]
 
 [node name="TowerSlot" type="Node3D" parent="." unique_id=1148015041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="TowerSlot" parent="TowerSlot" unique_id=1608778335 instance=ExtResource("9_kva3v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -25)
+[node name="TowerSlot0" parent="TowerSlot" unique_id=973505918 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.8, -7)
 
-[node name="TowerSlot1" parent="TowerSlot" unique_id=1236633531 instance=ExtResource("9_kva3v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, -25)
+[node name="TowerSlot1" parent="TowerSlot" unique_id=1393356829 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.8, -5)
 
-[node name="TowerSlot2" parent="TowerSlot" unique_id=1790443221 instance=ExtResource("9_kva3v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, -8)
+[node name="TowerSlot2" parent="TowerSlot" unique_id=2136171830 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.8, -3)
 
-[node name="TowerSlot3" parent="TowerSlot" unique_id=1863687251 instance=ExtResource("9_kva3v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, 26)
+[node name="TowerSlot3" parent="TowerSlot" unique_id=1772096871 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.8, -7)
 
-[node name="TowerSlot4" parent="TowerSlot" unique_id=1875428573 instance=ExtResource("9_kva3v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 26)
+[node name="TowerSlot4" parent="TowerSlot" unique_id=1147988554 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.8, -7)
 
-[node name="TowerSlot5" parent="TowerSlot" unique_id=1109630635 instance=ExtResource("9_kva3v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, 10)
+[node name="TowerSlot5" parent="TowerSlot" unique_id=10834302 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.8, -1)
+
+[node name="TowerSlot6" parent="TowerSlot" unique_id=800764955 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.8, 1)
+
+[node name="TowerSlot7" parent="TowerSlot" unique_id=1104261247 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.8, 3)
+
+[node name="TowerSlot8" parent="TowerSlot" unique_id=1600750392 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.8, 7)
+
+[node name="TowerSlot9" parent="TowerSlot" unique_id=1789905582 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.8, 7)
+
+[node name="TowerSlot10" parent="TowerSlot" unique_id=1939905586 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.8, 7)
+
+[node name="TowerSlot11" parent="TowerSlot" unique_id=847508393 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.8, 7)
+
+[node name="TowerSlot12" parent="TowerSlot" unique_id=352861817 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.8, 7)
+
+[node name="TowerSlot13" parent="TowerSlot" unique_id=991844843 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.8, 7)
+
+[node name="TowerSlot14" parent="TowerSlot" unique_id=1743763011 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.8, 5)
+
+[node name="TowerSlot15" parent="TowerSlot" unique_id=1791923670 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.8, 3)
+
+[node name="TowerSlot16" parent="TowerSlot" unique_id=1441653238 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -2.912253, -0.8, -0.08774711)
+
+[node name="TowerSlot17" parent="TowerSlot" unique_id=1904125814 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -1.5278032, -0.8, 1.2967026)
+
+[node name="TowerSlot18" parent="TowerSlot" unique_id=1552484953 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.14335324, -0.8, 2.6811526)
+
+[node name="TowerSlot19" parent="TowerSlot" unique_id=1605837071 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 1.2703456, -0.8, 4.0948515)
+
+[node name="TowerSlot20" parent="TowerSlot" unique_id=1960101628 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.094605446, -0.8, -2.9053946)
+
+[node name="TowerSlot21" parent="TowerSlot" unique_id=1323730245 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 1.2898443, -0.8, -1.5209448)
+
+[node name="TowerSlot22" parent="TowerSlot" unique_id=1916424173 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 2.6742942, -0.8, -0.13649487)
+
+[node name="TowerSlot23" parent="TowerSlot" unique_id=283746796 instance=ExtResource("8_n8qcm")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 4.087993, -0.8, 1.277204)
 
 [node name="TowerManager" type="Node3D" parent="." unique_id=183420418 node_paths=PackedStringArray("tower_slots")]
-script = ExtResource("10_jql0x")
-antivirus_scene = ExtResource("9_lgrx1")
-firewall_scene = ExtResource("10_fhpes")
-ids_scene = ExtResource("11_vmg1d")
-tower_slots = [NodePath("../TowerSlot/TowerSlot"), NodePath("../TowerSlot/TowerSlot1"), NodePath("../TowerSlot/TowerSlot2"), NodePath("../TowerSlot/TowerSlot3"), NodePath("../TowerSlot/TowerSlot4"), NodePath("../TowerSlot/TowerSlot5")]
-antivirus_cost = 100
-firewall_cost = 150
-ids_cost = 200
+script = ExtResource("9_aey3y")
+antivirus_scene = ExtResource("10_k0dme")
+firewall_scene = ExtResource("11_o5em7")
+ids_scene = ExtResource("12_22mqa")
+tower_slots = [NodePath("../TowerSlot/TowerSlot0"), NodePath("../TowerSlot/TowerSlot1"), NodePath("../TowerSlot/TowerSlot2"), NodePath("../TowerSlot/TowerSlot3"), NodePath("../TowerSlot/TowerSlot4"), NodePath("../TowerSlot/TowerSlot5"), NodePath("../TowerSlot/TowerSlot6"), NodePath("../TowerSlot/TowerSlot7"), NodePath("../TowerSlot/TowerSlot8"), NodePath("../TowerSlot/TowerSlot9"), NodePath("../TowerSlot/TowerSlot10"), NodePath("../TowerSlot/TowerSlot11"), NodePath("../TowerSlot/TowerSlot12"), NodePath("../TowerSlot/TowerSlot13"), NodePath("../TowerSlot/TowerSlot14"), NodePath("../TowerSlot/TowerSlot15"), NodePath("../TowerSlot/TowerSlot16"), NodePath("../TowerSlot/TowerSlot17"), NodePath("../TowerSlot/TowerSlot18"), NodePath("../TowerSlot/TowerSlot19"), NodePath("../TowerSlot/TowerSlot20"), NodePath("../TowerSlot/TowerSlot21"), NodePath("../TowerSlot/TowerSlot22"), NodePath("../TowerSlot/TowerSlot23")]
+placement_snap_distance = 1.0
 
-[node name="VictoryUI" parent="." unique_id=1844067446 instance=ExtResource("14_k0dme")]
+[node name="VictoryUI" parent="." unique_id=1844067446 instance=ExtResource("13_6c6bd")]
 process_mode = 2
 visible = false
 
-[node name="TowerHUD" parent="." unique_id=158774490 node_paths=PackedStringArray("tower_manager", "cpu", "wave_manager") instance=ExtResource("15_o5em7")]
+[node name="TowerHUD" parent="." unique_id=158774490 node_paths=PackedStringArray("tower_manager", "cpu", "wave_manager") instance=ExtResource("14_2qmps")]
 tower_manager = NodePath("../TowerManager")
 cpu = NodePath("../CPUModel")
 wave_manager = NodePath("../WaveManager")
+speed_icon_max_width = 28
 
-[node name="DefeatUI" parent="." unique_id=159031974 instance=ExtResource("16_22mqa")]
+[node name="DefeatUI" parent="." unique_id=159031974 instance=ExtResource("15_gtyp3")]
 process_mode = 2
 visible = false
 
-[node name="WaveManager" type="Node3D" parent="." unique_id=1221102273 node_paths=PackedStringArray("malware_path")]
-script = ExtResource("8_kdsi4")
-development_mode = true
-virus_spawn_interval = 5.0
-worm_group_interval = 10.0
-worm_spawn_interval = 1.0
-trojan_spawn_interval = 15.0
-wave_spawn_speed_multiplier = 1.0
-malware_path = NodePath("../Malware")
-virus_scene = ExtResource("5_1nwmf")
-worm_scene = ExtResource("6_5f5xw")
-trojan_scene = ExtResource("7_o3ttr")
+[node name="WaveManager" type="Node3D" parent="." unique_id=1221102273 node_paths=PackedStringArray("malware_paths")]
+script = ExtResource("16_n7m6w")
+malware_paths = [NodePath("../MalwarePath/MalwarePath1"), NodePath("../MalwarePath/MalwarePath2"), NodePath("../MalwarePath/MalwarePath3")]
+virus_scene = ExtResource("17_ju8vr")
+worm_scene = ExtResource("18_tio2m")
+trojan_scene = ExtResource("19_p0p7o")
 
-[node name="Ground" parent="." unique_id=1547719934 instance=ExtResource("2_lgrx1")]
+[node name="MalwarePath" type="Node3D" parent="." unique_id=66090995]
 
-[node name="Malware Entry" parent="." unique_id=1520007325 instance=ExtResource("17_1nwmf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -36, 1, -33)
+[node name="MalwarePath1" type="Path3D" parent="MalwarePath" unique_id=939750081 node_paths=PackedStringArray("cpu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44918752, 0)
+curve = SubResource("Curve3D_1nwmf")
+script = ExtResource("20_jnyl3")
+virus_scene = ExtResource("17_ju8vr")
+worm_scene = ExtResource("18_tio2m")
+trojan_scene = ExtResource("19_p0p7o")
+cpu = NodePath("../../CPUModel")
+
+[node name="MalwarePath2" type="Path3D" parent="MalwarePath" unique_id=795818996 node_paths=PackedStringArray("cpu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44918752, 0)
+curve = SubResource("Curve3D_5f5xw")
+script = ExtResource("20_jnyl3")
+virus_scene = ExtResource("17_ju8vr")
+worm_scene = ExtResource("18_tio2m")
+trojan_scene = ExtResource("19_p0p7o")
+cpu = NodePath("../../CPUModel")
+
+[node name="MalwarePath3" type="Path3D" parent="MalwarePath" unique_id=1250778176 node_paths=PackedStringArray("cpu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44918752, 0)
+curve = SubResource("Curve3D_o3ttr")
+script = ExtResource("20_jnyl3")
+virus_scene = ExtResource("17_ju8vr")
+worm_scene = ExtResource("18_tio2m")
+trojan_scene = ExtResource("19_p0p7o")
+cpu = NodePath("../../CPUModel")

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://umvtng42md1e"]
+
+[ext_resource type="PackedScene" uid="uid://dufhx5sue7tvu" path="res://assets/models/tower_slot.glb" id="1_n3nuv"]
+[ext_resource type="Script" uid="uid://mi5nqlo12yyq" path="res://scripts/towers/tower_slot.gd" id="2_slot_script"]
+
+[node name="TowerSlot" type="Node3D" unique_id=973505918 node_paths=PackedStringArray("placement_point")]
+script = ExtResource("2_slot_script")
+placement_point = NodePath("PlacementPoint")
+
+[node name="tower_slot" parent="." unique_id=1211563016 instance=ExtResource("1_n3nuv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="PlacementPoint" type="Marker3D" parent="." unique_id=1965756330]

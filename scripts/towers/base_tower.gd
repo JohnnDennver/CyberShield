@@ -1,6 +1,7 @@
 class_name BaseTower
 extends Node3D
 
+const TOWER_SELECTION_COLLISION_LAYER: int = 1 << 1
 
 # ============================================================
 # CYBERSHIELD - BASE TOWER
@@ -16,8 +17,7 @@ extends Node3D
 #   - Tower selection
 #   - Tower slot tracking
 #   - Purchase cost tracking
-#   - Selection ring
-#   - Clickable tower selection area
+#   - Tower selection state and marker
 #   - Visible tower health information
 #   - Visible tower health bar
 #   - Tower destruction
@@ -30,10 +30,8 @@ extends Node3D
 # TOWER SETTINGS
 # ============================================================
 
-@export_category("Tower Settings")
-
-@export var max_health: float = 100.0
-@export var purchase_cost: int = 500
+var max_health: float = 100.0
+var purchase_cost: int = 500
 @export var tower_level: int = 1
 
 
@@ -41,44 +39,30 @@ extends Node3D
 # UPGRADE SETTINGS
 # ============================================================
 
-@export_category("Upgrade Settings")
-
-@export var level_2_upgrade_cost: int = 150
-@export var level_3_upgrade_cost: int = 250
+var level_2_upgrade_cost: int = 150
+var level_3_upgrade_cost: int = 250
 
 
 # ============================================================
 # INFECTION SETTINGS
 # ============================================================
 
-@export_category("Virus Infection")
-
-# I keep a default infection damage value for compatibility
-# with other systems that may call the infection without
-# providing a specific Virus damage value.
-@export var infection_damage: float = 15.0
-
-
 # ============================================================
 # HEALTH DISPLAY
 # ============================================================
 
 @export_category("Health Display")
-
-@export var show_health_label: bool = true
-@export var health_label_height: float = 2.5
-
-# I use this switch to show a health bar only after
-# my tower takes damage.
 @export var show_health_bar: bool = true
 
-# I use this value to position my health bar above
-# my existing health label.
-@export var health_bar_height: float = 3.1
 
-# I use this value to control how many segments
-# appear in my 3D health bar.
-@export var health_bar_segments: int = 10
+# ============================================================
+# SELECTION MARKER
+# ============================================================
+
+@export_category("Selection Marker")
+@export_range(0.1, 4.0, 0.1) var selection_marker_pulse_period: float = 0.9
+@export_range(0.5, 2.0, 0.05) var selection_marker_pulse_min_scale: float = 1.0
+@export_range(0.5, 3.0, 0.05) var selection_marker_pulse_max_scale: float = 1.3
 
 
 # ============================================================
@@ -91,7 +75,6 @@ signal tower_destroyed(tower: Node3D)
 
 signal tower_upgraded
 signal tower_infected
-signal infection_ended
 
 
 # ============================================================
@@ -102,7 +85,6 @@ var current_health: float = 0.0
 var is_destroyed: bool = false
 
 var is_infected: bool = false
-var infection_timer: float = 0.0
 
 var tower_slot: Node3D = null
 var is_selected: bool = false
@@ -115,32 +97,26 @@ var is_selected: bool = false
 @onready var tower_model: Node3D = get_node_or_null(
 	"TowerModel"
 )
+@onready var selection_marker: Sprite3D = get_node_or_null(
+	"SelectionMarker"
+) as Sprite3D
 
-@onready var selection_ring: Node3D = get_node_or_null(
-	"SelectionRing"
-)
-
-
-# ============================================================
-# SELECTION AREA
-# ============================================================
-
-var selection_area: Area3D = null
-
-
-# ============================================================
-# HEALTH LABEL
-# ============================================================
-
-var health_label: Label3D = null
-
+var selection_marker_base_scale: Vector3 = Vector3.ONE
+var selection_marker_tween: Tween
 
 # ============================================================
 # HEALTH BAR
 # ============================================================
 
-var health_bar_background: Label3D = null
-var health_bar_fill: Label3D = null
+@onready var health_bar_viewport: SubViewport = get_node_or_null(
+	"HealthBarAnchor/HealthBarViewport"
+) as SubViewport
+@onready var health_bar: ProgressBar = get_node_or_null(
+	"HealthBarAnchor/HealthBarViewport/HealthBarProgress"
+) as ProgressBar
+@onready var health_bar_display: Sprite3D = get_node_or_null(
+	"HealthBarAnchor/HealthBarDisplay"
+) as Sprite3D
 
 
 # ============================================================
@@ -148,27 +124,22 @@ var health_bar_fill: Label3D = null
 # ============================================================
 
 func _ready() -> void:
+	var gameplay_values := GameplayValueProfile.for_node(self)
+	if is_instance_valid(gameplay_values):
+		max_health = gameplay_values.tower_max_health
 	current_health = max_health
 	is_destroyed = false
 
 	is_infected = false
-	infection_timer = 0.0
 	is_selected = false
 
 	# I register every defensive tower in the towers group
 	# so malware abilities can find nearby towers.
 	add_to_group("towers")
+	_setup_selection_marker()
 
-	# I keep the selection ring hidden until I select
-	# the tower.
-	if is_instance_valid(selection_ring):
-		selection_ring.visible = false
-
-	_create_selection_area()
-	_create_health_label()
 	_create_health_bar()
 
-	_update_health_label()
 	_update_health_bar()
 
 	print("BASE TOWER INITIALIZED")
@@ -182,74 +153,6 @@ func _ready() -> void:
 		" | Level: ",
 		tower_level
 	)
-
-
-# ============================================================
-# PROCESS
-# ============================================================
-
-func _process(delta: float) -> void:
-	if is_destroyed:
-		return
-
-	_update_infection(delta)
-
-
-# ============================================================
-# CREATE SELECTION AREA
-# ============================================================
-
-func _create_selection_area() -> void:
-	selection_area = Area3D.new()
-	selection_area.name = "TowerSelectionArea"
-
-	# I allow the player to click the tower through
-	# the camera's mouse ray.
-	selection_area.input_ray_pickable = true
-	selection_area.collision_layer = 1
-	selection_area.collision_mask = 0
-
-	add_child(selection_area)
-
-	var collision_shape := CollisionShape3D.new()
-	collision_shape.name = "CollisionShape3D"
-
-	var sphere_shape := SphereShape3D.new()
-	sphere_shape.radius = 2.5
-
-	collision_shape.shape = sphere_shape
-	collision_shape.position = Vector3(
-		0.0,
-		1.0,
-		0.0
-	)
-
-	selection_area.add_child(collision_shape)
-
-	selection_area.input_event.connect(
-		_on_selection_area_input_event
-	)
-
-
-# ============================================================
-# SELECTION INPUT
-# ============================================================
-
-func _on_selection_area_input_event(
-	_camera: Camera3D,
-	event: InputEvent,
-	_event_position: Vector3,
-	_normal: Vector3,
-	_shape_idx: int
-) -> void:
-
-	if is_destroyed:
-		return
-
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				select_tower()
 
 
 # ============================================================
@@ -278,9 +181,7 @@ func select_tower() -> void:
 					previous_tower.deselect_tower()
 
 	is_selected = true
-
-	if is_instance_valid(selection_ring):
-		selection_ring.visible = true
+	_show_selection_marker()
 
 	# I send this tower to TowerHUD so I can see its
 	# level, statistics, health, upgrade and remove controls.
@@ -309,10 +210,48 @@ func select_tower() -> void:
 
 func deselect_tower() -> void:
 	is_selected = false
+	_hide_selection_marker()
 
-	if is_instance_valid(selection_ring):
-		selection_ring.visible = false
 
+func _setup_selection_marker() -> void:
+	if not is_instance_valid(selection_marker):
+		return
+	selection_marker_base_scale = selection_marker.scale
+	selection_marker.hide()
+
+
+func _show_selection_marker() -> void:
+	if not is_instance_valid(selection_marker):
+		return
+	selection_marker.show()
+	if is_instance_valid(selection_marker_tween) and selection_marker_tween.is_running():
+		return
+	var pulse_min := maxf(selection_marker_pulse_min_scale, 0.1)
+	var pulse_max := maxf(selection_marker_pulse_max_scale, pulse_min)
+	var half_period := maxf(selection_marker_pulse_period * 0.5, 0.05)
+	selection_marker.scale = selection_marker_base_scale * pulse_min
+	selection_marker_tween = create_tween().set_loops()
+	selection_marker_tween.tween_property(
+		selection_marker,
+		"scale",
+		selection_marker_base_scale * pulse_max,
+		half_period
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	selection_marker_tween.tween_property(
+		selection_marker,
+		"scale",
+		selection_marker_base_scale * pulse_min,
+		half_period
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _hide_selection_marker() -> void:
+	if is_instance_valid(selection_marker_tween):
+		selection_marker_tween.kill()
+	selection_marker_tween = null
+	if is_instance_valid(selection_marker):
+		selection_marker.scale = selection_marker_base_scale
+		selection_marker.hide()
 
 func is_tower_selected() -> bool:
 	return is_selected
@@ -336,7 +275,6 @@ func take_damage(amount: float) -> void:
 		0.0
 	)
 
-	_update_health_label()
 	_update_health_bar()
 
 	print(
@@ -368,7 +306,6 @@ func heal(amount: float) -> void:
 		max_health
 	)
 
-	_update_health_label()
 	_update_health_bar()
 
 
@@ -380,122 +317,35 @@ func get_health_percent() -> float:
 
 
 # ============================================================
-# HEALTH LABEL
-# ============================================================
-
-func _create_health_label() -> void:
-	if not show_health_label:
-		return
-
-	health_label = Label3D.new()
-	health_label.name = "VisibleHealthLabel"
-
-	health_label.position = Vector3(
-		0.0,
-		health_label_height,
-		0.0
-	)
-
-	health_label.text = _get_health_text()
-
-	health_label.billboard = (
-		BaseMaterial3D.BILLBOARD_ENABLED
-	)
-
-	health_label.font_size = 48
-	health_label.outline_size = 8
-	health_label.modulate = Color.WHITE
-	health_label.no_depth_test = true
-	health_label.pixel_size = 0.005
-
-	add_child(health_label)
-
-
-func _update_health_label() -> void:
-	if not is_instance_valid(health_label):
-		return
-
-	health_label.text = _get_health_text()
-
-
-func _get_health_text() -> String:
-	return "HP: %d / %d" % [
-		int(current_health),
-		int(max_health)
-	]
-
-
-# ============================================================
 # HEALTH BAR CREATION
 # ============================================================
 
 func _create_health_bar() -> void:
 	if not show_health_bar:
+		var hidden_anchor := get_node_or_null("HealthBarAnchor")
+		if is_instance_valid(hidden_anchor):
+			hidden_anchor.visible = false
 		return
 
-	# I create a background bar that remains behind
-	# my changing health bar.
-	health_bar_background = Label3D.new()
+	var health_bar_anchor := get_node_or_null("HealthBarAnchor")
+	if not is_instance_valid(health_bar_anchor):
+		push_warning("Tower scene is missing HealthBarAnchor: %s" % name)
+		return
 
-	health_bar_background.name = "HealthBarBackground"
+	if not is_instance_valid(health_bar_viewport):
+		push_warning("HealthBarViewport is missing under HealthBarAnchor: %s" % name)
+		return
+	if not is_instance_valid(health_bar):
+		push_warning("HealthBarProgress is missing in HealthBarViewport: %s" % name)
+		return
+	if not is_instance_valid(health_bar_display):
+		push_warning("HealthBarDisplay is missing under HealthBarAnchor: %s" % name)
+		return
 
-	health_bar_background.position = Vector3(
-		0.0,
-		health_bar_height,
-		0.0
-	)
-
-	health_bar_background.text = _get_full_health_bar_text()
-
-	health_bar_background.billboard = (
-		BaseMaterial3D.BILLBOARD_ENABLED
-	)
-
-	health_bar_background.font_size = 48
-	health_bar_background.outline_size = 8
-	health_bar_background.modulate = Color(
-		0.08,
-		0.08,
-		0.10,
-		1.0
-	)
-
-	health_bar_background.no_depth_test = true
-	health_bar_background.pixel_size = 0.006
-
-	add_child(health_bar_background)
-
-	# I create the visible fill portion of the bar.
-	health_bar_fill = Label3D.new()
-
-	health_bar_fill.name = "HealthBarFill"
-
-	health_bar_fill.position = Vector3(
-		0.0,
-		health_bar_height,
-		0.0
-	)
-
-	health_bar_fill.billboard = (
-		BaseMaterial3D.BILLBOARD_ENABLED
-	)
-
-	health_bar_fill.font_size = 48
-	health_bar_fill.outline_size = 8
-
-	# I use cyan for the normal tower health display.
-	health_bar_fill.modulate = Color(
-		0.0,
-		0.9,
-		1.0,
-		1.0
-	)
-
-	health_bar_fill.no_depth_test = true
-	health_bar_fill.pixel_size = 0.006
-
-	add_child(health_bar_fill)
-
+	health_bar_anchor.visible = true
+	health_bar.show_percentage = false
+	health_bar_display.texture = health_bar_viewport.get_texture()
+	health_bar_display.visible = false
 	_update_health_bar()
 
 
@@ -507,150 +357,30 @@ func _update_health_bar() -> void:
 	if not show_health_bar:
 		return
 
-	if not is_instance_valid(health_bar_fill):
+	if not is_instance_valid(health_bar) or not is_instance_valid(health_bar_display):
 		return
 
-	if not is_instance_valid(health_bar_background):
-		return
-
-	# I keep the bar hidden while my tower is at full health.
-	if current_health >= max_health:
-		health_bar_fill.visible = false
-		health_bar_background.visible = false
-		return
-
-	health_bar_fill.visible = true
-	health_bar_background.visible = true
-
-	var segments: int = max(
-		health_bar_segments,
-		1
-	)
-
-	var health_ratio: float = get_health_percent()
-
-	var filled_segments: int = int(
-		ceil(
-			health_ratio
-			* float(segments)
-		)
-	)
-
-	filled_segments = clamp(
-		filled_segments,
-		0,
-		segments
-	)
-
-	health_bar_fill.text = _get_health_bar_text(
-		filled_segments,
-		segments
-	)
-
-
-func _get_full_health_bar_text() -> String:
-	var segments: int = max(
-		health_bar_segments,
-		1
-	)
-
-	return _get_health_bar_text(
-		segments,
-		segments
-	)
-
-
-func _get_health_bar_text(
-	filled_segments: int,
-	total_segments: int
-) -> String:
-
-	var result: String = ""
-
-	for i in range(total_segments):
-
-		if i < filled_segments:
-			result += "█"
-		else:
-			result += " "
-
-	return result
+	health_bar.min_value = 0.0
+	health_bar.max_value = maxf(max_health, 1.0)
+	health_bar.value = clampf(current_health, 0.0, max_health)
+	health_bar_display.visible = current_health < max_health
 
 
 # ============================================================
 # VIRUS INFECTION
 # ============================================================
 
-func apply_virus_infection(
-	duration: float,
-	damage: float = -1.0
-) -> void:
+func apply_virus_infection(damage: float) -> void:
 
 	if is_destroyed:
 		return
-
-	# I use the damage supplied by the Virus when it is provided.
-	# This prevents the Virus damage from being replaced by
-	# the BaseTower default infection damage.
-	var actual_damage: float = damage
-
-	# I only use my default infection damage when no specific
-	# damage value was provided.
-	if actual_damage < 0.0:
-		actual_damage = infection_damage
-
 	is_infected = true
-
-	infection_timer = max(
-		duration,
-		0.0
-	)
-
-	# I apply the Virus damage when my tower becomes infected.
-	if actual_damage > 0.0:
-		take_damage(actual_damage)
-
-	# I stop processing the infection if the tower
-	# was destroyed by the infection damage.
+	if damage > 0.0:
+		take_damage(damage)
 	if is_destroyed:
 		return
-
-	# I restore the infection timer after damage so the
-	# infection remains active for its intended duration.
-	infection_timer = max(
-		duration,
-		0.0
-	)
-
 	tower_infected.emit()
-
-	print(
-		"TOWER INFECTED: ",
-		name,
-		" | DAMAGE ",
-		actual_damage,
-		" | ",
-		infection_timer,
-		" sec"
-	)
-
-
-func _update_infection(delta: float) -> void:
-	if not is_infected:
-		return
-
-	infection_timer -= delta
-
-	if infection_timer <= 0.0:
-		infection_timer = 0.0
-		is_infected = false
-
-		infection_ended.emit()
-
-		print(
-			"TOWER INFECTION ENDED: ",
-			name
-		)
+	print("TOWER INFECTED: ", name, " | DAMAGE ", damage)
 
 
 # ============================================================
@@ -711,7 +441,6 @@ func upgrade() -> bool:
 	# I restore my health after a successful upgrade.
 	current_health = max_health
 
-	_update_health_label()
 	_update_health_bar()
 
 	tower_upgraded.emit()
@@ -805,18 +534,10 @@ func _destroy_tower() -> void:
 	is_destroyed = true
 	current_health = 0.0
 
-	_update_health_label()
 	_update_health_bar()
 
 	# I remove my selection state when I am destroyed.
 	deselect_tower()
-
-	# I disable my clickable area immediately so I cannot
-	# be selected after reaching zero health.
-	if is_instance_valid(selection_area):
-
-		selection_area.monitoring = false
-		selection_area.input_ray_pickable = false
 
 	print(
 		"TOWER DESTROYED: ",
@@ -872,6 +593,9 @@ func _show_notification(
 	)
 
 	if hud == null:
+		return
+	if hud.has_method("show_notification"):
+		hud.call("show_notification", message)
 		return
 
 	var notification_label = hud.get(

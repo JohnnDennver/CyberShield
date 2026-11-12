@@ -1,0 +1,412 @@
+[gd_scene format=3 uid="uid://dllyv4mdn81wg"]
+
+[ext_resource type="Script" uid="uid://yt7kfpe5jxb2" path="res://scripts/ui/gameplay_notification_overlay.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_warning"]
+bg_color = Color(0.025, 0.09, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.443137, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ready"]
+bg_color = Color(0.025, 0.09, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.82, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
+bg_color = Color(0.025, 0.09, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.66, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1oxi"]
+bg_color = Color(0.025, 0.09, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7916492, 1.5161187e-06, 8.663535e-07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfkpf"]
+bg_color = Color(0.025, 0.09, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7916492, 1.5161187e-06, 8.663535e-07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="GameplayNotificationOverlay" type="Control" unique_id=359303040 node_paths=PackedStringArray("warning_label", "ready_label", "wave_label", "action_label", "malware_death_credits_label", "action_labels")]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+warning_label = NodePath("WarningNotification")
+ready_label = NodePath("ReadyNotification")
+wave_label = NodePath("WaveNotification")
+action_label = NodePath("ActionNotification")
+malware_death_credits_label = NodePath("MalwareDeathCredits")
+action_labels = [NodePath("TowerDragInstructionLabel"), NodePath("NotEnoughCreditsLabel"), NodePath("NoAvailableSlotLabel"), NodePath("SlotOccupiedLabel"), NodePath("PurchaseCancelledLabel"), NodePath("TowerPlacedLabel"), NodePath("TowerRemovedLabel"), NodePath("TowerDestroyedLabel"), NodePath("TowerUpgradedLabel"), NodePath("TowerMaxLevelLabel"), NodePath("TowerManagerErrorLabel")]
+notification_duration_seconds = 2.0
+
+[node name="WarningNotification" type="Label" parent="." unique_id=1213927928]
+visible = false
+layout_mode = 0
+offset_left = 774.0
+offset_top = 260.0
+offset_right = 1156.0
+offset_bottom = 357.0
+theme_override_colors/font_color = Color(1, 0.443137, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_warning")
+text = "WARNING!!!
+Threat: {malware} INCOMING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReadyNotification" type="Label" parent="." unique_id=1210137778]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.0
+offset_top = -29.0
+offset_right = 123.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ready")
+text = "READY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveNotification" type="Label" parent="." unique_id=1080245499]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -115.0
+offset_right = 190.0
+offset_bottom = -55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "WAVE {wave}"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActionNotification" type="Label" parent="." unique_id=1268167205]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = -270.0
+offset_right = 248.0
+offset_bottom = -220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "ACTION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerDragInstructionLabel" type="Label" parent="." unique_id=529923868]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -274.0
+offset_top = -274.0
+offset_right = 267.0
+offset_bottom = -224.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "{tower} DRAG TO A SLOT - RIGHT-CLICK TO CANCEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NotEnoughCreditsLabel" type="Label" parent="." unique_id=441696175]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -257.0
+offset_right = 250.0
+offset_bottom = -207.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96644586, 5.77569e-06, 1.347661e-06, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_n1oxi")
+text = "NOT ENOUGH SECURITY CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoAvailableSlotLabel" type="Label" parent="." unique_id=483909766]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -257.0
+offset_right = 250.0
+offset_bottom = -207.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_jfkpf")
+text = "NO AVAILABLE TOWER SLOT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotOccupiedLabel" type="Label" parent="." unique_id=1721169306]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -268.0
+offset_right = 159.0
+offset_bottom = -199.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "TOWER SLOT OCCUPIED 
+CHOOSE ANOTHER SLOT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PurchaseCancelledLabel" type="Label" parent="." unique_id=331866646]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -261.0
+offset_top = -263.0
+offset_right = 239.0
+offset_bottom = -213.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "TOWER PURCHASE CANCELLED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerPlacedLabel" type="Label" parent="." unique_id=827693823]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -261.0
+offset_top = -268.0
+offset_right = 239.0
+offset_bottom = -218.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "{tower} PLACED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerRemovedLabel" type="Label" parent="." unique_id=611183070]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -261.0
+offset_top = -261.0
+offset_right = 239.0
+offset_bottom = -211.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "{tower} REMOVED  +{refund} CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerDestroyedLabel" type="Label" parent="." unique_id=1405622168]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -263.0
+offset_top = -265.0
+offset_right = 237.0
+offset_bottom = -215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "{tower} DESTROYED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerUpgradedLabel" type="Label" parent="." unique_id=196865549]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -263.0
+offset_top = -265.0
+offset_right = 237.0
+offset_bottom = -215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "{tower} UPGRADED TO LEVEL {level}"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MalwareDeathCredits" type="Label" parent="." unique_id=1293281407]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -930.0
+offset_top = -120.0
+offset_right = -583.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Security Credits Earned"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "+{amount} SC  |  {malware type}"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerMaxLevelLabel" type="Label" parent="." unique_id=969732463]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -263.0
+offset_right = 246.0
+offset_bottom = -213.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "{tower} MAX LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerManagerErrorLabel" type="Label" parent="." unique_id=150264435]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -263.0
+offset_top = -263.0
+offset_right = 237.0
+offset_bottom = -213.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "GAMEPLAY SYSTEM UNAVAILABLE"
+horizontal_alignment = 1
+vertical_alignment = 1

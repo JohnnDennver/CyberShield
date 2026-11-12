@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://ckws5jmmkerit"]
-
-[ext_resource type="PackedScene" uid="uid://1tk6rlvdcjsq" path="res://assets/models/cross_path.glb" id="1_g5uhu"]
-
-[node name="cross_path" type="Node3D" unique_id=426754323]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
-
-[node name="cross_path" parent="." unique_id=1008978594 instance=ExtResource("1_g5uhu")]

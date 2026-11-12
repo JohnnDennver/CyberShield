@@ -31,6 +31,12 @@ var target_scene_path: String = ""
 
 var loading_started: bool = false
 var scene_loaded: bool = false
+var scene_transition_started: bool = false
+var target_progress: float = 0.0
+var displayed_progress: float = 0.0
+
+const PROGRESS_ANIMATION_SPEED: float = 120.0
+const LOADING_PROGRESS_CAP: float = 95.0
 
 
 # ============================================================
@@ -112,6 +118,12 @@ func _process(_delta: float) -> void:
 		return
 
 	if scene_loaded:
+		_update_progress_display(_delta)
+		if displayed_progress >= 99.5 and not scene_transition_started:
+			scene_transition_started = true
+			displayed_progress = 100.0
+			progress_bar.value = displayed_progress
+			_change_to_loaded_scene()
 		return
 
 	var progress: Array = []
@@ -122,15 +134,15 @@ func _process(_delta: float) -> void:
 	)
 
 	if progress.size() > 0:
-		var percentage := float(progress[0]) * 100.0
-
-		progress_bar.value = percentage
-
-		status_label.text = (
-			"Loading Level... "
-			+ str(int(percentage))
-			+ "%"
+		target_progress = maxf(
+			target_progress,
+			minf(
+				float(progress[0]) * 100.0,
+				LOADING_PROGRESS_CAP
+			)
 		)
+
+	_update_progress_display(_delta)
 
 	match status:
 
@@ -138,19 +150,17 @@ func _process(_delta: float) -> void:
 			loading_label.text = "LOADING..."
 
 		ResourceLoader.THREAD_LOAD_LOADED:
-			progress_bar.value = 100.0
-
+			target_progress = 100.0
+			scene_loaded = true
 			loading_label.text = "LOADING COMPLETE"
 			status_label.text = "Starting Level..."
-
-			scene_loaded = true
 
 			print("===================================")
 			print("LEVEL RESOURCE LOADED")
 			print("===================================")
 			print("Target Scene: ", target_scene_path)
 
-			_change_to_loaded_scene()
+			_update_progress_display(_delta)
 
 		ResourceLoader.THREAD_LOAD_FAILED:
 			print("===================================")
@@ -161,6 +171,22 @@ func _process(_delta: float) -> void:
 			status_label.text = "Unable to load level."
 
 			loading_started = false
+
+
+func _update_progress_display(delta: float) -> void:
+	displayed_progress = move_toward(
+		displayed_progress,
+		target_progress,
+		PROGRESS_ANIMATION_SPEED * delta
+	)
+	progress_bar.value = displayed_progress
+
+	if not scene_loaded:
+		status_label.text = (
+			"Loading Level... "
+			+ str(int(displayed_progress))
+			+ "%"
+		)
 
 
 # ============================================================

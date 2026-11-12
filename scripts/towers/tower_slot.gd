@@ -146,6 +146,11 @@ func place_tower(tower: Node3D) -> bool:
 
 		return false
 
+	# I parent each placed tower to its own slot so towers
+	# of the same type can keep the same readable node name.
+	if tower.get_parent() != self:
+		tower.reparent(self, true)
+
 	# I remember the tower occupying this slot.
 	placed_tower = tower
 

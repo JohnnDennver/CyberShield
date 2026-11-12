@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://b1tq14cseso4f"]
+
+[ext_resource type="Script" uid="uid://roms1rofnu53" path="res://scripts/ui/gameplay_view.gd" id="1_view"]
+[ext_resource type="Texture2D" uid="uid://duntaadsgf2bq" path="res://assets/images/cybershield_background_1920x1080.png" id="2_spbbd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spbbd"]
+bg_color = Color(0, 0, 0, 0.22500001)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84r4s"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.53333336, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[node name="GameplayView" type="Control" unique_id=1421222931]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_view")
+
+[node name="Mask" type="TextureRect" parent="." unique_id=355523070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_spbbd")
+
+[node name="Panel" type="Panel" parent="Mask" unique_id=1177272241]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spbbd")
+
+[node name="Panel" type="Panel" parent="." unique_id=933218377]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.119
+anchor_right = 0.79200006
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = 15.479996
+offset_right = 375.35986
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_84r4s")
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="Panel" unique_id=106312660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ViewportContainer" unique_id=186474886]
+handle_input_locally = false
+size = Vector2i(1872, 912)
+render_target_update_mode = 4

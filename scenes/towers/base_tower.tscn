@@ -1,15 +1,60 @@
 [gd_scene format=3 uid="uid://c6nvn7n1wufmc"]
 
 [ext_resource type="Script" uid="uid://byw4yv8xcp33l" path="res://scripts/towers/base_tower.gd" id="1_jksl4"]
+[ext_resource type="Texture2D" uid="uid://xbtay8j4f6d8" path="res://assets/icons/triangle.svg" id="2_1ilgo"]
 
-[sub_resource type="TorusMesh" id="TorusMesh_k1lsw"]
-inner_radius = 1.2
-outer_radius = 1.5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_TowerHealthBackground"]
+bg_color = Color(0.08, 0.08, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.5, 0.65, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_TowerHealthFill"]
+bg_color = Color(0, 0.9, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="BaseTower" type="Node3D" unique_id=929239346]
 script = ExtResource("1_jksl4")
 
-[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=579459353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-visible = false
-mesh = SubResource("TorusMesh_k1lsw")
+[node name="SelectionMarker" type="Sprite3D" parent="." unique_id=1098135704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5752492, 0)
+flip_v = true
+modulate = Color(0, 0.95, 1, 1)
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+texture = ExtResource("2_1ilgo")
+
+[node name="HealthBarAnchor" type="Node3D" parent="." unique_id=1342309688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+
+[node name="HealthBarViewport" type="SubViewport" parent="HealthBarAnchor" unique_id=1178061514]
+transparent_bg = true
+size = Vector2i(320, 42)
+render_target_update_mode = 4
+
+[node name="HealthBarProgress" type="ProgressBar" parent="HealthBarAnchor/HealthBarViewport" unique_id=337184381]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_TowerHealthBackground")
+theme_override_styles/fill = SubResource("StyleBoxFlat_TowerHealthFill")
+show_percentage = false
+
+[node name="HealthBarDisplay" type="Sprite3D" parent="HealthBarAnchor" unique_id=1990668655]
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true

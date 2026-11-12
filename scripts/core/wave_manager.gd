@@ -34,16 +34,8 @@ extends Node
 # I do not start the next wave while malware from the
 # previous wave are still active.
 #
-# FINAL MODE
-#   - Each wave uses wave_duration.
-#
-# DEVELOPMENT MODE
-#   - Each wave uses development_wave_duration.
-#   - I use the Inspector to adjust the presentation speed.
-#
-# Development Mode changes the pacing only.
-# It does not skip waves, victory conditions, defeat conditions,
-# malware types, tower mechanics, or level progression.
+# The level's Master Gameplay Configuration supplies the
+# starting wave, balance, and pacing values.
 # ============================================================
 
 
@@ -52,84 +44,31 @@ extends Node
 # ============================================================
 
 signal wave_started(wave_number: int)
+signal wave_preview_requested(wave_number: int)
 signal wave_finished(wave_number: int)
 signal all_waves_completed
+signal first_malware_spawned(wave_number: int)
 
 
 # ============================================================
 # WAVE SETTINGS
 # ============================================================
 
-@export_category("Wave Settings")
-
-# I use this value to define how many waves I must
-# survive to complete the level.
-@export var total_waves: int = 5
-
-# I use this value for normal gameplay.
-@export var wave_duration: float = 120.0
-
-
-# ============================================================
-# DEVELOPMENT / PRESENTATION MODE
-# ============================================================
-
-@export_category("Development / Presentation Mode")
-
-# I use this switch to choose between normal gameplay
-# and the faster presentation version.
-#
-# OFF = normal wave duration
-# ON  = development wave duration
-@export var development_mode: bool = false
-
-# I use this value for a faster presentation run.
-# I can change it directly from the Inspector.
-@export var development_wave_duration: float = 30.0
-
-
-# ============================================================
-# WAVE PREPARATION
-# ============================================================
-
-@export_category("Wave Preparation")
-
-# I use this delay before malware starts spawning.
-@export var spawn_start_delay: float = 3.0
-
-
-# ============================================================
-# SPAWN SETTINGS
-# ============================================================
-
-@export_category("Spawn Settings")
-
-# I use this interval to control Virus spawning.
-@export var virus_spawn_interval: float = 3.0
-
-# I use this interval to control how often a Worm group begins.
-@export var worm_group_interval: float = 6.0
-
-# I use this value to define how many Worms appear
-# in one Worm group.
-@export var worm_group_count: int = 5
-
-# I use this interval between Worms in the same group.
-@export var worm_spawn_interval: float = 0.5
-
-# I use this interval to control Trojan spawning.
-@export var trojan_spawn_interval: float = 8.0
-
-
-# ============================================================
-# DIFFICULTY
-# ============================================================
-
-@export_category("Difficulty")
-
-# I use this multiplier to increase malware spawn pressure
-# as the waves become more difficult.
-@export var wave_spawn_speed_multiplier: float = 0.90
+var total_waves: int = 5
+var starting_wave: int = 1
+var wave_durations: Array[float] = [
+	30.0, 60.0, 90.0, 90.0, 120.0
+]
+var spawn_start_delay: float = 2.0
+var virus_initial_delay: float = 0.0
+var virus_spawn_interval: float = 5.0
+var worm_group_initial_delay: float = 2.0
+var worm_group_interval: float = 10.0
+var worm_group_count: int = 5
+var worm_spawn_interval: float = 1.0
+var trojan_initial_delay: float = 4.0
+var trojan_spawn_interval: float = 15.0
+var wave_spawn_speed_multiplier: float = 1.0
 
 
 # ============================================================
@@ -138,8 +77,8 @@ signal all_waves_completed
 
 @export_category("Malware References")
 
-# I use this path as the parent for spawned malware.
-@export var malware_path: Node3D
+# I use these paths as parents for spawned malware.
+@export var malware_paths: Array[Path3D] = []
 
 # I use these scenes to create the three malware types.
 @export var virus_scene: PackedScene
@@ -173,6 +112,10 @@ var wave_time_remaining: float = 0.0
 # is currently active.
 var wave_active: bool = false
 
+# I use this flag to report the moment malware spawning is
+# actually allowed, after both preparation and READY complete.
+var spawning_started: bool = false
+
 # I use this variable to prevent additional waves
 # from starting after the level has ended.
 var level_finished: bool = false
@@ -184,6 +127,10 @@ var waiting_for_malware_clear: bool = false
 # I use this timer for the preparation delay.
 var spawn_delay_remaining: float = 0.0
 
+# I hold malware spawning until the HUD's READY notification
+# has finished displaying for the current wave.
+var ready_notification_pending: bool = false
+var wave_preview_pending: bool = false
 
 # ============================================================
 # SPAWN TIMERS
@@ -195,6 +142,10 @@ var trojan_timer: float = 0.0
 
 # I use this variable to prevent overlapping Worm groups.
 var worm_group_spawning: bool = false
+
+# I distribute consecutive spawns across the configured routes.
+var next_malware_path_index: int = 0
+var _malware_intro_shown: Dictionary = {}
 
 
 # ============================================================
@@ -214,9 +165,11 @@ var last_reported_malware_count: int = -1
 # ============================================================
 
 func _ready() -> void:
-	current_wave = 0
+	_apply_gameplay_values()
+	current_wave = starting_wave - 1
 	wave_time_remaining = 0.0
 	wave_active = false
+	spawning_started = false
 	level_finished = false
 	waiting_for_malware_clear = false
 	spawn_delay_remaining = 0.0
@@ -229,19 +182,9 @@ func _ready() -> void:
 	print("CYBERSHIELD WAVE MANAGER STARTED")
 	print("===================================")
 	print("Total Waves: ", total_waves)
+	print("Starting Wave: ", starting_wave)
 
-	if development_mode:
-		print("GAME MODE: DEVELOPMENT / PRESENTATION")
-		print(
-			"Wave Duration: ",
-			development_wave_duration
-		)
-	else:
-		print("GAME MODE: FINAL")
-		print(
-			"Wave Duration: ",
-			wave_duration
-		)
+	print("Wave Durations: ", wave_durations)
 
 	print(
 		"Spawn Start Delay: ",
@@ -254,6 +197,25 @@ func _ready() -> void:
 	call_deferred("_start_first_wave")
 
 
+func _apply_gameplay_values() -> void:
+	var values := GameplayValueProfile.for_node(self)
+	if not is_instance_valid(values):
+		return
+	total_waves = values.total_waves
+	starting_wave = clampi(values.starting_wave, 1, maxi(total_waves, 1))
+	wave_durations = values.wave_durations
+	spawn_start_delay = values.spawn_start_delay
+	virus_initial_delay = values.virus_initial_delay
+	virus_spawn_interval = values.virus_spawn_interval
+	worm_group_initial_delay = values.worm_group_initial_delay
+	worm_group_interval = values.worm_group_interval
+	worm_group_count = values.worm_group_count
+	worm_spawn_interval = values.worm_spawn_interval
+	trojan_initial_delay = values.trojan_initial_delay
+	trojan_spawn_interval = values.trojan_spawn_interval
+	wave_spawn_speed_multiplier = values.wave_spawn_speed_multiplier
+
+
 # ============================================================
 # START FIRST WAVE
 # ============================================================
@@ -262,7 +224,7 @@ func _start_first_wave() -> void:
 	if level_finished:
 		return
 
-	if current_wave > 0:
+	if current_wave != starting_wave - 1:
 		return
 
 	if wave_active:
@@ -271,9 +233,9 @@ func _start_first_wave() -> void:
 	if waiting_for_malware_clear:
 		return
 
-	print("STARTING FIRST WAVE")
+	print("STARTING INITIAL WAVE")
 
-	start_next_wave()
+	_request_wave_preview()
 
 
 # ============================================================
@@ -287,13 +249,13 @@ func _process(delta: float) -> void:
 
 
 	# --------------------------------------------------------
-	# FIRST-WAVE FAILSAFE
+	# INITIAL-WAVE FAILSAFE
 	# --------------------------------------------------------
 
-	# I make sure Wave 1 still starts if the deferred call
-	# was delayed for any reason.
+	# I make sure the configured starting wave still starts
+	# if the deferred call was delayed for any reason.
 	if (
-		current_wave == 0
+		current_wave == starting_wave - 1
 		and not wave_active
 		and not waiting_for_malware_clear
 	):
@@ -328,10 +290,13 @@ func _process(delta: float) -> void:
 	if not wave_active:
 		return
 
-
 	# --------------------------------------------------------
 	# PREPARATION DELAY
 	# --------------------------------------------------------
+	# The preparation timer starts when the wave starts and may
+	# elapse while READY is displayed. The READY gate below still
+	# prevents the wave timer and malware spawning from starting
+	# until the notification has disappeared.
 
 	if spawn_delay_remaining > 0.0:
 
@@ -345,12 +310,17 @@ func _process(delta: float) -> void:
 		if spawn_delay_remaining > 0.0:
 			return
 
+	# READY is the only notification that delays wave timing/spawning.
+	if ready_notification_pending:
+		return
+
+	if not spawning_started:
+		spawning_started = true
 		print(
 			"WAVE ",
 			current_wave,
 			" SPAWNING STARTED"
 		)
-
 
 	# --------------------------------------------------------
 	# WAVE TIMER
@@ -448,7 +418,6 @@ func _update_spawn_timers(delta: float) -> void:
 # ============================================================
 
 func start_next_wave() -> void:
-
 	if level_finished:
 		return
 
@@ -469,23 +438,25 @@ func start_next_wave() -> void:
 
 
 	current_wave += 1
+	wave_preview_pending = false
 
 	wave_active = true
+	spawning_started = false
 	waiting_for_malware_clear = false
 
 	# I select the duration from the current game mode.
 	wave_time_remaining = _get_wave_duration()
 
 	# I give myself time to prepare before malware spawns.
-	spawn_delay_remaining = max(
-		spawn_start_delay,
-		0.0
-	)
+	# The pre-wave preview and READY sequence has completed before
+	# this method is called, so the active wave can begin immediately.
+	spawn_delay_remaining = 0.0
+	ready_notification_pending = false
 
 	# I reset spawn timers for the new wave.
-	virus_timer = 0.0
-	worm_group_timer = 2.0
-	trojan_timer = 4.0
+	virus_timer = virus_initial_delay
+	worm_group_timer = worm_group_initial_delay
+	trojan_timer = trojan_initial_delay
 
 	worm_group_spawning = false
 
@@ -503,11 +474,6 @@ func start_next_wave() -> void:
 		total_waves
 	)
 
-	if development_mode:
-		print("Mode: DEVELOPMENT / PRESENTATION")
-	else:
-		print("Mode: FINAL")
-
 	print(
 		"Duration: ",
 		wave_time_remaining,
@@ -517,6 +483,34 @@ func start_next_wave() -> void:
 	wave_started.emit(
 		current_wave
 	)
+
+
+func _request_wave_preview() -> void:
+	if level_finished or wave_active or wave_preview_pending:
+		return
+	if current_wave >= total_waves:
+		_complete_all_waves()
+		return
+	wave_preview_pending = true
+	var next_wave := current_wave + 1
+	if wave_preview_requested.get_connections().is_empty():
+		start_next_wave()
+		return
+	wave_preview_requested.emit(next_wave)
+
+
+func begin_wave_after_preview(wave_number: int) -> void:
+	if not wave_preview_pending or level_finished:
+		return
+	if wave_number != current_wave + 1:
+		return
+	start_next_wave()
+
+
+func confirm_ready_notification_closed() -> void:
+	if not ready_notification_pending:
+		return
+	ready_notification_pending = false
 
 
 # ============================================================
@@ -591,8 +585,9 @@ func _check_remaining_malware() -> void:
 		)
 
 
-	# I wait while malware are still active.
-	if remaining_malware > 0:
+	# I wait until both the current worm group has finished
+	# spawning and all spawned malware have been cleared.
+	if worm_group_spawning or remaining_malware > 0:
 		return
 
 
@@ -607,7 +602,7 @@ func _check_remaining_malware() -> void:
 
 	if current_wave < total_waves:
 
-		start_next_wave()
+		_request_wave_preview()
 
 	else:
 
@@ -619,21 +614,17 @@ func _check_remaining_malware() -> void:
 # ============================================================
 
 func _get_active_malware_count() -> int:
-
-	if not is_instance_valid(malware_path):
-		return 0
-
 	var active_count: int = 0
 
-	for child in malware_path.get_children():
+	for path in _get_malware_paths():
+		for child in path.get_children():
+			if not child is BaseMalware:
+				continue
 
-		if not child is BaseMalware:
-			continue
+			if child.is_dead:
+				continue
 
-		if child.is_dead:
-			continue
-
-		active_count += 1
+			active_count += 1
 
 	return active_count
 
@@ -731,17 +722,19 @@ func _start_worm_group() -> void:
 		_spawn_worm()
 
 		if i < worm_group_count - 1:
-
 			await get_tree().create_timer(
-				max(
-					worm_spawn_interval,
-					0.01
-				)
+				maxf(worm_spawn_interval, 0.01),
+				false
 			).timeout
 
 	worm_group_spawning = false
 
 	print("WORM GROUP COMPLETE")
+
+	# The wave timer may have ended while I was waiting
+	# between worms. Recheck now that no more are pending.
+	if waiting_for_malware_clear:
+		_check_remaining_malware()
 
 
 # ============================================================
@@ -763,7 +756,8 @@ func _spawn_virus() -> void:
 		print("ERROR: Virus Scene is not assigned.")
 		return
 
-	if not is_instance_valid(malware_path):
+	var spawn_path := _get_next_malware_path()
+	if not is_instance_valid(spawn_path):
 		print("ERROR: Malware Path is not assigned.")
 		return
 
@@ -773,14 +767,15 @@ func _spawn_virus() -> void:
 		print("ERROR: Virus could not be instantiated.")
 		return
 
-	malware_path.add_child(virus)
+	spawn_path.add_child(virus)
+	_notify_first_malware_spawn("virus", 1)
 
 	if virus is PathFollow3D:
 		virus.progress = 0.0
 
 	if virus.has_method("set_target_cpu"):
 		virus.set_target_cpu(
-			_get_cpu()
+			_get_cpu_for_path(spawn_path)
 		)
 
 	print(
@@ -808,7 +803,8 @@ func _spawn_worm() -> void:
 		print("ERROR: Worm Scene is not assigned.")
 		return
 
-	if not is_instance_valid(malware_path):
+	var spawn_path := _get_next_malware_path()
+	if not is_instance_valid(spawn_path):
 		print("ERROR: Malware Path is not assigned.")
 		return
 
@@ -818,14 +814,15 @@ func _spawn_worm() -> void:
 		print("ERROR: Worm could not be instantiated.")
 		return
 
-	malware_path.add_child(worm)
+	spawn_path.add_child(worm)
+	_notify_first_malware_spawn("worm", 2)
 
 	if worm is PathFollow3D:
 		worm.progress = 0.0
 
 	if worm.has_method("set_target_cpu"):
 		worm.set_target_cpu(
-			_get_cpu()
+			_get_cpu_for_path(spawn_path)
 		)
 
 
@@ -848,7 +845,8 @@ func _spawn_trojan() -> void:
 		print("ERROR: Trojan Scene is not assigned.")
 		return
 
-	if not is_instance_valid(malware_path):
+	var spawn_path := _get_next_malware_path()
+	if not is_instance_valid(spawn_path):
 		print("ERROR: Malware Path is not assigned.")
 		return
 
@@ -858,14 +856,15 @@ func _spawn_trojan() -> void:
 		print("ERROR: Trojan could not be instantiated.")
 		return
 
-	malware_path.add_child(trojan)
+	spawn_path.add_child(trojan)
+	_notify_first_malware_spawn("trojan", 3)
 
 	if trojan is PathFollow3D:
 		trojan.progress = 0.0
 
 	if trojan.has_method("set_target_cpu"):
 		trojan.set_target_cpu(
-			_get_cpu()
+			_get_cpu_for_path(spawn_path)
 		)
 
 	print(
@@ -874,9 +873,45 @@ func _spawn_trojan() -> void:
 	)
 
 
+func _notify_first_malware_spawn(malware_type: String, introduction_wave: int) -> void:
+	if current_wave != introduction_wave or _malware_intro_shown.has(malware_type):
+		return
+	_malware_intro_shown[malware_type] = true
+	first_malware_spawned.emit(introduction_wave)
+
+
 # ============================================================
 # CPU
 # ============================================================
+
+func _get_malware_paths() -> Array[Path3D]:
+	var valid_paths: Array[Path3D] = []
+	for path in malware_paths:
+		if is_instance_valid(path) and not valid_paths.has(path):
+			valid_paths.append(path)
+
+	return valid_paths
+
+
+func _get_next_malware_path() -> Path3D:
+	var paths := _get_malware_paths()
+	if paths.is_empty():
+		return null
+
+	var path := paths[next_malware_path_index % paths.size()]
+	next_malware_path_index = (
+		(next_malware_path_index + 1) % paths.size()
+	)
+	return path
+
+
+func _get_cpu_for_path(path: Path3D) -> Node3D:
+	# Each configured path exports its intended CPU reference.
+	var path_cpu := path.get("cpu") as Node3D
+	if is_instance_valid(path_cpu):
+		return path_cpu
+
+	return _get_cpu()
 
 func _get_cpu() -> Node3D:
 
@@ -912,16 +947,32 @@ func _get_cpu() -> Node3D:
 # WAVE COMPOSITION
 # ============================================================
 
+func is_malware_type_available(
+	malware_type: String,
+	wave_number: int = -1
+) -> bool:
+	var checked_wave := current_wave if wave_number < 1 else wave_number
+	match malware_type.to_lower():
+		"virus":
+			return checked_wave >= 1
+		"worm", "worms":
+			return checked_wave >= 2
+		"trojan":
+			return checked_wave >= 3
+		_:
+			return false
+
+
 func _wave_has_virus() -> bool:
-	return current_wave >= 1
+	return is_malware_type_available("virus")
 
 
 func _wave_has_worm() -> bool:
-	return current_wave >= 2
+	return is_malware_type_available("worm")
 
 
 func _wave_has_trojan() -> bool:
-	return current_wave >= 3
+	return is_malware_type_available("trojan")
 
 
 # ============================================================
@@ -929,18 +980,10 @@ func _wave_has_trojan() -> bool:
 # ============================================================
 
 func _get_wave_duration() -> float:
-
-	if development_mode:
-
-		return max(
-			development_wave_duration,
-			1.0
-		)
-
-	return max(
-		wave_duration,
-		1.0
-	)
+	if wave_durations.is_empty():
+		return 120.0
+	var duration_index := clampi(current_wave - 1, 0, wave_durations.size() - 1)
+	return maxf(wave_durations[duration_index], 1.0)
 
 
 # ============================================================

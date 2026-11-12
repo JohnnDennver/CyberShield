@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://0gebjhdti80o" path="res://scripts/menus/encyclopedia.gd" id="1_5pbso"]
 [ext_resource type="Texture2D" uid="uid://ox4we13s6pva" path="res://assets/images/encyclopediabg.png" id="2_hb6jo"]
+[ext_resource type="Texture2D" uid="uid://lqmfs5uwdcwg" path="res://assets/images/Virus (2).png" id="3_bfddn"]
+[ext_resource type="Texture2D" uid="uid://dtdsqnma2nay8" path="res://assets/images/worm (2).png" id="4_3rodx"]
+[ext_resource type="Texture2D" uid="uid://cr0xdjfn4ymgf" path="res://assets/images/trojan (2).png" id="5_01d77"]
+[ext_resource type="Texture2D" uid="uid://cddic4wxda0uh" path="res://assets/images/Antivirus.png" id="6_jlxs1"]
+[ext_resource type="Texture2D" uid="uid://ct7acctgtse82" path="res://assets/images/Neon Firewall Turret Bastion (1).png" id="7_81vne"]
+[ext_resource type="Texture2D" uid="uid://b8wb2kdldtovl" path="res://assets/images/IDS.png" id="8_lsbkr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgm8m"]
 bg_color = Color(0.039215688, 0.105882354, 0.23921569, 1)
@@ -756,40 +762,743 @@ size_flags_horizontal = 3
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 30)
 
-[node name="InformationTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel" unique_id=547017058]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(50, 0)
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 30
-text = "Virus"
-
-[node name="InformationImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel" unique_id=1728307592]
-layout_mode = 2
-
 [node name="InformationScroll" type="ScrollContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel" unique_id=1728347438]
-custom_maximum_size = Vector2(1000, 400)
+custom_minimum_size = Vector2(950, 400)
+custom_maximum_size = Vector2(950, 400)
 layout_mode = 2
-size_flags_vertical = 3
-offset_transform_enabled = true
+size_flags_horizontal = 4
+size_flags_vertical = 4
 offset_transform_position = Vector2(50, 0)
 
-[node name="InformationText" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll" unique_id=1844965929]
+[node name="EntryPages" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll" unique_id=2124705649]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 40)
-theme_override_font_sizes/normal_font_size = 26
-theme_override_font_sizes/bold_font_size = 28
-text = "Educational Knowledge
 
-This section will contain educational information about the selected item.
+[node name="VirusPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=1442892048]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
 
-Game Mechanics
+[node name="VirusPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=771615243]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "VIRUS"
 
-This section will explain how this item works inside CyberShield."
+[node name="VirusPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=522170944]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_bfddn")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="VirusPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=1432947277]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "IN-GAME DESCRIPTION"
+
+[node name="VirusPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=186640391]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN THE GAME: The Virus has moderate health and speed. When defeated, it can infect nearby towers, dealing 5 damage to towers within 20 game units. Where it is defeated matters. These values describe the game simulation."
 fit_content = true
+scroll_active = false
+
+[node name="VirusPageSection3Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=1346667122]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REAL-WORLD MEANING"
+
+[node name="VirusPageSection4Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=939483552]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN CYBERSECURITY: A computer virus attaches to a host, such as a file or program. It can spread when that host is shared or run. Viruses may damage data or disrupt systems. Unlike a worm, a virus usually needs a host to spread."
+fit_content = true
+scroll_active = false
+
+[node name="VirusPageSection5Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=322551453]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "RECOMMENDED DEFENSE IN GAME"
+
+[node name="VirusPageSection6Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/VirusPage" unique_id=2137802737]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Use Antivirus Towers to attack it when it is in range. A Firewall can slow or block its route, but is not required for an attack."
+fit_content = true
+scroll_active = false
+
+[node name="WormPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=1588534322]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="WormPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=426317883]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "WORM"
+
+[node name="WormPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=1345539801]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_3rodx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WormPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=936981743]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "IN-GAME DESCRIPTION"
+
+[node name="WormPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=1111963070]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN THE GAME: Worms move quickly and have less health than the other malware types. They arrive in groups of five, one after another. Antivirus can attack them when they are in range; Firewalls can slow or block them."
+fit_content = true
+scroll_active = false
+
+[node name="WormPageSection3Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=1314866090]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REAL-WORLD MEANING"
+
+[node name="WormPageSection4Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=1721911928]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN CYBERSECURITY: A worm is malware that can copy itself and spread between computers, often over a network, without attaching to a host file. Its spread can consume network or system resources. Some worms also carry other harmful code."
+fit_content = true
+scroll_active = false
+
+[node name="WormPageSection5Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=631270770]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "RECOMMENDED DEFENSE IN GAME"
+
+[node name="WormPageSection6Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/WormPage" unique_id=2109796423]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Use Antivirus Towers to attack Worms in range. Firewalls add time and control by slowing or blocking a route, but are not required for targeting."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=97311381]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TrojanPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=1565807435]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "TROJAN"
+
+[node name="TrojanPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=1311175290]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_01d77")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TrojanPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=1909638340]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "IN-GAME DESCRIPTION"
+
+[node name="TrojanPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=45311591]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN THE GAME: The Trojan is slower and has more health than the other malware types. It begins hidden. An IDS scan reveals it; after it leaves IDS coverage, it can become hidden again. Antivirus can attack it only while detected and in range. Firewall blocking does not reveal it."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanPageSection3Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=638220817]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REAL-WORLD MEANING"
+
+[node name="TrojanPageSection4Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=271668533]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN CYBERSECURITY: A Trojan horse disguises itself as useful or harmless software to trick someone into running it. Once active, it may steal information or give an attacker access. A Trojan does not inherently copy and spread itself like a worm."
+fit_content = true
+scroll_active = false
+
+[node name="TrojanPageSection5Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=75976905]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "RECOMMENDED DEFENSE IN GAME"
+
+[node name="TrojanPageSection6Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/TrojanPage" unique_id=248511131]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Use an IDS to reveal the Trojan so Antivirus Towers can target it. A Firewall may slow or block it, but detection—not Firewall contact—is what makes the Trojan targetable."
+fit_content = true
+scroll_active = false
+
+[node name="AntivirusPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=36933775]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="AntivirusPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=434059847]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "ANTIVIRUS TOWER"
+
+[node name="AntivirusPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=1926396845]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_jlxs1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AntivirusPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=798631172]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "IN-GAME DESCRIPTION"
+
+[node name="AntivirusPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=1510478292]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN THE GAME: The Antivirus finds live, targetable malware within range and fires projectiles that deal damage on impact. A Firewall is not required for an attack. A Trojan must be detected by an IDS first."
+fit_content = true
+scroll_active = false
+
+[node name="AntivirusPageSection3Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=992149598]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "UPGRADE EFFECTS"
+
+[node name="AntivirusPageSection4Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=68490520]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Level 1 attacks one eligible target. Level 2 increases damage and can attack up to three targets. Level 3 can attack up to five targets and increases its range. These are game upgrades, not specifications for every real antivirus product."
+fit_content = true
+scroll_active = false
+
+[node name="AntivirusPageSection5Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=849326022]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REAL-WORLD MEANING"
+
+[node name="AntivirusPageSection6Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=2048030741]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN CYBERSECURITY: Antivirus and endpoint protection tools can detect, block, quarantine, or remove suspicious or malicious files and activity. They may use signatures, behavior analysis, and other methods. No single tool catches every threat, so updates and layered defenses matter."
+fit_content = true
+scroll_active = false
+
+[node name="AntivirusPageSection7Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=976623090]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "PRIMARY FUNCTION"
+
+[node name="AntivirusPageSection8Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/AntivirusPage" unique_id=1598694309]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "In this simulation, projectiles represent responding to malware that is eligible to be attacked. Real antivirus tools use software-based detection and response; they do not fire projectiles."
+fit_content = true
+scroll_active = false
+
+[node name="FirewallPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=1860822423]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="FirewallPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=2031632449]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "FIREWALL TOWER"
+
+[node name="FirewallPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=1211293354]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("7_81vne")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FirewallPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=216745584]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "IN-GAME DESCRIPTION"
+
+[node name="FirewallPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=1703293776]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN THE GAME: The Firewall slows nearby malware and uses four barriers to stop malware on the route. Each side has its own capacity and health. Once full, it keeps blocking while losing health faster as more malware gets stuck. A destroyed barrier releases its malware, damages the Firewall tower, and regenerates after a cooldown."
+fit_content = true
+scroll_active = false
+
+[node name="FirewallPageSection3Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=2058091050]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "UPGRADE EFFECTS"
+
+[node name="FirewallPageSection4Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=1789683233]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Each barrier side can hold 10 malware at Level 1, 13 at Level 2, and 15 at Level 3. Capacity applies separately to each side. Once a side reaches capacity, it continues blocking but loses health in proportion to the number of malware stuck there. Destroying a side damages the Firewall tower once."
+fit_content = true
+scroll_active = false
+
+[node name="FirewallPageSection5Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=521393851]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REAL-WORLD MEANING"
+
+[node name="FirewallPageSection6Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=170296869]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN CYBERSECURITY: A firewall checks network traffic against rules and allows or blocks connections. Rules can use details such as addresses, ports, and protocols. A firewall can limit unwanted network access, but it cannot prevent every infection or replace other security tools."
+fit_content = true
+scroll_active = false
+
+[node name="FirewallPageSection7Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=1856418663]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "PRIMARY FUNCTION"
+
+[node name="FirewallPageSection8Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/FirewallPage" unique_id=2003909117]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "The barriers and slowing effect are simplified game analogies. Real firewalls filter network traffic and connections according to rules; they do not trap malware in physical barriers."
+fit_content = true
+scroll_active = false
+
+[node name="IDSPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=1736312152]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="IDSPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1057784069]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "INTRUSION DETECTION SYSTEM (IDS) TOWER"
+
+[node name="IDSPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1770858085]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("8_lsbkr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IDSPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1196606569]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "IN-GAME DESCRIPTION"
+
+[node name="IDSPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1693766193]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN THE GAME: The Intrusion Detection System (IDS) periodically scans nearby malware and reveals hidden Trojans. A revealed Trojan is visible, but detection does not filter or remove it. After it leaves IDS coverage, it may hide again."
+fit_content = true
+scroll_active = false
+
+[node name="IDSPageSection3Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1050608558]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "UPGRADE EFFECTS"
+
+[node name="IDSPageSection4Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1485053220]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Upgrades expand detection range and let the IDS reveal more nearby Trojans at once. Scanning is faster at higher levels. The Antivirus needs IDS detection before it can attack a Trojan; Firewall slowing or blocking is separate."
+fit_content = true
+scroll_active = false
+
+[node name="IDSPageSection5Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1501771352]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REAL-WORLD MEANING"
+
+[node name="IDSPageSection6Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=1166444715]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "IN CYBERSECURITY: An Intrusion Detection System monitors network traffic or system activity for signs of suspicious behavior. It can alert people to investigate. Detection is not the same as blocking or removing a threat; those actions may require other controls."
+fit_content = true
+scroll_active = false
+
+[node name="IDSPageSection7Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=96760719]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "PRIMARY FUNCTION"
+
+[node name="IDSPageSection8Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/IDSPage" unique_id=999680103]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "In this simulation, an IDS scan reveals a hidden Trojan. Real IDS tools report suspicious activity; they do not make software physically visible."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPage" type="VBoxContainer" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages" unique_id=1269415327]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="MechanicsPageTitle" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=887135855]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "ABOUT THE GAME & GAME MECHANICS"
+
+[node name="MechanicsPageImage" type="TextureRect" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=2059430987]
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MechanicsPageSection1Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=2115197884]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "ABOUT THE GAME"
+
+[node name="MechanicsPageSection2Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1604016214]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "CyberShield is a tower-defense educational game designed to introduce players to malware threats and cybersecurity defense mechanisms through interactive gameplay."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection3Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=215633695]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Place defensive towers near malware routes and combine their different roles. The Antivirus attacks eligible malware, the Firewall slows and blocks routes, and the IDS reveals hidden Trojans. Each level has its own routes, so tower coverage and placement matter."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection4Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=411815111]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "EDUCATIONAL PURPOSE"
+
+[node name="MechanicsPageSection5Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=796252260]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Learn how malware types differ, why defenders use multiple security controls, and why detection, filtering, and response are separate steps. The game simplifies these ideas so they can be explored through play."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection6Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1208106557]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "CPU INTEGRITY"
+
+[node name="MechanicsPageSection7Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1710152631]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "The CPU is the system you are protecting. Its integrity starts at 100%. Malware that reaches it causes damage based on its type. If integrity reaches zero, the level is lost. This is a simple game measure of system impact, not a literal computer CPU health reading."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection8Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=904729453]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "WAVES"
+
+[node name="MechanicsPageSection9Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1775456499]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Each level has five waves. Viruses appear from Wave 1, Worms are added from Wave 2, and Trojans from Wave 3; later waves can include earlier types too. When a wave timer ends, spawning stops, but the next wave waits until all active malware is defeated or reaches the CPU."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection10Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1942184689]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "MALWARE PATHS"
+
+[node name="MechanicsPageSection11Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1130431196]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Malware follows marked paths toward the CPU. Level 1 has one route, Level 2 has two, and Level 3 has three. A path is a simplified way to show how a threat might reach a system; real attacks can take many different routes through software and networks."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection12Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=737553384]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "TOWER PLACEMENT"
+
+[node name="MechanicsPageSection13Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1395363774]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Place towers in available slots so their ranges cover the routes. Antivirus must be close enough to attack eligible targets; Firewall barriers must intersect malware paths to block them; and IDS towers need Trojans within scan range to reveal them."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection14Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1105361958]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "TOWER UPGRADES"
+
+[node name="MechanicsPageSection15Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1036539081]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Spend Security Credits to upgrade a tower's game statistics. Antivirus upgrades improve damage, target count, or range; Firewall upgrades increase each barrier's capacity and slow effect; IDS upgrades improve scan speed, range, and the number of Trojans detected. These upgrades are gameplay rules, not real product specifications."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection16Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=276205824]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "SECURITY CREDITS"
+
+[node name="MechanicsPageSection17Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1758831476]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Security Credits are a limited in-game budget used to buy and upgrade towers. Decide which defense will help most across the routes you need to protect. Real security teams also work within budgets, but CyberShield's credits are only a game mechanic."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection18Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=570133577]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "MALWARE REWARDS"
+
+[node name="MechanicsPageSection19Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=2090690900]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Defeating malware awards game credits: 10 for a Virus, 5 for a Worm, and 20 for a Trojan. Use them to buy or upgrade towers."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection20Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1190512283]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "These rewards are fictional. In real incident response, teams measure success by outcomes such as containing a threat, reducing harm, restoring services, and preventing repeat incidents—not by credits for each malware sample."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection21Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=710838128]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "TROJAN DETECTION"
+
+[node name="MechanicsPageSection22Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=2069065939]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "In the game, a Trojan must be detected by an IDS to be visible and attackable. Firewall slowing or blocking does not reveal it. Detection and route control are independent defensive actions."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection23Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=1197234927]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "In real security work, one tool may detect suspicious activity while another blocks or removes it. Alerts need investigation, and detection alone does not prove that a threat has been contained."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection24Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=787261693]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "GAME OVER"
+
+[node name="MechanicsPageSection25Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=470405926]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "The level is lost if CPU integrity reaches zero. The level is won after all five waves have finished spawning and no active malware remains."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection26Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=479039264]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "This win-or-lose rule simplifies real incidents. A real attack can affect availability, confidentiality, or integrity, and may require investigation and recovery even after the malware is removed."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection27Heading" type="Label" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=781394213]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEARNING REMINDER"
+
+[node name="MechanicsPageSection28Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=188094164]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "CyberShield is a learning model, not a security tool. Malware and defenses behave according to simplified game rules. Use the encyclopedia to compare those rules with real cybersecurity concepts, and remember that real systems need multiple controls, careful configuration, and human investigation."
+fit_content = true
+scroll_active = false
+
+[node name="MechanicsPageSection29Text" type="RichTextLabel" parent="MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages/MechanicsPage" unique_id=2121409911]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Learn the threat. Understand the defense. Protect the system."
+fit_content = true
+scroll_active = false
 
 [node name="BackButton" type="Button" parent="MainPanel/MainContainer" unique_id=134272424]
 custom_minimum_size = Vector2(0, 80)

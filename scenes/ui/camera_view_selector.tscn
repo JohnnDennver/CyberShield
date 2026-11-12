@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://cmgj7feuixho4"]
+
+[ext_resource type="Script" uid="uid://c1ld16yxdwx6k" path="res://scripts/ui/camera_view_selector.gd" id="1_camera_selector"]
+[ext_resource type="Texture2D" uid="uid://d4l52wck6bydm" path="res://assets/icons/camera_view_icon_neutral.svg" id="2_iy4x6"]
+
+[sub_resource type="StyleBoxFlat" id="SelectorButtonStyle"]
+bg_color = Color(0.039, 0.106, 0.239, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.533, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="SelectorButtonHover"]
+bg_color = Color(0.03, 0.19, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.94, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="SelectorPanelStyle"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.012, 0.035, 0.09, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.67, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CameraViewSelector" type="Control" unique_id=1546130510]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_camera_selector")
+orthogonal_icon = ExtResource("2_iy4x6")
+top_view_icon = ExtResource("2_iy4x6")
+top_view_rotation_degrees = 90.0
+
+[node name="ActiveViewButton" type="Button" parent="." unique_id=1436414674]
+custom_minimum_size = Vector2(10, 52)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Camera view"
+theme_override_colors/icon_normal_color = Color(0, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(0, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(0, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(0, 1, 1, 0.4)
+theme_override_constants/icon_max_width = 38
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("SelectorButtonStyle")
+theme_override_styles/pressed = SubResource("SelectorButtonHover")
+theme_override_styles/hover = SubResource("SelectorButtonHover")
+icon_alignment = 1
+
+[node name="ActiveViewIcon" type="TextureRect" parent="ActiveViewButton" unique_id=1850481207]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChoicesPanel" type="PanelContainer" parent="." unique_id=140476601]
+layout_mode = 0
+offset_left = -122.0
+offset_top = 4.0
+offset_right = -5.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("SelectorPanelStyle")
+
+[node name="Choices" type="HBoxContainer" parent="ChoicesPanel" unique_id=1115945379]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OrthogonalButton" type="Button" parent="ChoicesPanel/Choices" unique_id=173551791]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Orthogonal"
+theme_override_colors/font_color = Color(0.82, 0.96, 1, 1)
+theme_override_colors/icon_normal_color = Color(0, 1, 1, 1)
+theme_override_constants/icon_max_width = 52
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("SelectorButtonStyle")
+theme_override_styles/pressed = SubResource("SelectorButtonHover")
+theme_override_styles/hover = SubResource("SelectorButtonHover")
+alignment = 2
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ChoiceIcon" type="TextureRect" parent="ChoicesPanel/Choices/OrthogonalButton" unique_id=1685809024]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopViewButton" type="Button" parent="ChoicesPanel/Choices" unique_id=1913346067]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Top View"
+theme_override_colors/font_color = Color(0.82, 0.96, 1, 1)
+theme_override_colors/icon_normal_color = Color(0, 1, 1, 1)
+theme_override_constants/icon_max_width = 52
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("SelectorButtonStyle")
+theme_override_styles/pressed = SubResource("SelectorButtonHover")
+theme_override_styles/hover = SubResource("SelectorButtonHover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ChoiceIcon" type="TextureRect" parent="ChoicesPanel/Choices/TopViewButton" unique_id=1685809025]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

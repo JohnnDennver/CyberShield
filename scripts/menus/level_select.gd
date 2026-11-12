@@ -1,125 +1,130 @@
 extends Control
 
 
-# ============================================================
-# CYBERSHIELD - LEVEL SELECT
-# ============================================================
-#
-# I use this screen to let the player choose an unlocked level.
-#
-# Level 1 is available at the beginning.
-# Completing a level unlocks the next level.
-#
-# I send the selected level to LoadingManager so the player
-# can see the loading screen before entering the level.
-# ============================================================
+# Keep the icon assets and objectives editable from this scene's Inspector.
+@export_group("Level Status Icons")
+@export var unlocked_icon: Texture2D = preload("res://assets/icons/unlocked_icon.svg")
+@export var locked_icon: Texture2D = preload("res://assets/icons/locked_icon.svg")
 
+@export_group("Level Objectives")
+@export_multiline var level_1_objective: String = "Protect the CPU and survive five malware waves."
+@export_multiline var level_2_objective: String = "Defend the CPU against malware attacking from two routes across five waves."
+@export_multiline var level_3_objective: String = "Defend the CPU against malware attacking from three routes across five waves."
 
-@onready var level_1_button: Button = $MainContainer/LevelButtons/Level1Button
-@onready var level_2_button: Button = $MainContainer/LevelButtons/Level2Button
-@onready var level_3_button: Button = $MainContainer/LevelButtons/Level3Button
-@onready var back_button: Button = $MainContainer/BackButton
+const LEVEL_SCENES: Dictionary = {
+	1: "res://scenes/levels/level_1.tscn",
+	2: "res://scenes/levels/level_2.tscn",
+	3: "res://scenes/levels/level_3.tscn",
+}
 
+@onready var level_name_label: Label = $PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/LevelName
+@onready var level_status_label: Label = $PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/LevelStatus
+@onready var level_description_label: Label = $PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/LevelDescription
+@onready var start_button: Button = $PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/StartButton
+@onready var locked_message_label: Label = $PanelContainer/MainContainer/LevelDetailsPanel/LevelInfoContainer/LockedMessage
 
-# ============================================================
-# READY
-# ============================================================
+var selected_level: int = 1
+var level_cards: Array[Dictionary] = []
+
 
 func _ready() -> void:
-	print("===================================")
-	print("CYBERSHIELD LEVEL SELECT STARTED")
-	print("===================================")
+	level_cards = [
+		_make_level_card(1),
+		_make_level_card(2),
+		_make_level_card(3),
+	]
+	for card in level_cards:
+		var level_number: int = card["number"]
+		(card["button"] as Button).pressed.connect(
+			_on_level_selected.bind(level_number)
+		)
 
-	_update_level_buttons()
-
-
-# ============================================================
-# UPDATE LEVEL BUTTONS
-# ============================================================
-
-func _update_level_buttons() -> void:
-	level_1_button.disabled = not GameProgress.is_level_unlocked(1)
-	level_2_button.disabled = not GameProgress.is_level_unlocked(2)
-	level_3_button.disabled = not GameProgress.is_level_unlocked(3)
-
-	if level_1_button.disabled:
-		print("Level 1: LOCKED")
-	else:
-		print("Level 1: UNLOCKED")
-
-	if level_2_button.disabled:
-		print("Level 2: LOCKED")
-	else:
-		print("Level 2: UNLOCKED")
-
-	if level_3_button.disabled:
-		print("Level 3: LOCKED")
-	else:
-		print("Level 3: UNLOCKED")
+	_update_level_cards()
+	_select_level(1)
 
 
-# ============================================================
-# LEVEL 1
-# ============================================================
+func _make_level_card(level_number: int) -> Dictionary:
+	var card_root := $PanelContainer/MainContainer/LevelButtons
+	var button := card_root.get_node("Level%dButton" % level_number) as Button
+	var card_content: VBoxContainer
+	for child in button.get_children():
+		if child is VBoxContainer:
+			card_content = child as VBoxContainer
+			break
 
-func _on_level_1_button_pressed() -> void:
-	print("===================================")
-	print("LEVEL 1 SELECTED")
-	print("===================================")
+	var card_image: TextureRect
+	for child in card_content.get_children():
+		if child is TextureRect:
+			card_image = child as TextureRect
+			break
 
-	if not GameProgress.is_level_unlocked(1):
+	return {
+		"number": level_number,
+		"button": button,
+		"image": card_image,
+		"icon": card_content.get_node("StatusRow/StatusIcon") as TextureRect,
+		"status": card_content.get_node("StatusRow/StatusLabel") as Label,
+	}
+
+
+func _update_level_cards() -> void:
+	for card in level_cards:
+		var level_number: int = card["number"]
+		var unlocked := GameProgress.is_level_unlocked(level_number)
+		(card["button"] as Button).disabled = false
+		var status_label := card["status"] as Label
+		status_label.visible = true
+		status_label.text = "UNLOCKED" if unlocked else "LOCKED"
+		(card["icon"] as TextureRect).texture = unlocked_icon if unlocked else locked_icon
+		(card["image"] as TextureRect).self_modulate = (
+			Color.WHITE if unlocked else Color(0.48, 0.48, 0.48, 1.0)
+		)
+
+
+func _on_level_selected(level_number: int) -> void:
+	_select_level(level_number)
+
+
+func _select_level(level_number: int) -> void:
+	if not LEVEL_SCENES.has(level_number):
 		return
 
-	LoadingManager.load_level(
-		"res://scenes/levels/level_1.tscn"
+	selected_level = level_number
+	var unlocked := GameProgress.is_level_unlocked(selected_level)
+	level_name_label.text = "LEVEL %d" % selected_level
+	level_status_label.text = "UNLOCKED" if unlocked else "LOCKED"
+	level_status_label.add_theme_color_override(
+		"font_color",
+		Color(0.0, 1.0, 1.0, 1.0) if unlocked else Color(1.0, 0.45, 0.3, 1.0)
 	)
+	level_description_label.text = _get_level_objective(selected_level)
+	start_button.visible = unlocked
+	locked_message_label.visible = not unlocked
+	if not unlocked:
+		locked_message_label.text = "Complete Level %d to unlock this level." % (selected_level - 1)
 
 
-# ============================================================
-# LEVEL 2
-# ============================================================
+func _get_level_objective(level_number: int) -> String:
+	match level_number:
+		1:
+			return level_1_objective
+		2:
+			return level_2_objective
+		3:
+			return level_3_objective
+		_:
+			return ""
 
-func _on_level_2_button_pressed() -> void:
-	print("===================================")
-	print("LEVEL 2 SELECTED")
-	print("===================================")
 
-	if not GameProgress.is_level_unlocked(2):
-		print("Level 2 is currently locked.")
+func _on_start_button_pressed() -> void:
+	if not LEVEL_SCENES.has(selected_level):
+		return
+	if not GameProgress.is_level_unlocked(selected_level):
+		_select_level(selected_level)
 		return
 
-	LoadingManager.load_level(
-		"res://scenes/levels/level_2.tscn"
-	)
+	LoadingManager.load_level(LEVEL_SCENES[selected_level])
 
-
-# ============================================================
-# LEVEL 3
-# ============================================================
-
-func _on_level_3_button_pressed() -> void:
-	print("===================================")
-	print("LEVEL 3 SELECTED")
-	print("===================================")
-
-	if not GameProgress.is_level_unlocked(3):
-		print("Level 3 is currently locked.")
-		return
-
-	LoadingManager.load_level(
-		"res://scenes/levels/level_3.tscn"
-	)
-
-
-# ============================================================
-# BACK
-# ============================================================
 
 func _on_back_button_pressed() -> void:
-	print("===================================")
-	print("BACK BUTTON PRESSED")
-	print("===================================")
-
-	get_tree().change_scene_to_file(
-		"res://scenes/menus/main_menu.tscn"
-	)
+	get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
