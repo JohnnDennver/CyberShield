@@ -33,8 +33,8 @@ Players encounter Virus, Worm, and Trojan threats and use Antivirus, Firewall, a
 
 - [Download CyberShield from GitHub Releases](https://github.com/JohnnDennver/CyberShield/releases)
 - [Visit the CyberShield website](https://cybershieldweb.vercel.app/) for project information and the download link.
-- Download and extract the Windows ZIP, then run `CyberShield.exe`.
-- Keep `CyberShield.pck` in the same folder as `CyberShield.exe`. `CyberShield.console.exe` is included as an optional console build.
+- Download the **CyberShield_Setup** desktop installer from GitHub Releases.
+- Run the installer and follow its on-screen instructions to install CyberShield, then launch the installed app.
 
 ### Run from source
 
