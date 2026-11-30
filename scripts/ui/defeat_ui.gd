@@ -1,15 +1,5 @@
+## Displays the defeat result and offers retry or return to the main menu.
 extends Control
-
-# ============================================================
-# CYBERSHIELD - DEFEAT UI
-# ============================================================
-#
-# I use this screen when the CPU reaches zero integrity.
-#
-# The player can:
-#   - Retry the current level.
-#   - Return to the Main Menu.
-# ============================================================
 
 
 # ============================================================
@@ -43,6 +33,7 @@ func _ready() -> void:
 	_update_waves_survived()
 
 
+## Displays the defeat panel and result details.
 func show_defeat() -> void:
 	# Update the result when defeat happens, not only when the
 	# level scene first initializes.

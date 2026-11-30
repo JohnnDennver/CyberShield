@@ -1,13 +1,22 @@
+## Displays wave previews, brief action messages, warning/ready notices, and malware rewards.
 extends Control
 
+## Emitted after a wave preview's notification sequence completes.
 signal wave_preview_finished(wave_number: int)
 
+## Scene node used for the incoming-malware warning.
 @export var warning_label: Label
+## Scene node used for the wave-ready message.
 @export var ready_label: Label
+## Scene node used to announce the current wave.
 @export var wave_label: Label
+## Optional fallback label for action messages.
 @export var action_label: Label
+## Scene node used to report Security Credits earned from malware defeat.
 @export var malware_death_credits_label: Label
+## Scene-authored labels available for queued tower/gameplay action messages.
 @export var action_labels: Array[Label] = []
+## Display duration in seconds for each short notification step.
 @export_range(0.1, 10.0, 0.1) var notification_duration_seconds: float = 1.0
 
 var _warning_tween: Tween
@@ -60,6 +69,7 @@ func _ready() -> void:
 
 
 
+## Shows wave, incoming-malware, and ready notices, then signals preview completion.
 func show_wave_preview(wave_number: int, incoming_malware: String) -> void:
 	if is_instance_valid(wave_label):
 		wave_label.text = _wave_template.replace("{wave}", str(wave_number))
@@ -90,12 +100,14 @@ func show_wave_preview(wave_number: int, incoming_malware: String) -> void:
 	wave_preview_finished.emit(wave_number)
 
 
+## Queues a short gameplay action message using the configured action labels.
 func show_action(message: String) -> void:
 	_action_queue.append({"message": message})
 	if not _action_queue_running:
 		_drain_action_queue()
 
 
+## Shows accumulated Security Credits earned from defeated malware.
 func show_malware_reward(amount: int, malware_type: String) -> void:
 	if amount <= 0 or not is_instance_valid(malware_death_credits_label):
 		return
@@ -203,6 +215,7 @@ func _format_action_label(label: Label, message: String) -> String:
 	return template
 
 
+## Hides or clears wave notices when the current wave ends.
 func end_wave() -> void:
 	_stop_warning_pulse()
 	if is_instance_valid(warning_label):

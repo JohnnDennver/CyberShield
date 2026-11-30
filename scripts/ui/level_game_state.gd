@@ -1,28 +1,15 @@
+## Coordinates CPU defeat, wave-completion victory, result UI, and end-of-level cleanup.
 extends Node3D
-
-# ============================================================
-# CYBERSHIELD - LEVEL GAME STATE
-# ============================================================
-#
-# I use this system to control the result of the current level.
-#
-# It handles:
-#   - CPU destruction
-#   - Defeat
-#   - Completion of all five waves
-#   - Victory
-#   - Result screen display
-#   - Hiding the gameplay HUD after the level ends
-#   - Stopping the WaveManager
-#   - Pausing the game after a result
-# ============================================================
 
 
 @export_category("Result UI")
+## Victory panel shown after all configured waves are cleared.
 @export var victory_ui: Control
+## Defeat panel shown when CPU integrity reaches zero.
 @export var defeat_ui: Control
 
 @export_group("Master Gameplay Configuration")
+## Level-owned source of gameplay values used by dependent systems.
 @export var gameplay_config: GameplayValueProfile = preload(
 	"res://scenes/other/default_gameplay_values.tres"
 )
@@ -32,6 +19,7 @@ var game_over: bool = false
 var victory: bool = false
 
 
+## Returns the level's master gameplay profile for dependent systems.
 func get_gameplay_config() -> GameplayValueProfile:
 	return gameplay_config
 
@@ -262,9 +250,11 @@ func _get_level_cpu() -> Node:
 # GAME STATE CHECKS
 # ============================================================
 
+## Returns whether the level has entered its defeat state.
 func is_game_over() -> bool:
 	return game_over
 
 
+## Returns whether the level has entered its victory state.
 func is_victory() -> bool:
 	return victory

@@ -1,12 +1,17 @@
+## Lets the player switch between the configured Orthogonal and TopView cameras.
 extends Control
 class_name CameraViewSelector
 
 @export_category("Camera View Icons")
+## Texture shown for the angled Orthogonal view.
 @export var orthogonal_icon: Texture2D
+## Texture shown for the overhead TopView.
 @export var top_view_icon: Texture2D
 
 @export_category("Camera Icon Rotations")
+## Rotation applied to the Orthogonal camera icon in degrees.
 @export_range(-180.0, 180.0, 1.0) var orthogonal_rotation_degrees: float = 45.0
+## Rotation applied to the TopView camera icon in degrees.
 @export_range(-180.0, 180.0, 1.0) var top_view_rotation_degrees: float = 60.0
 
 @onready var active_view_button: Button = $ActiveViewButton

@@ -1,15 +1,6 @@
+## Autoload tracking the highest level unlocked during the current game session.
+## Level 1 starts unlocked; completing a level unlocks the next one, up to Level 3.
 extends Node
-
-# ============================================================
-# CYBERSHIELD - GAME PROGRESS
-# ============================================================
-#
-# I use this global system to remember which levels
-# the player has unlocked.
-#
-# Level 1 is available from the beginning.
-# Completing a level unlocks the next level.
-# ============================================================
 
 
 # ============================================================
@@ -34,6 +25,7 @@ func _ready() -> void:
 # UNLOCK LEVEL
 # ============================================================
 
+## Raises the unlocked-level limit without reducing existing progress.
 func unlock_level(level_number: int) -> void:
 	if level_number <= highest_unlocked_level:
 		return
@@ -54,6 +46,7 @@ func unlock_level(level_number: int) -> void:
 # COMPLETE LEVEL
 # ============================================================
 
+## Marks the next level as unlocked when one exists.
 func complete_level(level_number: int) -> void:
 	var next_level: int = level_number + 1
 
@@ -71,6 +64,7 @@ func complete_level(level_number: int) -> void:
 # CHECK LEVEL
 # ============================================================
 
+## Returns whether [param level_number] is at or below the unlocked limit.
 func is_level_unlocked(level_number: int) -> bool:
 	return level_number <= highest_unlocked_level
 
@@ -79,5 +73,6 @@ func is_level_unlocked(level_number: int) -> bool:
 # GET HIGHEST UNLOCKED LEVEL
 # ============================================================
 
+## Returns the highest currently unlocked level number.
 func get_highest_unlocked_level() -> int:
 	return highest_unlocked_level

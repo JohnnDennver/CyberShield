@@ -1737,7 +1737,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(325, 426)
 custom_maximum_size = Vector2(325, 426)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 4
 theme_override_constants/separation = 25
 alignment = 1
 
@@ -1830,20 +1830,20 @@ text = "DESCRIPTION:"
 vertical_alignment = 1
 
 [node name="AntivirusDescription" type="RichTextLabel" parent="TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription" unique_id=165514224]
-custom_minimum_size = Vector2(300, 80)
-custom_maximum_size = Vector2(300, 80)
+custom_minimum_size = Vector2(325, 426)
+custom_maximum_size = Vector2(325, 426)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 18
-text = "Attacks malware in range. Upgrades improve damage, reach, and target count.
-Trojans must be detected by an IDS first."
+text = "Attacks eligible malware within range. Trojans must be revealed by an IDS first; other malware can be attacked without Firewall filtering. Upgrades improve attack strength, reach, or target count."
 
 [node name="FirewallTowerInfoContainerTowerDescription" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=413700902]
 visible = false
 custom_minimum_size = Vector2(349, 426)
 custom_maximum_size = Vector2(349, 540)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 4
 theme_override_constants/separation = 15
 alignment = 1
 
@@ -2256,20 +2256,20 @@ size_flags_horizontal = 4
 theme_override_font_sizes/normal_font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3kipm")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qq8po")
-text = "Slows nearby malware and blocks it at four barriers. Each barrier has separate capacity and health; broken barriers regenerate."
+text = "Slows nearby malware and blocks it at four barriers. Each barrier has its own capacity and health. Overloaded barriers take damage; a destroyed barrier releases its malware, damages the tower, and regenerates after a cooldown."
 
 [node name="IDSTowerInfoContainerTowerDescription" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=165053192]
 visible = false
 custom_minimum_size = Vector2(325, 426)
 custom_maximum_size = Vector2(325, 426)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 4
 theme_override_constants/separation = 25
 alignment = 1
 
 [node name="TowerName" type="Label" parent="TowerInfoContainer/TowerInfoPanel/IDSTowerInfoContainerTowerDescription" unique_id=585689061]
 layout_mode = 2
-size_flags_vertical = 1
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 26
 text = "Intrusion Detection
 System"
@@ -2357,7 +2357,7 @@ custom_maximum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/normal_font_size = 18
-text = "Scans for hidden Trojans and reveals them temporarily. Antivirus can attack them while detected and in range."
+text = "Scans nearby routes to reveal hidden Trojans temporarily. Detection does not damage or block them; Antivirus can attack a Trojan only while it is revealed and in range."
 
 [node name="TowerButton" type="VBoxContainer" parent="TowerInfoContainer/TowerInfoPanel" unique_id=478764921]
 custom_minimum_size = Vector2(0, 150)
@@ -2832,7 +2832,7 @@ offset_transform_position = Vector2(20, 0)
 theme_override_font_sizes/normal_font_size = 14
 theme_override_font_sizes/bold_font_size = 14
 bbcode_enabled = true
-text = "A [b]Virus[/b] has balanced health and speed. When defeated, it can damage nearby towers. In real systems, a virus attaches to a host file or program and spreads when that host is run or shared."
+text = "A [b]Virus[/b] has balanced health and speed. When defeated, it can damage nearby towers within 3 game units. In real systems, a virus attaches to a host file or program and spreads when that host is run or shared."
 fit_content = true
 scroll_active = false
 
@@ -2982,7 +2982,7 @@ offset_transform_position = Vector2(20, 0)
 theme_override_font_sizes/normal_font_size = 14
 theme_override_font_sizes/bold_font_size = 14
 bbcode_enabled = true
-text = "A [b]Worm[/b] is a fast, low-health malware that arrives in groups. Real computer worms replicate and spread between systems, often across networks. Antivirus can attack them in range; Firewalls may slow or block them."
+text = "A [b]Worm[/b] is a fast, low-health malware that arrives in groups of five. Real computer worms can replicate and spread between systems, often across networks. Antivirus can attack them in range; Firewalls may slow or block them."
 fit_content = true
 scroll_active = false
 

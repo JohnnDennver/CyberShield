@@ -1,19 +1,5 @@
+## Handles tower purchases, drag placement, slot assignment, upgrades, and refunds.
 extends Node3D
-
-# ============================================================
-# CYBERSHIELD - TOWER MANAGER
-# ============================================================
-#
-# I use this manager to handle:
-#   - Tower placement
-#   - Tower removal
-#   - Tower destruction cleanup
-#   - Tower upgrades
-#   - Security Credits
-#   - Drag placement
-#
-# I only allow towers to be placed on available tower slots.
-# ============================================================
 
 
 # ============================================================
@@ -22,8 +8,11 @@ extends Node3D
 
 @export_category("Tower Scenes")
 
+## Scene instantiated when the player purchases an Antivirus.
 @export var antivirus_scene: PackedScene
+## Scene instantiated when the player purchases a Firewall.
 @export var firewall_scene: PackedScene
+## Scene instantiated when the player purchases an IDS.
 @export var ids_scene: PackedScene
 
 
@@ -33,6 +22,7 @@ extends Node3D
 
 @export_category("Tower Slots")
 
+## Placement slots available to the player on this level.
 @export var tower_slots: Array[Node3D] = []
 
 
@@ -58,7 +48,9 @@ var ids_cost: int = 200
 
 @export_category("Drag Placement")
 
+## Maximum world-space distance for snapping a dragged tower to a slot.
 @export var placement_snap_distance: float = 3.0
+## Minimum cursor movement, in pixels, that turns a tower click into a drag.
 @export_range(4.0, 32.0, 1.0) var drag_activation_threshold_pixels: float = 10.0
 
 
@@ -103,6 +95,7 @@ func _apply_gameplay_values() -> void:
 	print("===================================")
 
 
+## Adds a malware reward to the player's Security Credits.
 func award_malware_credits(amount: int, malware: Node) -> void:
 	if amount <= 0:
 		return
@@ -167,6 +160,7 @@ func _update_drag_activation(screen_position: Vector2) -> void:
 # BEGIN TOWER DRAG
 # ============================================================
 
+## Begins a purchase preview for [param tower_type] if the player can afford it.
 func begin_tower_drag(tower_type: String) -> void:
 	if is_dragging_tower:
 		return
@@ -382,6 +376,7 @@ func _cancel_tower_drag(show_notification: bool = true) -> void:
 # REMOVE TOWER
 # ============================================================
 
+## Removes a placed tower, frees its slot, and updates the player's refund.
 func remove_tower(tower: Node3D) -> bool:
 	if not is_instance_valid(tower):
 		return false
@@ -552,6 +547,7 @@ func _find_nearest_available_slot(
 # GET TOWER SCENE
 # ============================================================
 
+## Returns the configured scene for a tower type, or null if unsupported.
 func get_tower_scene(
 	tower_type: String
 ) -> PackedScene:
@@ -574,6 +570,7 @@ func get_tower_scene(
 # GET TOWER COST
 # ============================================================
 
+## Returns the configured purchase cost for a tower type.
 func get_tower_cost(
 	tower_type: String
 ) -> int:

@@ -1,16 +1,5 @@
+## Autoload that stores the selected level path while the loading screen runs.
 extends Node
-
-
-# ============================================================
-# CYBERSHIELD - LOADING MANAGER
-# ============================================================
-#
-# I use this manager to prepare the next level before the
-# player enters it.
-#
-# I keep the selected level path here while the Loading Screen
-# is being displayed.
-# ============================================================
 
 
 # ============================================================
@@ -24,6 +13,7 @@ var target_scene_path: String = ""
 # OPEN LOADING SCREEN
 # ============================================================
 
+## Opens the loading screen, which later loads the requested level scene.
 func load_level(scene_path: String) -> void:
 	if scene_path.is_empty():
 		print("ERROR: Level scene path is empty.")
@@ -45,5 +35,6 @@ func load_level(scene_path: String) -> void:
 # GET TARGET LEVEL
 # ============================================================
 
+## Returns the scene path most recently passed to [method load_level].
 func get_target_scene_path() -> String:
 	return target_scene_path

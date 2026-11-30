@@ -1,3 +1,4 @@
+## Opens the encyclopedia as an in-game overlay while preserving the current level.
 extends Button
 
 const ENCYCLOPEDIA_SCENE: PackedScene = preload(

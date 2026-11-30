@@ -1,3 +1,4 @@
+## Blocks and slows malware with independently managed directional barriers.
 class_name Firewall
 extends "res://scripts/towers/base_tower.gd"
 
@@ -13,6 +14,7 @@ var barrier_regeneration_cooldown: float = 8.0
 var barrier_effect_size: float = 1.0
 
 @export_category("Debug")
+## Enables detailed Firewall barrier messages in the output log.
 @export var debug_logging: bool = false
 
 @onready var firewall_model: Node3D = get_node_or_null("firewall") as Node3D
@@ -422,6 +424,7 @@ func _remove_from_side_queue(malware: BaseMalware, side: String) -> void:
 	_update_barrier_effects(side)
 
 
+## Removes the malware from its barrier queue and clears overlap ownership.
 func on_malware_removed(malware: BaseMalware) -> void:
 	if not _malware_barrier.has(malware):
 		return
@@ -483,6 +486,7 @@ func _destroy_tower() -> void:
 	super._destroy_tower()
 
 
+## Returns the maximum number of malware held by one barrier at this level.
 func get_current_capacity() -> int:
 	match tower_level:
 		2: return level_2_capacity
@@ -490,6 +494,7 @@ func get_current_capacity() -> int:
 		_: return level_1_capacity
 
 
+## Returns the movement-speed multiplier applied by this Firewall level.
 func get_current_slow_multiplier() -> float:
 	match tower_level:
 		2: return level_2_slow_multiplier
@@ -497,10 +502,12 @@ func get_current_slow_multiplier() -> float:
 		_: return level_1_slow_multiplier
 
 
+## Returns zero because barrier collision shapes define blocking range directly.
 func get_current_range() -> float:
 	return 0.0
 
 
+## Returns the active SlowRadius shape's world-space radius, or zero if unavailable.
 func get_slow_effect_radius() -> float:
 	var radius_collision := get_node_or_null("Area3D/SlowRadius") as CollisionShape3D
 	if not is_instance_valid(radius_collision) or radius_collision.disabled:
@@ -512,14 +519,17 @@ func get_slow_effect_radius() -> float:
 	return cylinder.radius * maxf(absf(world_scale.x), absf(world_scale.z))
 
 
+## Returns the role identifier used by shared tower systems.
 func get_tower_role() -> String:
 	return "CONTROL"
 
 
+## Returns the concise player-facing description for this tower.
 func get_tower_description() -> String:
 	return "Slows nearby malware and blocks it at four independent barriers. Full barriers weaken until they break; each break damages the Firewall tower."
 
 
+## Returns a display string for this level's per-barrier capacity and slow effect.
 func get_level_effect() -> String:
 	return "CAPACITY PER BARRIER: %d | SLOW: %d%%" % [
 		get_current_capacity(),
@@ -527,6 +537,7 @@ func get_level_effect() -> String:
 	]
 
 
+## Returns the number of malware currently held by [param side].
 func get_barrier_blocked_count(side: String) -> int:
 	if not _barrier_queues.has(side):
 		return 0
@@ -534,6 +545,7 @@ func get_barrier_blocked_count(side: String) -> int:
 	return side_queue.size()
 
 
+## Returns the largest current blocked count among the four barrier sides.
 func get_max_barrier_blocked_count() -> int:
 	var max_blocked_count := 0
 	for side in BARRIER_SIDES:
@@ -541,20 +553,24 @@ func get_max_barrier_blocked_count() -> int:
 	return max_blocked_count
 
 
+## Returns current health for [param side]'s barrier.
 func get_barrier_health(side: String) -> float:
 	return float(_barrier_health.get(side, barrier_max_health))
 
 
+## Returns [param side]'s barrier health as a normalized value between 0 and 1.
 func get_barrier_health_percent(side: String) -> float:
 	if barrier_max_health <= 0.0:
 		return 0.0
 	return clampf(get_barrier_health(side) / barrier_max_health, 0.0, 1.0)
 
 
+## Returns whether [param side]'s barrier is destroyed or regenerating.
 func is_barrier_down(side: String) -> bool:
 	return bool(_barrier_is_down.get(side, false))
 
 
+## Returns status text for the active barrier, or an empty string when none is active.
 func get_barrier_status_text() -> String:
 	var active_side := get_active_barrier_side()
 	if active_side.is_empty():
@@ -566,6 +582,7 @@ func get_barrier_status_text() -> String:
 	]
 
 
+## Returns the first active barrier side that is not down.
 func get_active_barrier_side() -> String:
 	for side in BARRIER_SIDES:
 		if is_barrier_down(side) or not _has_active_barrier_effect(side):
@@ -574,6 +591,7 @@ func get_active_barrier_side() -> String:
 	return ""
 
 
+## Returns all active barrier sides that are not down.
 func get_active_barrier_sides() -> Array[String]:
 	var active_sides: Array[String] = []
 	for side in BARRIER_SIDES:

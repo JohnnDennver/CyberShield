@@ -1,21 +1,9 @@
+## Tracks CPU integrity and emits [signal cpu_destroyed] at zero.
+## The CPU model remains visible after destruction for the defeat screen.
 extends Node3D
 
 
-# ============================================================
-# CYBERSHIELD - CPU
-# ============================================================
-#
-# I use the CPU as the system that I must protect.
-#
-# I use the CPU's integrity to determine how much damage
-# the system can withstand before I lose the level.
-#
-# The CPU visual remains visible even when its integrity
-# reaches zero so I can still see the protected system
-# during the defeat screen.
-# ============================================================
-
-
+## Emitted once when CPU integrity reaches zero.
 signal cpu_destroyed
 
 
@@ -119,6 +107,7 @@ func _find_cpu_visual() -> Node3D:
 # TAKE DAMAGE
 # ============================================================
 
+## Reduces CPU integrity by [param amount] and emits destruction once it reaches zero.
 func take_damage(amount: float) -> void:
 
 	# I ignore damage after my CPU has already been destroyed.
@@ -152,6 +141,7 @@ func take_damage(amount: float) -> void:
 # HEAL
 # ============================================================
 
+## Restores CPU integrity without exceeding [member max_integrity].
 func heal(amount: float) -> void:
 
 	# I prevent healing after my CPU has been destroyed.
@@ -180,6 +170,7 @@ func heal(amount: float) -> void:
 # GET INTEGRITY
 # ============================================================
 
+## Returns current CPU integrity as a normalized value between 0 and 1.
 func get_integrity_percent() -> float:
 
 	# I return my remaining CPU integrity as a value
@@ -190,6 +181,7 @@ func get_integrity_percent() -> float:
 	return current_integrity / max_integrity
 
 
+## Returns whether CPU integrity has reached zero.
 func is_cpu_destroyed() -> bool:
 
 	# I use this to check whether my CPU has reached

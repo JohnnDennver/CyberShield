@@ -1,45 +1,6 @@
+## Scans for Trojans and updates their detection state so eligible towers can target them.
 class_name IDS
 extends "res://scripts/towers/base_tower.gd"
-
-
-# ============================================================
-# CYBERSHIELD - IDS TOWER
-# ============================================================
-#
-# I use the IDS to detect Trojan malware before my other
-# defensive towers are allowed to attack it.
-#
-# The Trojan is always visible to me as the player.
-# However, the Trojan cannot be attacked while it is
-# undetected by the IDS.
-#
-# Once the IDS detects the Trojan:
-#   - The Trojan becomes attackable.
-#   - Antivirus can damage it.
-#   - Firewall can affect it.
-#   - The Trojan stays detected for a limited time.
-#   - A later scan refreshes detection while it remains in range.
-#
-# Spawned Trojans are BaseMalware instances and register with
-# the malware group when they enter the active scene.
-#
-# My detection balance comes from the active level profile:
-#
-# Level 1:
-#   - 8 second scan time
-#   - 20 detection range
-#   - 1 Trojan maximum
-#
-# Level 2:
-#   - 5 second scan time
-#   - 25 detection range
-#   - 3 Trojan maximum
-#
-# Level 3:
-#   - 3 second scan time
-#   - 30 detection range
-#   - 5 Trojan maximum
-# ============================================================
 
 
 # ============================================================
@@ -67,6 +28,7 @@ var radius_effect_refresh_interval: float = 0.1
 var _radius_effect_refresh_timer: float = 0.0
 
 @export_category("Debug")
+## Enables detailed IDS scan messages in the output log.
 @export var debug_logging: bool = false
 
 var level_1_model_size: float = 18.0
@@ -413,6 +375,7 @@ func _get_detection_targets(current_scene: Node) -> Array[Node]:
 # CURRENT SCAN TIME
 # ============================================================
 
+## Returns the scan interval for the current IDS level.
 func get_current_scan_time() -> float:
 
 	match tower_level:
@@ -434,6 +397,7 @@ func get_current_scan_time() -> float:
 # CURRENT DETECTION RANGE
 # ============================================================
 
+## Returns the Trojan detection range for the current IDS level.
 func get_current_range() -> float:
 
 	match tower_level:
@@ -455,6 +419,7 @@ func get_current_range() -> float:
 # DETECTION DURATION
 # ============================================================
 
+## Returns the configured Trojan reveal duration after leaving IDS coverage.
 func get_detection_duration() -> float:
 	return detection_duration
 
@@ -463,6 +428,7 @@ func get_detection_duration() -> float:
 # IDS DAMAGE
 # ============================================================
 
+## Returns the damage statistic shown for this IDS tower.
 func get_current_damage() -> float:
 	# I use zero damage because the IDS is a detection tower,
 	# not a damage-dealing tower.
@@ -473,6 +439,7 @@ func get_current_damage() -> float:
 # IDS TARGET LIMIT
 # ============================================================
 
+## Returns the maximum Trojans this IDS can reveal in one scan.
 func get_max_targets() -> int:
 
 	match tower_level:
@@ -494,6 +461,7 @@ func get_max_targets() -> int:
 # TOWER ROLE
 # ============================================================
 
+## Returns the role identifier used by shared tower systems.
 func get_tower_role() -> String:
 	# I identify the IDS as a detection tower.
 	return "DETECTION"
@@ -503,6 +471,7 @@ func get_tower_role() -> String:
 # TOWER DESCRIPTION
 # ============================================================
 
+## Returns the concise player-facing description for this tower.
 func get_tower_description() -> String:
 	# I describe the IDS purpose for my Tower HUD.
 	return "Detects hidden malware and allows it to be attacked."
@@ -512,6 +481,7 @@ func get_tower_description() -> String:
 # LEVEL EFFECT
 # ============================================================
 
+## Returns the current level's player-facing upgrade effect description.
 func get_level_effect() -> String:
 
 	match tower_level:

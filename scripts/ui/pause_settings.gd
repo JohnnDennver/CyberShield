@@ -1,3 +1,4 @@
+## In-game pause overlay for continuing, changing camera view, opening settings, retrying, or exiting.
 extends Control
 
 @onready var continue_button: Button = $CenterContainer/PausePanel/Content/ContinueButton
@@ -20,6 +21,7 @@ func _ready() -> void:
 	camera_view_option.item_selected.connect(_on_camera_view_selected)
 
 
+## Toggles the pause overlay and SceneTree pause state.
 func toggle_pause_menu() -> void:
 	if not _is_gameplay_active():
 		return
@@ -29,6 +31,7 @@ func toggle_pause_menu() -> void:
 		open_pause_menu()
 
 
+## Opens the pause overlay while keeping its controls interactive.
 func open_pause_menu() -> void:
 	if not _is_gameplay_active():
 		return
@@ -36,6 +39,7 @@ func open_pause_menu() -> void:
 	get_tree().paused = true
 
 
+## Closes pause/settings overlays and resumes gameplay.
 func resume_game() -> void:
 	visible = false
 	get_tree().paused = false

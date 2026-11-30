@@ -1,3 +1,4 @@
+## Loads saved settings into the menu controls and forwards changes to SettingsManager.
 extends Control
 
 @onready var master_slider: HSlider = $MainPanel/MainContainer/AudioPanel/AudioContainer/MasterSection/MasterSlider

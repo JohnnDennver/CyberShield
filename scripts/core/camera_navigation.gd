@@ -1,9 +1,14 @@
+## Handles camera switching, map navigation, zooming, and per-view map clamping.
 extends Node3D
 class_name CameraNavigation
 
 @export_category("Camera View Settings")
+## Map bounds, starting framing, and movement/zoom limits for the angled view.
 @export var orthogonal_settings: CameraViewSettings = CameraViewSettings.new()
+## Map bounds, starting framing, and movement/zoom limits for the overhead view.
 @export var top_view_settings: CameraViewSettings = CameraViewSettings.new()
+## Vertical world-space distance moved by one mouse-wheel step in TopView.
+@export_range(0.1, 5.0, 0.1) var top_view_wheel_pan_world_step: float = 1.2
 
 var _dragging_middle_mouse := false
 var _dragging_left_mouse := false
@@ -60,7 +65,13 @@ func _input(event: InputEvent) -> void:
 			var active_camera := _get_active_camera()
 			if not is_instance_valid(active_camera):
 				return
-			if mouse_button.button_index == MOUSE_BUTTON_WHEEL_UP:
+			if active_camera.name == "TopView" and mouse_button.button_index == MOUSE_BUTTON_WHEEL_UP:
+				_pan_with_wheel(1.0)
+				get_viewport().set_input_as_handled()
+			elif active_camera.name == "TopView" and mouse_button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				_pan_with_wheel(-1.0)
+				get_viewport().set_input_as_handled()
+			elif mouse_button.button_index == MOUSE_BUTTON_WHEEL_UP:
 				_request_zoom(1.0, mouse_button.position)
 				get_viewport().set_input_as_handled()
 			elif mouse_button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -156,6 +167,7 @@ func _zoom_sensitivity_multiplier() -> float:
 	return 1.0
 
 
+## Returns the persistent gameplay option that enables mouse dragging.
 func _mouse_drag_enabled() -> bool:
 	var manager := get_node_or_null("/root/SettingsManager")
 	if is_instance_valid(manager) and manager.has_method("get_gameplay_setting"):
@@ -191,6 +203,8 @@ func _pan_with_drag(screen_position: Vector2, relative: Vector2) -> void:
 	var camera := _get_active_camera()
 	if not is_instance_valid(camera):
 		return
+	if camera != _last_active_camera:
+		_apply_view_settings(camera)
 	_sync_gameplay_camera()
 	var current_viewport_position := _screen_to_gameplay_viewport(screen_position)
 	var prior_screen_position := screen_position - relative
@@ -201,6 +215,27 @@ func _pan_with_drag(screen_position: Vector2, relative: Vector2) -> void:
 	)
 	var drag_speed := _camera_speed_multiplier()
 	_translate_camera_rig(Vector3(-screen_world_delta.x * drag_speed, 0.0, -screen_world_delta.z * drag_speed))
+	_clamp_camera_to_map(camera)
+
+
+func _pan_with_wheel(direction: float) -> void:
+	var camera := _get_active_camera()
+	if not is_instance_valid(camera) or camera.name != "TopView":
+		return
+	if camera != _last_active_camera:
+		_apply_view_settings(camera)
+	_sync_gameplay_camera()
+	var viewport_size := _get_gameplay_viewport_size()
+	if viewport_size.x <= 1.0 or viewport_size.y <= 1.0:
+		return
+	var center := viewport_size * 0.5
+	var center_ground := _ground_point_at_viewport_position(center)
+	var up_ground := _ground_point_at_viewport_position(center + Vector2(0.0, -1.0))
+	var up_direction := Vector2(up_ground.x - center_ground.x, up_ground.z - center_ground.z)
+	if up_direction.is_zero_approx():
+		return
+	var world_shift := up_direction.normalized() * direction * top_view_wheel_pan_world_step
+	_translate_camera_rig(Vector3(world_shift.x, 0.0, world_shift.y))
 	_clamp_camera_to_map(camera)
 
 
@@ -310,6 +345,7 @@ func _get_active_camera() -> Camera3D:
 	return get_viewport().get_camera_3d()
 
 
+## Makes the named supported camera current; returns false if switching is unavailable.
 func select_camera_view(camera_name: String) -> bool:
 	if not _is_camera_input_allowed():
 		return false

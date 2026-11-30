@@ -1,3 +1,4 @@
+## Navigates the scene-authored encyclopedia pages for malware, towers, and game mechanics.
 extends Control
 
 const PAGE_CONTAINER_PATH := "MainPanel/MainContainer/ContentPanel/ContentContainer/ContentArea/InformationPanel/InformationScroll/EntryPages"
@@ -17,6 +18,7 @@ const PAGE_CONTAINER_PATH := "MainPanel/MainContainer/ContentPanel/ContentContai
 @onready var back_button: Button = $MainPanel/MainContainer/BackButton
 
 var current_category: String = "malwares"
+## Enables overlay behavior when opened from the gameplay HUD.
 @export var in_game_mode: bool = false
 
 

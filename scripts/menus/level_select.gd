@@ -1,14 +1,20 @@
+## Presents the three level choices, lock state, objective text, and start action.
 extends Control
 
 
 # Keep the icon assets and objectives editable from this scene's Inspector.
 @export_group("Level Status Icons")
+## Icon shown for a level the player has unlocked.
 @export var unlocked_icon: Texture2D = preload("res://assets/icons/unlocked_icon.svg")
+## Icon shown for a level that is still locked.
 @export var locked_icon: Texture2D = preload("res://assets/icons/locked_icon.svg")
 
 @export_group("Level Objectives")
+## Objective text displayed when Level 1 is selected.
 @export_multiline var level_1_objective: String = "Protect the CPU and survive five malware waves."
+## Objective text displayed when Level 2 is selected.
 @export_multiline var level_2_objective: String = "Defend the CPU against malware attacking from two routes across five waves."
+## Objective text displayed when Level 3 is selected.
 @export_multiline var level_3_objective: String = "Defend the CPU against malware attacking from three routes across five waves."
 
 const LEVEL_SCENES: Dictionary = {

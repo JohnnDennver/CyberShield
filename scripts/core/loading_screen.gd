@@ -1,16 +1,5 @@
+## Loads the selected level through ResourceLoader while showing progress to the player.
 extends Control
-
-
-# ============================================================
-# CYBERSHIELD - LOADING SCREEN
-# ============================================================
-#
-# I use this screen to show the player that the selected level
-# is being prepared instead of making the game appear frozen.
-#
-# I use Godot's threaded ResourceLoader to load the level while
-# the loading screen remains visible.
-# ============================================================
 
 
 # ============================================================
@@ -72,6 +61,7 @@ func _ready() -> void:
 # START LOADING
 # ============================================================
 
+## Starts asynchronous loading of [param scene_path] and updates the progress UI.
 func start_loading(scene_path: String) -> void:
 	if loading_started:
 		return

@@ -808,7 +808,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
 theme_override_font_sizes/normal_font_size = 22
-text = "IN THE GAME: The Virus has moderate health and speed. When defeated, it can infect nearby towers, dealing 5 damage to towers within 20 game units. Where it is defeated matters. These values describe the game simulation."
+text = "IN THE GAME: The Virus has moderate health and speed. When defeated, it can infect nearby towers, dealing 5 damage to towers within 3 game units. Where it is defeated matters. These values describe the game simulation."
 fit_content = true
 scroll_active = false
 
@@ -1034,7 +1034,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
 theme_override_font_sizes/normal_font_size = 22
-text = "Level 1 attacks one eligible target. Level 2 increases damage and can attack up to three targets. Level 3 can attack up to five targets and increases its range. These are game upgrades, not specifications for every real antivirus product."
+text = "Level 1 attacks one eligible target. Level 2 increases damage. Level 3 increases attack range and can target up to three malware units. These are game upgrades, not specifications for every real antivirus product."
 fit_content = true
 scroll_active = false
 
@@ -1120,7 +1120,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
 theme_override_font_sizes/normal_font_size = 22
-text = "Each barrier side can hold 10 malware at Level 1, 13 at Level 2, and 15 at Level 3. Capacity applies separately to each side. Once a side reaches capacity, it continues blocking but loses health in proportion to the number of malware stuck there. Destroying a side damages the Firewall tower once."
+text = "Each barrier side can hold 8 malware at Level 1, 10 at Level 2, and 15 at Level 3 in the current game configuration. Capacity applies separately to each side. When a side exceeds capacity, it keeps blocking but loses health according to the overflow. If destroyed, it releases the malware it held, damages the Firewall tower once, and regenerates after a cooldown."
 fit_content = true
 scroll_active = false
 

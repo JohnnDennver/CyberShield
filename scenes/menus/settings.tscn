@@ -25,6 +25,12 @@ shadow_size = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iiqlc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfgby"]
+bg_color = Color(0, 0.53333336, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yb8th"]
+bg_color = Color(0, 0.73006314, 1.353256, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2810"]
 bg_color = Color(0, 0.53333336, 1, 1)
 
@@ -148,12 +154,6 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfgby"]
-bg_color = Color(0, 0.53333336, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yb8th"]
-bg_color = Color(0, 0.73006314, 1.353256, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5j0ne"]
 content_margin_left = 2.0
 content_margin_right = 2.0
@@ -264,7 +264,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MasterSection" type="HBoxContainer" parent="MainPanel/MainContainer/AudioPanel/AudioContainer" unique_id=283914210]
-visible = false
 layout_mode = 2
 alignment = 1
 
@@ -277,6 +276,8 @@ text = "MASTER VOLUME"
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_tfgby")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_yb8th")
 value = 100.0
 
 [node name="Value" type="Label" parent="MainPanel/MainContainer/AudioPanel/AudioContainer/MasterSection" unique_id=320065309]
@@ -286,6 +287,7 @@ text = "100%"
 horizontal_alignment = 2
 
 [node name="BackgroundSoundSection" type="HBoxContainer" parent="MainPanel/MainContainer/AudioPanel/AudioContainer" unique_id=995217105]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
@@ -316,6 +318,7 @@ text = "100%"
 horizontal_alignment = 2
 
 [node name="SFXSection" type="HBoxContainer" parent="MainPanel/MainContainer/AudioPanel/AudioContainer" unique_id=21730218]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1

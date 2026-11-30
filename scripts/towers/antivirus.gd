@@ -1,28 +1,6 @@
+## Attacks eligible malware with level-specific damage, range, target count, and projectile effects.
 class_name Antivirus
 extends "res://scripts/towers/base_tower.gd"
-
-
-# ============================================================
-# CYBERSHIELD - ANTIVIRUS TOWER
-# ============================================================
-
-# I use the Antivirus to detect and damage visible malware.
-#
-# Level 1:
-#   - 25 damage
-#   - 1 target
-#
-# Level 2:
-#   - 50 damage
-#   - 3 targets
-#
-# Level 3:
-#   - 30 range
-#   - 5 targets
-#
-# I cannot attack a hidden Trojan.
-# The IDS must detect the Trojan first.
-# ============================================================
 
 
 # ============================================================
@@ -51,13 +29,17 @@ var level_3_model_size: float = 1.0
 
 @export_category("Attack Effects")
 @export_group("Projectile Spawn")
+## Marker that defines the origin point for spawned attack projectiles.
 @export var projectile_spawn_point: Marker3D
 
 @export_group("Level Attack Effects")
+## Projectile scene used by a level 1 Antivirus.
 @export var level_1_projectile_scene: PackedScene = preload(
 	"res://scenes/towers/antivirus_projectile.tscn"
 )
+## Projectile scene used by a level 2 Antivirus.
 @export var level_2_projectile_scene: PackedScene
+## Aura effect scene used by a level 3 Antivirus.
 @export var level_3_aura_scene: PackedScene
 
 
@@ -73,8 +55,7 @@ var projectile_speed: float = 50.0
 
 @export_category("Debug")
 
-# I keep detailed Antivirus logs disabled during normal
-# gameplay so the console stays easy to read.
+## Enables detailed Antivirus attack messages in the output log.
 @export var debug_logging: bool = false
 
 
@@ -449,6 +430,7 @@ func _fire_projectile(target: Node3D, damage_amount: float) -> bool:
 # CURRENT DAMAGE
 # ============================================================
 
+## Returns damage for the current Antivirus level.
 func get_current_damage() -> float:
 
 	match tower_level:
@@ -470,6 +452,7 @@ func get_current_damage() -> float:
 # CURRENT RANGE
 # ============================================================
 
+## Returns attack range for the current Antivirus level.
 func get_current_range() -> float:
 
 	match tower_level:
@@ -491,6 +474,7 @@ func get_current_range() -> float:
 # CURRENT MAXIMUM TARGETS
 # ============================================================
 
+## Returns the current level's maximum simultaneous target count.
 func get_current_max_targets() -> int:
 
 	match tower_level:
@@ -512,6 +496,7 @@ func get_current_max_targets() -> int:
 # TOWER ROLE
 # ============================================================
 
+## Returns the role identifier used by shared tower systems.
 func get_tower_role() -> String:
 	return "DAMAGE"
 
@@ -520,6 +505,7 @@ func get_tower_role() -> String:
 # TOWER DESCRIPTION
 # ============================================================
 
+## Returns the concise player-facing description for this tower.
 func get_tower_description() -> String:
 	return "Damages visible malware with projectiles."
 
@@ -528,6 +514,7 @@ func get_tower_description() -> String:
 # LEVEL EFFECT
 # ============================================================
 
+## Returns the current level's player-facing upgrade effect description.
 func get_level_effect() -> String:
 
 	match tower_level:

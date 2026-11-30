@@ -1,15 +1,5 @@
+## Handles navigation away from the scene-authored Credits screen.
 extends Control
-
-# ============================================================
-# CYBERSHIELD - CREDITS
-# ============================================================
-#
-# This script controls the Credits screen.
-#
-# I use this screen to display developer information,
-# project information, educational information, resources,
-# and acknowledgements.
-# ============================================================
 @onready var back_button: Button = $CreditsPanel/MainContainer/CreditsPanel/BackButton
 
 

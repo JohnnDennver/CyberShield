@@ -1,52 +1,22 @@
+## Runs wave timers and malware spawn schedules across the level's configured paths.
+## The next wave waits until spawning has stopped and no malware remain active.
+## Wave pacing and balance come from the level's [GameplayValueProfile].
 extends Node
-
-
-# ============================================================
-# CYBERSHIELD - WAVE MANAGER
-# ============================================================
-#
-# I use this system to control the five malware waves.
-#
-# The level follows this gameplay flow:
-#
-#   Level Start
-#       ↓
-#   Wave Start
-#       ↓
-#   Preparation Delay
-#       ↓
-#   Spawn Malware
-#       ↓
-#   Player Places Towers
-#       ↓
-#   Towers Attack Malware
-#       ↓
-#   Wave Timer Finishes
-#       ↓
-#   Remaining Malware Cleared
-#       ↓
-#   Next Wave
-#       ↓
-#   All Five Waves Completed
-#       ↓
-#   Level Complete
-#
-# I do not start the next wave while malware from the
-# previous wave are still active.
-#
-# The level's Master Gameplay Configuration supplies the
-# starting wave, balance, and pacing values.
-# ============================================================
 
 
 # ============================================================
 # SIGNALS
 # ============================================================
 
+## Emitted when the current wave begins.
 signal wave_started(wave_number: int)
+## Emitted before a wave's notification and spawn sequence starts.
 signal wave_preview_requested(wave_number: int)
+## Emitted after spawning is finished and no active malware remains.
 signal wave_finished(wave_number: int)
+## Emitted after the level's final wave is cleared.
 signal all_waves_completed
+## Emitted when the first malware instance of a wave is created.
 signal first_malware_spawned(wave_number: int)
 
 
@@ -77,12 +47,14 @@ var wave_spawn_speed_multiplier: float = 1.0
 
 @export_category("Malware References")
 
-# I use these paths as parents for spawned malware.
+## Paths used as parents for the malware spawned on each route.
 @export var malware_paths: Array[Path3D] = []
 
-# I use these scenes to create the three malware types.
+## Scene instantiated for each Virus spawn.
 @export var virus_scene: PackedScene
+## Scene instantiated for each Worm spawn.
 @export var worm_scene: PackedScene
+## Scene instantiated for each Trojan spawn.
 @export var trojan_scene: PackedScene
 
 
@@ -92,8 +64,7 @@ var wave_spawn_speed_multiplier: float = 1.0
 
 @export_category("Malware Clear Check")
 
-# I use this interval so I do not repeatedly check the
-# remaining malware every frame.
+## Seconds between checks for active malware after spawning ends.
 @export var malware_clear_check_interval: float = 0.25
 
 
@@ -417,6 +388,7 @@ func _update_spawn_timers(delta: float) -> void:
 # START NEXT WAVE
 # ============================================================
 
+## Initializes the next wave and starts its configured spawn schedule.
 func start_next_wave() -> void:
 	if level_finished:
 		return
@@ -499,6 +471,7 @@ func _request_wave_preview() -> void:
 	wave_preview_requested.emit(next_wave)
 
 
+## Starts [param wave_number] only after its preview sequence has completed.
 func begin_wave_after_preview(wave_number: int) -> void:
 	if not wave_preview_pending or level_finished:
 		return
@@ -507,6 +480,7 @@ func begin_wave_after_preview(wave_number: int) -> void:
 	start_next_wave()
 
 
+## Clears the pending-ready state after the HUD has finished its ready notice.
 func confirm_ready_notification_closed() -> void:
 	if not ready_notification_pending:
 		return
@@ -669,6 +643,7 @@ func _complete_all_waves() -> void:
 # STOP WAVES
 # ============================================================
 
+## Stops future wave progression and malware spawning.
 func stop_waves() -> void:
 
 	if level_finished:
@@ -947,6 +922,7 @@ func _get_cpu() -> Node3D:
 # WAVE COMPOSITION
 # ============================================================
 
+## Returns whether [param malware_type] is scheduled for the selected/current wave.
 func is_malware_type_available(
 	malware_type: String,
 	wave_number: int = -1

@@ -1,13 +1,5 @@
+## Homes toward its assigned malware target and applies the stored shot damage on impact.
 extends Node3D
-
-
-# ============================================================
-# CYBERSHIELD - ANTIVIRUS PROJECTILE
-# ============================================================
-#
-# I move toward the selected malware and apply the shot's
-# damage when I reach it.
-# ============================================================
 
 
 # ============================================================
@@ -16,8 +8,7 @@ extends Node3D
 
 @export_category("Projectile Settings")
 
-# I use this value to control how quickly my projectile
-# travels toward the malware.
+## Projectile travel speed in world units per second.
 @export var projectile_speed: float = 25.0
 
 
@@ -27,8 +18,7 @@ extends Node3D
 
 @export_category("Debug")
 
-# I keep projectile logging disabled during normal gameplay
-# so the console remains easy to read.
+## Enables diagnostic projectile messages in the output log.
 @export var debug_logging: bool = false
 
 
@@ -68,6 +58,7 @@ func _ready() -> void:
 # LAUNCH PROJECTILE
 # ============================================================
 
+## Assigns the firing tower, target, projectile speed, and damage for this shot.
 func launch(
 	new_owner: Node,
 	new_target: Node3D,

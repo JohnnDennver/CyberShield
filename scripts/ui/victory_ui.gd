@@ -1,3 +1,4 @@
+## Displays the victory result, unlocks progression, and handles next/retry/menu actions.
 extends Control
 
 @onready var victory_label: Label = $Panel/MainContainer/VictoryLabel
@@ -25,6 +26,7 @@ func _ready() -> void:
 	visible = false
 
 
+## Displays victory, unlocks the next level, and updates completion details.
 func show_victory() -> void:
 	# I use this function only after the player completes
 	# all five waves and the CPU is still operational.

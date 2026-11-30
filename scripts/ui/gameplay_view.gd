@@ -1,3 +1,4 @@
+## Presents the shared 3D level world inside the fixed gameplay display rectangle.
 extends Control
 class_name GameplayView
 
@@ -9,6 +10,7 @@ class_name GameplayView
 	get_node_or_null("Panel/ViewportContainer/SubViewport") as SubViewport
 )
 
+## Render layers included in the gameplay SubViewport's display camera.
 @export_flags_3d_render var gameplay_world_cull_mask: int = 0xFFFFF
 
 var display_camera: Camera3D
@@ -40,6 +42,7 @@ func _process(_delta: float) -> void:
 	_sync_camera()
 
 
+## Updates the display border color and pulse based on CPU integrity.
 func update_cpu_integrity_state(integrity_ratio: float, status_color: Color) -> void:
 	if not is_instance_valid(display_panel_style):
 		return
@@ -116,6 +119,7 @@ func _stop_integrity_border_pulse() -> void:
 	integrity_border_tween = null
 
 
+## Immediately copies the active level camera transform into the SubViewport camera.
 func sync_camera_now() -> void:
 	_sync_camera()
 
@@ -155,10 +159,12 @@ func _sync_camera() -> void:
 		display_camera.make_current()
 
 
+## Returns whether a main-window point lies within the gameplay display rectangle.
 func contains_screen_point(screen_position: Vector2) -> bool:
 	return _get_display_rect().has_point(screen_position)
 
 
+## Converts a main-window screen coordinate into SubViewport coordinates.
 func screen_to_viewport_position(screen_position: Vector2) -> Vector2:
 	var display_rect := _get_display_rect()
 	if display_rect.size.x <= 0.0 or display_rect.size.y <= 0.0:
@@ -172,16 +178,19 @@ func screen_to_viewport_position(screen_position: Vector2) -> Vector2:
 	)
 
 
+## Returns the camera rendering the world into the gameplay SubViewport.
 func get_display_camera() -> Camera3D:
 	return display_camera
 
 
+## Returns the gameplay SubViewport's pixel dimensions.
 func get_display_viewport_size() -> Vector2:
 	if not is_instance_valid(sub_viewport):
 		return Vector2.ZERO
 	return Vector2(sub_viewport.size)
 
 
+## Returns the gameplay display's global screen rectangle.
 func get_display_rect() -> Rect2:
 	return _get_display_rect()
 

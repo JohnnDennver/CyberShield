@@ -1,30 +1,8 @@
+## Shared tower health, selection, upgrade, purchase, and destruction behavior.
 class_name BaseTower
 extends Node3D
 
 const TOWER_SELECTION_COLLISION_LAYER: int = 1 << 1
-
-# ============================================================
-# CYBERSHIELD - BASE TOWER
-# ============================================================
-#
-# I use this base class for every defensive tower in the game.
-#
-# It provides:
-#   - Tower health
-#   - Tower level
-#   - Upgrade system
-#   - Tower infection
-#   - Tower selection
-#   - Tower slot tracking
-#   - Purchase cost tracking
-#   - Tower selection state and marker
-#   - Visible tower health information
-#   - Visible tower health bar
-#   - Tower destruction
-#
-# Antivirus, Firewall, and IDS inherit these basic mechanics.
-# ============================================================
-
 
 # ============================================================
 # TOWER SETTINGS
@@ -32,6 +10,7 @@ const TOWER_SELECTION_COLLISION_LAYER: int = 1 << 1
 
 var max_health: float = 100.0
 var purchase_cost: int = 500
+## Current tower upgrade level.
 @export var tower_level: int = 1
 
 
@@ -52,6 +31,7 @@ var level_3_upgrade_cost: int = 250
 # ============================================================
 
 @export_category("Health Display")
+## Shows the tower's in-world health bar when enabled.
 @export var show_health_bar: bool = true
 
 
@@ -60,8 +40,11 @@ var level_3_upgrade_cost: int = 250
 # ============================================================
 
 @export_category("Selection Marker")
+## Duration in seconds of one complete selection-marker pulse cycle.
 @export_range(0.1, 4.0, 0.1) var selection_marker_pulse_period: float = 0.9
+## Minimum scale of the marker during its pulse.
 @export_range(0.5, 2.0, 0.05) var selection_marker_pulse_min_scale: float = 1.0
+## Maximum scale of the marker during its pulse.
 @export_range(0.5, 3.0, 0.05) var selection_marker_pulse_max_scale: float = 1.3
 
 
@@ -69,11 +52,12 @@ var level_3_upgrade_cost: int = 250
 # SIGNALS
 # ============================================================
 
-# I send the destroyed tower to TowerManager so it can
-# release the occupied tower slot.
+## Emitted when destroyed so TowerManager can clear slot and tower references.
 signal tower_destroyed(tower: Node3D)
 
+## Emitted after an upgrade changes the tower level.
 signal tower_upgraded
+## Emitted when Virus infection damage is applied.
 signal tower_infected
 
 
@@ -159,6 +143,7 @@ func _ready() -> void:
 # SELECT TOWER
 # ============================================================
 
+## Marks this tower selected and updates its selection visuals.
 func select_tower() -> void:
 	if is_destroyed:
 		return
@@ -208,6 +193,7 @@ func select_tower() -> void:
 # DESELECT TOWER
 # ============================================================
 
+## Clears this tower's selection state and visuals.
 func deselect_tower() -> void:
 	is_selected = false
 	_hide_selection_marker()
@@ -253,6 +239,7 @@ func _hide_selection_marker() -> void:
 		selection_marker.scale = selection_marker_base_scale
 		selection_marker.hide()
 
+## Returns whether this tower is currently selected.
 func is_tower_selected() -> bool:
 	return is_selected
 
@@ -261,6 +248,7 @@ func is_tower_selected() -> bool:
 # TOWER HEALTH
 # ============================================================
 
+## Reduces tower health and destroys the tower if its health reaches zero.
 func take_damage(amount: float) -> void:
 	if is_destroyed:
 		return
@@ -292,6 +280,7 @@ func take_damage(amount: float) -> void:
 		_destroy_tower()
 
 
+## Restores tower health without exceeding its maximum.
 func heal(amount: float) -> void:
 	if is_destroyed:
 		return
@@ -309,6 +298,7 @@ func heal(amount: float) -> void:
 	_update_health_bar()
 
 
+## Returns tower health as a normalized value between 0 and 1.
 func get_health_percent() -> float:
 	if max_health <= 0.0:
 		return 0.0
@@ -370,6 +360,7 @@ func _update_health_bar() -> void:
 # VIRUS INFECTION
 # ============================================================
 
+## Applies Virus infection damage to this tower.
 func apply_virus_infection(damage: float) -> void:
 
 	if is_destroyed:
@@ -387,6 +378,7 @@ func apply_virus_infection(damage: float) -> void:
 # UPGRADE
 # ============================================================
 
+## Purchases the next tower level through TowerManager when affordable.
 func upgrade() -> bool:
 	if is_destroyed:
 		return false
@@ -473,6 +465,7 @@ func upgrade() -> bool:
 	return true
 
 
+## Returns the cost of the next upgrade, or zero at maximum level.
 func get_upgrade_cost() -> int:
 	match tower_level:
 
@@ -492,6 +485,7 @@ func get_upgrade_cost() -> int:
 # TOWER SLOT
 # ============================================================
 
+## Stores the placement slot that currently owns this tower.
 func set_tower_slot(slot: Node3D) -> void:
 	tower_slot = slot
 
@@ -504,6 +498,7 @@ func set_tower_slot(slot: Node3D) -> void:
 		)
 
 
+## Returns the slot currently assigned to this tower, if it is still valid.
 func get_tower_slot() -> Node3D:
 	return tower_slot
 
@@ -512,6 +507,7 @@ func get_tower_slot() -> Node3D:
 # PURCHASE COST
 # ============================================================
 
+## Stores the original purchase price used when calculating a removal refund.
 func set_purchase_cost(cost: int) -> void:
 	purchase_cost = max(
 		cost,
@@ -519,6 +515,7 @@ func set_purchase_cost(cost: int) -> void:
 	)
 
 
+## Returns the original purchase price stored for this tower.
 func get_purchase_cost() -> int:
 	return purchase_cost
 

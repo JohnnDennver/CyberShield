@@ -1,3 +1,4 @@
+## Autoload for saved audio, display, and gameplay settings plus shared sound playback.
 extends Node
 
 const CONFIG_PATH := "user://cybershield_settings.cfg"
@@ -10,7 +11,9 @@ const DEFAULTS := {
 }
 const WINDOW_RESOLUTIONS: Array[Vector2i] = [Vector2i(640, 360), Vector2i(800, 450), Vector2i(960, 540), Vector2i(1024, 576), Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1440, 810), Vector2i(1600, 900), Vector2i(1680, 945), Vector2i(1920, 1080)]
 
+## Reusable UI click sound routed through the SFX bus.
 @export var button_click_stream: AudioStream
+## Sound played when an Antivirus successfully attacks malware.
 @export var antivirus_attack_stream: AudioStream
 
 @onready var _button_player: AudioStreamPlayer = $ButtonPlayer
@@ -35,11 +38,13 @@ func _ready() -> void:
 	call_deferred("_connect_scene_buttons")
 
 
+## Returns the saved percentage for the named audio bus control.
 func get_audio_percent(bus_name: String) -> float:
 	var key := bus_name.to_lower()
 	return float(_settings.get("audio", {}).get(key, 100.0))
 
 
+## Updates and persists one audio bus volume percentage.
 func set_audio_percent(bus_name: String, value: float) -> void:
 	var key := bus_name.to_lower()
 	if key not in ["master", "music", "sfx"]:
@@ -49,10 +54,12 @@ func set_audio_percent(bus_name: String, value: float) -> void:
 	_save_settings()
 
 
+## Returns one saved gameplay option, falling back to its default.
 func get_gameplay_setting(key: String) -> Variant:
 	return _settings.get("gameplay", {}).get(key, DEFAULTS["gameplay"].get(key))
 
 
+## Applies one of the supported gameplay time-scale multipliers.
 func set_game_speed(multiplier: float) -> void:
 	if not GAME_SPEED_OPTIONS.has(multiplier):
 		return
@@ -60,15 +67,18 @@ func set_game_speed(multiplier: float) -> void:
 	Engine.time_scale = _game_speed
 
 
+## Returns the active gameplay time-scale multiplier.
 func get_game_speed() -> float:
 	return _game_speed
 
 
+## Restores normal gameplay speed.
 func reset_game_speed() -> void:
 	_game_speed = 1.0
 	Engine.time_scale = _game_speed
 
 
+## Updates and persists one supported gameplay option.
 func set_gameplay_setting(key: String, value: Variant) -> void:
 	if not DEFAULTS["gameplay"].has(key):
 		return
@@ -80,25 +90,30 @@ func set_gameplay_setting(key: String, value: Variant) -> void:
 	_save_settings()
 
 
+## Returns the saved window mode, either `windowed` or `fullscreen`.
 func get_display_mode() -> String:
 	return str(_settings["display"]["mode"])
 
 
+## Returns the saved windowed resolution.
 func get_windowed_resolution() -> Vector2i:
 	var resolution: Vector2i = _settings["display"]["resolution"]
 	return resolution
 
 
+## Returns the largest supported window size within the screen and design limits.
 func get_windowed_max_resolution() -> Vector2i:
 	var screen_size := _current_screen_size()
 	return Vector2i(mini(screen_size.x, 1920), mini(screen_size.y, 1080))
 
 
+## Returns the smallest supported window size for the current display.
 func get_windowed_min_resolution() -> Vector2i:
 	var maximum := get_windowed_max_resolution()
 	return Vector2i(mini(maximum.x, 640), mini(maximum.y, 360))
 
 
+## Lists supported window sizes that fit the current display.
 func get_available_window_resolutions() -> Array[Vector2i]:
 	var maximum := get_windowed_max_resolution()
 	var available: Array[Vector2i] = []
@@ -113,6 +128,7 @@ func get_available_window_resolutions() -> Array[Vector2i]:
 	return available
 
 
+## Applies, validates, and saves the chosen window mode and windowed resolution.
 func apply_display_preferences(mode: String, resolution: Vector2i) -> void:
 	var safe_mode := mode if mode in ["windowed", "fullscreen"] else "windowed"
 	var safe_resolution := _clamp_windowed_resolution(resolution)
@@ -122,6 +138,7 @@ func apply_display_preferences(mode: String, resolution: Vector2i) -> void:
 	_save_settings()
 
 
+## Restores fresh-install audio, display, and gameplay settings.
 func reset_to_defaults() -> void:
 	_settings = _make_defaults()
 	_apply_audio_settings()
@@ -129,6 +146,7 @@ func reset_to_defaults() -> void:
 	_save_settings()
 
 
+## Plays the reusable UI click sound when the asset is assigned.
 func play_button_click() -> void:
 	if button_click_stream == null:
 		return
@@ -140,6 +158,7 @@ func play_button_click() -> void:
 	_button_player.play()
 
 
+## Plays the rate-limited Antivirus attack sound when the asset is assigned.
 func play_antivirus_attack_sfx() -> void:
 	if antivirus_attack_stream == null:
 		return

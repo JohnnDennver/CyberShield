@@ -1,20 +1,5 @@
+## Connects the main-menu actions to level selection and the other menu scenes.
 extends Control
-
-# ============================================================
-# CYBERSHIELD - MAIN MENU
-# ============================================================
-#
-# This script controls the CyberShield Main Menu.
-#
-# I use the Main Menu to let the player:
-#   - Start the game
-#   - Open the Encyclopedia
-#   - Open Settings
-#   - Open Credits
-#   - Exit the game
-#
-# Button signals are connected through the Godot editor.
-# ============================================================
 
 
 @onready var start_button: Button = $PanelContainer/CenterContainer/VBoxContainer/StartButton

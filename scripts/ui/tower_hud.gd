@@ -1,19 +1,5 @@
+## Updates the gameplay HUD, tower panel, malware information, and player action feedback.
 extends Control
-
-
-# ============================================================
-# CYBERSHIELD - TOWER HUD
-# ============================================================
-#
-# I use this HUD to display the current game information
-# and the tower information selected by the player.
-#
-# I assign the HUD references manually through the Inspector
-# so I can control exactly which nodes the HUD uses.
-#
-# I use the visible selection rings as the only world-click
-# targets for selecting placed towers.
-# ============================================================
 
 
 # ============================================================
@@ -22,8 +8,11 @@ extends Control
 
 @export_category("Tower Selection Buttons")
 
+## HUD button that starts a drag purchase for Antivirus.
 @export var antivirus_button: Button
+## HUD button that starts a drag purchase for Firewall.
 @export var firewall_button: Button
+## HUD button that starts a drag purchase for IDS.
 @export var ids_button: Button
 
 
@@ -33,9 +22,13 @@ extends Control
 
 @export_category("Top Bar")
 
+## Progress bar showing current CPU integrity.
 @export var cpu_health_bar: ProgressBar
+## Label showing the player's current Security Credits.
 @export var credits_value: Label
+## Label showing the current wave and total wave count.
 @export var wave_value: Label
+## Label showing the time remaining in the current wave.
 @export var timer_value: Label
 
 
@@ -45,7 +38,9 @@ extends Control
 
 @export_category("Notification")
 
+## Label used for short gameplay action feedback.
 @export var notification_label: Label
+## Persistent warning label used during malware introductions.
 @export var warning_notification: Label
 
 
@@ -55,19 +50,31 @@ extends Control
 
 @export_category("Tower Information")
 
+## Container shown while a placed tower is selected.
 @export var tower_info_container: Control
+## Panel containing the selected tower's detail card.
 @export var tower_info_panel: Control
 
+## Selected tower's display name.
 @export var tower_name: Label
+## Selected tower's current upgrade level.
 @export var tower_level: Label
+## Selected tower's damage statistic label.
 @export var damage_label: Label
+## Selected tower's range statistic label.
 @export var range_label: Label
+## Selected tower's maximum-target or barrier-capacity label.
 @export var targets_label: Label
+## Scene-authored Antivirus description text.
 @export var antivirus_description: RichTextLabel
+## Scene-authored Firewall description text.
 @export var firewall_description: RichTextLabel
+## Scene-authored IDS description text.
 @export var ids_description: RichTextLabel
 
+## Optional text health readout associated with the tower health bar.
 @export var tower_health_label: Label
+## Progress bar showing the selected tower's health.
 @export var tower_health_bar: ProgressBar
 
 @onready var antivirus_card: Control = $TowerInfoContainer/TowerInfoPanel/AntivirusTowerInfoContainerTowerDescription
@@ -87,7 +94,9 @@ var firewall_info_layout_expanded := false
 var tower_info_initial_minimum_size := Vector2.ZERO
 var tower_info_initial_maximum_size := Vector2.ZERO
 
+## Button used to upgrade the selected tower.
 @export var upgrade_button: Button
+## Button used to sell/remove the selected tower.
 @export var remove_button: Button
 
 
@@ -97,8 +106,11 @@ var tower_info_initial_maximum_size := Vector2.ZERO
 
 @export_category("Game References")
 
+## TowerManager used for purchases, upgrades, and removals.
 @export var tower_manager: Node
+## CPU node whose integrity is shown in the HUD.
 @export var cpu: Node
+## WaveManager used to display wave state and malware availability.
 @export var wave_manager: Node
 
 
@@ -108,6 +120,7 @@ var tower_info_initial_maximum_size := Vector2.ZERO
 
 @export_category("Selected Tower")
 
+## Runtime reference to the tower whose detail card is currently displayed.
 @export var selected_tower: Node = null
 
 
@@ -155,7 +168,9 @@ var malware_type_unselected_offsets: Array[Vector2] = []
 var hint_open: bool = false
 
 @export_category("Game Speed Button")
+## Icons used for the 1x, 1.5x, and 2x speed states, in order.
 @export var speed_icons: Array[Texture2D] = []
+## Maximum display width, in pixels, for the selected speed icon.
 @export_range(8, 128, 1) var speed_icon_max_width: int = 32
 
 var pause_button: Button
@@ -751,11 +766,13 @@ func _on_wave_finished(_wave_number: int) -> void:
 		gameplay_notifications.call("end_wave")
 
 
-func show_notification(message: String, _duration: float = 5.0) -> void:
+## Displays a short action notification using the overlay's configured duration.
+func show_notification(message: String) -> void:
 	if is_instance_valid(gameplay_notifications):
 		gameplay_notifications.call("show_action", message)
 
 
+## Forwards malware reward information to the scene-authored notification overlay.
 func show_malware_reward(amount: int, malware_type: String) -> void:
 	if is_instance_valid(gameplay_notifications):
 		gameplay_notifications.call(
@@ -1279,6 +1296,7 @@ func _update_tower_unlocks() -> void:
 # SHOW TOWER INFORMATION
 # ============================================================
 
+## Displays the information card for the selected tower.
 func show_tower_info(tower: Node) -> void:
 
 	if not is_instance_valid(tower):
@@ -1501,10 +1519,13 @@ func _bind_tower_info_card(tower: Node) -> void:
 			scan_time_label.text = "SCAN TIME: %s sec" % _format_number(tower.call("get_current_scan_time"))
 	if tower is Firewall:
 		damage_label = null
-		var firewall_effect_label := card.find_child("TowerLevel2", true, false) as Label
+		var firewall_effect_label := card.find_child("SlowEffect", true, false) as Label
 		if is_instance_valid(firewall_effect_label):
-			firewall_effect_label.text = "SLOW RADIUS: %s" % _format_number(
-				(tower as Firewall).get_slow_effect_radius()
+			var slow_percent := int(round(
+				(1.0 - (tower as Firewall).get_current_slow_multiplier()) * 100.0
+			))
+			firewall_effect_label.text = "SLOW EFFECT: %s%%" % str(
+				slow_percent
 			)
 func _set_firewall_info_layout(expand: bool) -> void:
 	if firewall_info_layout_expanded == expand:
@@ -1830,6 +1851,7 @@ func _update_tower_status(
 # HIDE TOWER INFORMATION
 # ============================================================
 
+## Hides the selected-tower information card and clears its selection reference.
 func hide_tower_info() -> void:
 	_set_firewall_info_layout(false)
 	if is_instance_valid(selected_tower) and selected_tower.has_method(
