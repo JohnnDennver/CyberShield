@@ -204,6 +204,9 @@ func _start_first_wave() -> void:
 	if waiting_for_malware_clear:
 		return
 
+	if wave_preview_pending:
+		return
+
 	print("STARTING INITIAL WAVE")
 
 	_request_wave_preview()
@@ -229,6 +232,7 @@ func _process(delta: float) -> void:
 		current_wave == starting_wave - 1
 		and not wave_active
 		and not waiting_for_malware_clear
+		and not wave_preview_pending
 	):
 		_start_first_wave()
 		return
