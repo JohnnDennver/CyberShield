@@ -255,7 +255,7 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="GameDesignRole" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1605980015]
+[node name="GameDevelopmentTeamHeading" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent"]
 custom_minimum_size = Vector2(750, 0)
 custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
@@ -264,12 +264,12 @@ size_flags_vertical = 4
 theme_override_colors/default_color = Color(0, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 19
 theme_override_font_sizes/bold_font_size = 19
-text = "Game Design & Development"
+text = "GAME DEVELOPMENT TEAM"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="GameDesignTeam" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent" unique_id=1642584925]
+[node name="LeadGameDeveloperCredit" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent"]
 custom_minimum_size = Vector2(750, 0)
 custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
@@ -278,7 +278,49 @@ size_flags_vertical = 4
 theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
 theme_override_font_sizes/normal_font_size = 19
 theme_override_font_sizes/bold_font_size = 19
-text = "John Denver P. Garcia\nErnesto P. Casasis Jr.\nJanine Bobis\nMichelle B. Abalos"
+text = "John Denver P. Garcia — Lead Game Developer"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="GameModelDesignerCredit" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent"]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Ernesto P. Casasis Jr. — 3D Artist and Game Model Designer"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="GameContentDesignerCredit" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent"]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Janine Bobis — Game Content Designer"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="GameTesterCredit" type="RichTextLabel" parent="CreditsPanel/MainContainer/CreditsPanel/CreditsScroll/CreditsContent"]
+custom_minimum_size = Vector2(750, 0)
+custom_maximum_size = Vector2(750, -1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+text = "Michelle B. Abalos — Game Tester"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -642,7 +684,7 @@ size_flags_vertical = 4
 theme_override_colors/default_color = Color(0.82, 0.9, 0.98, 1)
 theme_override_font_sizes/normal_font_size = 19
 theme_override_font_sizes/bold_font_size = 19
-text = "We sincerely thank our project adviser, instructors, evaluators, and everyone who provided guidance, feedback, and support throughout the development of CyberShield."
+text = "We sincerely thank Charles Jamer, MCGA, our research adviser, along with our instructors, evaluators, and everyone who provided guidance, feedback, and support throughout the development of CyberShield."
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
